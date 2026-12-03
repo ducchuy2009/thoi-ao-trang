@@ -14,7 +14,7 @@ function grWho(k) {
   const P = GROUP_PEOPLE[k]; return P ? { name: P[0], look: P[1], outfit: null } : { name: 'Bạn', look: 'c1', outfit: null };
 }
 const grName = k => grWho(k).name;
-const grLow = k => (grIsFriend(k) ? grName(k) : grName(k).replace(/^./, c => c.toLowerCase()));   // “Vy”, “anh Hùng” (giữa câu)
+const grLow = k => (grIsFriend(k) ? grName(k) : grName(k).replace(/^./, c => c.toLowerCase()));   // “Vy”, “anh Huy” (giữa câu)
 const grReq = uid => G.group.reqs.find(r => r.uid === uid);
 const grActive = () => G.tasks.active.filter(t => t.gr);
 // hạn chót: hết giờ ra sân sau tan học (ngày học nửa buổi: hết giờ nghỉ trưa) của hôm nay, hoặc của buổi học kế tiếp
@@ -44,7 +44,8 @@ function grPost(by, t, rq, note) {
   UI.toast(note || `Nhóm ${GROUP.name}: ${grName(by)} vừa nhắn — mở Điện thoại (P) để xem`, 'info');
 }
 // người nhờ còn ở trường và không giận mình (bạn thân giận vì bị mách thì không nhờ)
-const grCanAsk = k => (grIsFriend(k) ? !grudge(k) : true);
+// bạn chưa chuyển về / đã nghỉ học (stHere) thì không có trong nhóm
+const grCanAsk = k => (grIsFriend(k) ? !grudge(k) && stHere(k) : true);
 
 // Gọi theo từng mốc 10 phút từ socialTick
 function groupTick(t) {
@@ -74,7 +75,7 @@ function grExpire() {
     const late = G.day > r.exp || (G.day === r.exp && G.time >= r.until), old = G.day > r.day || G.time - r.t >= GROUP.claim;
     if (!late && !old) continue;
     r.st = 'gone';
-    const others = Object.keys(GROUP_PEOPLE).concat(Object.keys(FRIENDS), ['a_hung', 'c_mai', 'a_phong', 'c_thao']).filter(k => k !== r.who);
+    const others = Object.keys(GROUP_PEOPLE).concat(Object.keys(FRIENDS).filter(stHere), ['a_hung', 'c_mai', 'a_phong', 'c_thao']).filter(k => k !== r.who);
     const by = pick(others);
     if (!late) r.by = by;
     if (!late) grPush(by, pick([`Để mình giúp ${grLow(r.who)} cho!`, `Mình đang ở gần đó, để mình mang qua cho ${grLow(r.who)} nha.`, `Ok để mình lo vụ này 👍`]));

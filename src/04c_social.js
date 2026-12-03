@@ -672,7 +672,7 @@ const LUNCH_JOIN = {
   khao: { fid: 'khoa', msg: () => 'Hôm qua tớ trúng thưởng nắp chai! Ra căn tin tớ khao trà đá với bánh tráng nướng nè!', yes: 'Có khao là có tớ, ra liền!' },
   tapchi: { fid: 'ngan', msg: () => 'Tớ mới mua tạp chí tuần này, có bài trắc nghiệm tính cách vui lắm. Ra ghế đá làm thử với tớ không?', yes: 'Ra liền, chờ tớ với!' },
 };
-const canPing = fid => !grudge(fid) && hasNum(fid) && hearts(fid) >= 1;
+const canPing = fid => !grudge(fid) && stHere(fid) && hasNum(fid) && hearts(fid) >= 1;
 function rollLunchEvent() {
   const list = ['bongda', 'trucnhat'];
   for (const k in LUNCH_JOIN) if (canPing(LUNCH_JOIN[k].fid)) list.push(k);
@@ -979,7 +979,7 @@ function phoneInvite(fid, place) {
 }
 // Bạn bè chủ động nhắn: nhắc lịch kiểm tra, rủ đi chơi, tám chuyện
 function friendPing(evening) {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && hasNum(f)); if (!fids.length) return;      // chỉ bạn nào đã cho số mới nhắn
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && hasNum(f)); if (!fids.length) return;      // chỉ bạn nào đã cho số mới nhắn
   const fid = pick(fids), r = Math.random();
   const tmr = G.tests.find(t => t.day === G.day + 1 && !t.done);
   if (evening && tmr && r < 0.45) return inbox(fid, `Mai có ${TEST_NAME[tmr.type]} môn ${SUBJ[tmr.subj].name} đó. Ôn chưa?`);

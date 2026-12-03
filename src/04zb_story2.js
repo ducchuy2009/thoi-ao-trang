@@ -222,7 +222,7 @@ async function stTrip(id, map, x, y, label, others, lines) {
 const stPal = (f, n) => stHere(f) && hearts(f) >= (n || 1) && !grudge(f);
 // tin “nóng” cho ngày mai: lễ hội, bài kiểm tra, sinh nhật bạn
 function stTomorrow() {
-  const d = G.day + 1, F = FESTIVALS.find(f => isDate([f.season, f.day], d)), T = upcomingTests().find(t => t.day === d), B = Object.keys(FRIENDS).filter(f => isDate(FRIENDS[f].bday, d));
+  const d = G.day + 1, F = FESTIVALS.find(f => isDate([f.season, f.day], d)), T = upcomingTests().find(t => t.day === d), B = Object.keys(FRIENDS).filter(f => stHere(f) && isDate(FRIENDS[f].bday, d));
   return F ? `mai là ${F.name}!` : T ? `mai kiểm tra ${SUBJ[T.subj].name}, ôn đi!` : B.length ? `mai là sinh nhật ${B.map(f => FRIENDS[f].name).join(', ')}.` : null;
 }
 
@@ -430,11 +430,11 @@ const liC1 = () => stBeat('linh', ['Phóng viên báo tường đây! Linh, 10A2
 const liC2 = () => stBeat('linh', ['Số báo vừa rồi ai cũng hỏi câu trích dẫn của cậu đấy.', 'Ban biên tập thiếu người. Cậu làm cộng tác viên nhé? Viết bài có nhuận bút hẳn hoi!'],
   'Linh chìa ra cuốn sổ tay phóng viên.', [['Nhận lời! Cộng tác viên số 1', '“Tuyệt! Cho cậu xem sổ tay của tớ luôn — sinh nhật, sở thích cả trường đấy.”', 5, 10, 'ctv'], ['Tớ viết dở lắm', '“Không sao, tớ sửa cho. Cứ thử nhé!”', 3, 0, 'ctv']],
   { after: () => UI.toast('Mở khoá: xem sổ tay phóng viên của Linh; mỗi tuần viết bài cho báo tường (nhuận bút); sáng sáng Linh báo tin nóng.', 'good') });
-const liC3 = () => stBeat('linh', ['Tin nóng! Có người thấy anh Long 11A3 đứng ở cổng sau trường tới tối mịt, mặt hằm hằm. Ai cũng bảo anh ấy là đầu gấu, chuyên chặn đường đàn em.', 'Tớ định đăng ngay số này. Cậu thấy sao?'],
+const liC3 = () => stBeat('linh', ['Tin nóng! Có người thấy anh Long 11C4 đứng ở cổng sau trường tới tối mịt, mặt hằm hằm. Ai cũng bảo anh ấy là đầu gấu, chuyên chặn đường đàn em.', 'Tớ định đăng ngay số này. Cậu thấy sao?'],
   'Linh đã viết sẵn cái tít: “ĐẦU GẤU CỔNG SAU”.', [['Khoan, kiểm tra thêm hai nguồn đã', '“…Hai nguồn. Bố tớ ngày xưa cũng hay nói vậy.”', 6, 10, 'check'], ['Đăng luôn cho nóng!', '“Chốt! Số báo này sẽ cháy hàng.”', 2, -10, 'rush']]);
 const liC4 = () => (stF('linh', 'rush')
-  ? stBeat('linh', ['Hoá ra anh Long đứng ở cổng sau là để đợi đón em gái học lớp 6 về. Bố mẹ anh ấy đi làm xa.', 'Bài của tớ sai. Cả trường đang chỉ trỏ anh ấy…'], 'Linh cầm tờ báo, tay run run.', [['Cùng cậu đứng trước cả trường đính chính', '“…Cảm ơn cậu đã đứng cạnh tớ.”', 6, 15, 'fix'], ['Im lặng, mọi người sẽ quên thôi', '“…Ừ.”', 1, -10]])
-  : stBeat('linh', ['Cậu nói đúng. Anh Long đứng ở cổng sau là để đợi đón em gái học lớp 6. Bố mẹ anh ấy đi làm xa.', 'Nếu tớ đăng cái tít đó… tớ không dám nghĩ nữa.'], 'Linh xé tờ nháp có cái tít cũ.', [['Viết bài khác: “Người anh ở cổng sau”', '“Ý hay! Bài này lên trang nhất.”', 6, 10, 'fix'], ['Thôi, khỏi viết gì', '“Ừ… nhưng tớ vẫn muốn mọi người biết sự thật.”', 3]]));
+  ? stBeat('linh', ['Hoá ra anh Long đứng ở cổng sau là để đợi đón em Mai 9 tuổi, bé bị hen. Bố anh ấy mất rồi, mẹ làm công nhân may tận tối mới về.', 'Bài của tớ sai. Cả trường đang chỉ trỏ anh ấy…'], 'Linh cầm tờ báo, tay run run.', [['Cùng cậu đứng trước cả trường đính chính', '“…Cảm ơn cậu đã đứng cạnh tớ.”', 6, 15, 'fix'], ['Im lặng, mọi người sẽ quên thôi', '“…Ừ.”', 1, -10]])
+  : stBeat('linh', ['Cậu nói đúng. Anh Long đứng ở cổng sau là để đợi đón em Mai 9 tuổi, bé bị hen. Bố anh ấy mất rồi, mẹ làm công nhân may tận tối mới về.', 'Nếu tớ đăng cái tít đó… tớ không dám nghĩ nữa.'], 'Linh xé tờ nháp có cái tít cũ.', [['Viết bài khác: “Người anh ở cổng sau”', '“Ý hay! Bài này lên trang nhất.”', 6, 10, 'fix'], ['Thôi, khỏi viết gì', '“Ừ… nhưng tớ vẫn muốn mọi người biết sự thật.”', 3]]));
 const liC5 = () => stBeat('linh', ['Có thư nặc danh: quỹ lớp 10A4 bị hụt. Lần này tớ muốn làm thật cẩn thận.', 'Cậu xem sổ quỹ với tớ nhé.'], null, null, { after: async () => {
   const ok = await stQuiz('linh', 'Điều tra quỹ lớp', LI_FUND);
   await stAsk('linh', ok >= 2 ? '“Hoá ra bạn thủ quỹ cộng nhầm và làm mất một hoá đơn. Không ai ăn chặn cả. Bài viết sẽ là “Bài học về sổ sách”, không phải “Bê bối”.”' : '“Mình suýt kết luận sai… May mà hỏi bạn thủ quỹ trước. Cảm ơn cậu đã kiên nhẫn.”', ['Ừ!']);
@@ -563,7 +563,7 @@ ACT.canteen = (base => async () => {
   if (c === 'save') return muoiStep3();
 })(ACT.canteen);
 async function muoiStep1() {
-  await UI.ask('Cô Mười', '<p>Cô Mười đang lấy riêng một hộp cơm, gói kỹ, đặt dưới gầm quầy.</p><p>“Phần của thằng Long 11A3 đấy. Nhà nó khó khăn, trưa nào cô cũng để dành. Nó không bao giờ hỏi, cô cũng không bao giờ nói.”</p><p>“Con nào đói mà hết tiền thì cứ bảo cô, cô ghi sổ cho.”</p>', ['Dạ, con cảm ơn cô'], { who: { look: 'coMuoi' } });
+  await UI.ask('Cô Mười', '<p>Cô Mười đang lấy riêng một hộp cơm, gói kỹ, đặt dưới gầm quầy.</p><p>“Phần của thằng Long 11C4 đấy. Nhà nó khó khăn, trưa nào cô cũng để dành. Nó không bao giờ hỏi, cô cũng không bao giờ nói.”</p><p>“Con nào đói mà hết tiền thì cứ bảo cô, cô ghi sổ cho.”</p>', ['Dạ, con cảm ơn cô'], { who: { look: 'coMuoi' } });
   stS('muoi').ch = 1; addMemo('scene', 'st_muoi_1'); meetSoc('cantin');
   RT.lock = false; UI.hud(); UI.toast('Mở khoá: hết tiền thì xin cô Mười ghi sổ một ổ bánh mì.', 'good');
 }
@@ -626,7 +626,9 @@ async function canAct() {
   if (C.ch === 0 && !G.daily.canChess) { opts.push('Xin ông một ván cờ tướng'); ids.push('s1'); }
   if (C.ch === 1 && stFrom(11, 0)) { opts.push('Hỏi ông sao thư viện có thợ vào đo đạc'); ids.push('s2'); }
   if (C.ch === 2) { opts.push('Bàn với ông chuyện làm thư viện số'); ids.push('s3'); }
+  if (stS('nghiem').ch === 1 && !stF('nghiem', 'book')) { opts.push('Xem kệ kỷ yếu cũ'); ids.push('yb'); }       // bí mật của thầy Nghiêm (04zc)
   const c = ids.length === 1 ? 'hi' : ids[await UI.ask('Ông Cẩn', '<p>“Cháu cần gì?”</p>', opts.concat('Thôi'), { who })];
+  if (c === 'yb') return nghiemYearbook();
   if (c === 'hi') return UI.ask('Ông Cẩn', '<p>“Sách xếp theo từng môn trên các tủ sát tường. Cháu tới tủ nào thì đọc sách môn đó. Giữ trật tự nhé.”</p>', ['Dạ'], { who });
   if (c === 's1') {
     G.daily.canChess = true;

@@ -63,17 +63,18 @@ function buildSprites2() {
     R(x, '#fffaf0', 72, 50, 6, 10); R(x, '#e98fa5', 73, 52, 4, 1); R(x, '#5f656f', 73, 55, 4, 1); R(x, '#5f656f', 73, 57, 3, 1);
   });
   /* ---------- xe đẩy xiên que ---------- */
-  def('cart', 38, 40, x => {
+  const cart = (name, vend) => def(name, 38, 40, x => {
     tri(x, '#e2574c', 19, 0, 8, 19);
     for (let j = 0; j < 8; j++) { const w = Math.round(19 * (j + 1) / 8 / 3); R(x, '#fffaf0', 19 - w, j, w * 2, 1); }
     for (let i = 0; i < 5; i++) R(x, i % 2 ? '#e2574c' : '#fffaf0', 2 + i * 7, 7, 7, 3);
     R(x, '#8b8f9c', 18, 9, 2, 12);
-    const v = charSheet('vendor')[0][0]; x.drawImage(v, 4, 8);
+    if (vend) x.drawImage(charSheet('vendor')[0][0], 4, 8);
     R(x, '#c9ccd4', 2, 22, 34, 4); R(x, '#e6e8ee', 2, 22, 34, 1); R(x, '#3b82c4', 2, 26, 34, 9); R(x, '#5a8fd6', 2, 26, 34, 2); R(x, '#2f5a94', 2, 33, 34, 2);
     for (let i = 0; i < 5; i++) { R(x, '#c98f5a', 20 + i * 3, 15, 1, 8); R(x, ['#e2574c', '#f2a93b', '#8b5e3c'][i % 3], 19 + i * 3, 15, 3, 4); }
     ell(x, '#2f2a3a', 8, 36, 3, 3); ell(x, '#8b8f9c', 8, 36, 1, 1); ell(x, '#2f2a3a', 29, 36, 3, 3); ell(x, '#8b8f9c', 29, 36, 1, 1);
     R(x, '#fffaf0', 6, 28, 14, 5); R(x, '#e2574c', 8, 30, 10, 1);
   });
+  cart('cart', true); cart('cart0', false);   // cart0: xe trống, người bán là NPC riêng đứng cạnh (04zc)
   def('fountain', 44, 30, x => {
     ell(x, '#b3aea3', 21.5, 17, 21.5, 12); ell(x, '#d5d1c8', 21.5, 16, 20, 11); ell(x, '#5fb0e0', 21.5, 16, 16, 8); ell(x, '#8fd0f0', 18, 14, 8, 3);
     R(x, '#d5d1c8', 19, 6, 5, 11); R(x, '#eceae4', 19, 6, 2, 11); ell(x, '#d5d1c8', 21.5, 6, 5, 2);

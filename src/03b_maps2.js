@@ -58,11 +58,11 @@ function buildUpstairs() {
     const soc = SENIOR_OF[id], S = SOCIETY[soc];
     seats.forEach(([a, b], k) => {
       if (id === 'l11a1' && k === 2) {                                 // chị Thư (bạn thân, học 11A1)
-        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Thư', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('ngan')) && !isComp('ngan'), label: () => 'Ngân (11A1)', act: () => ACT.friend('ngan', 'school') });
+        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Thư', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => stHere('ngan') && !(yardTime() && !!yardPos('ngan')) && !isComp('ngan') && !sceneHides('l11a1_ngan'), label: () => 'Thư (11A1)', act: () => ACT.friend('ngan', 'school') });
         return;
       }
-      if (id === 'l12a2' && k === 2) {                                 // anh Hoàng, “đầu gấu” khối 12
-        NPCS.push({ id: 'l12a2_hoang', sid: 'r_a_hoang', soc: 'a_hoang', name: 'Anh Hoàng', look: 'hoang', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('hoang')), label: () => 'Anh Hoàng', act: () => ACT.senior('a_hoang') });
+      if (id === 'l11a3' && k === 2) {                                 // anh Bảo (11A3, trưởng ban văn nghệ)
+        NPCS.push({ id: 'l11a3_bao', fid: 'bao', sid: 'bao', name: 'Bảo', look: 'bao', map: id, x: a, y: b, dir: 3, solid: true, vis: () => stHere('bao') && !(yardTime() && !!yardPos('bao')) && !isComp('bao') && !sceneHides('l11a3_bao'), label: () => 'Bảo (11A3)', act: () => ACT.friend('bao', 'school') });
         return;
       }
       const named = k === 1, look = named ? S.look : looks[k % looks.length], name = named ? S.name : (['sB', 'sD', 'sF', 'sH'].includes(look) ? 'Chị lớp ' : 'Anh lớp ') + label;
@@ -170,7 +170,7 @@ function buildRooms() {
   // thêm học sinh ra sân cho đông vui + cho mọi học sinh ngoài sân nhập vào các tụ chơi
   for (const [id, a, b, name] of [['x1', 150, 240, 'Tú · 10A2'], ['x2', 420, 300, 'Hương · 10A2'], ['x3', 260, 200, 'Duy · 10A3'], ['x4', 340, 330, 'Nhi · 10A4']]) NPCS.push({ id: 'y_' + id, sid: id, name, look: id, map: 'school', x: a, y: b, dir: 0, wander: 30, vis: () => yardTime() && !!yardPos(id), label: () => name, act: () => ACT.mate(id) });
   // anh chị khoá trên (11, 12): nói chuyện riêng thì được chỉ mẹo học hành, đi lại trong trường
-  for (const [id, soc] of [['sA', 'a_hung'], ['sB', 'c_mai'], ['sC', 'a_phong'], ['sD', 'c_thao'], ['hoang', 'a_hoang']]) { const S = SOCIETY[soc]; NPCS.push({ id: 'y_' + id, sid: id, soc, name: `${S.name} · ${S.note.split(' · ')[1].split(',')[0]}`, look: id, map: 'school', x: 300, y: 260, dir: 0, vis: () => yardTime() && !!yardPos(id), label: () => S.name, act: () => ACT.senior(soc) }); }
+  for (const [id, soc] of [['sA', 'a_hung'], ['sB', 'c_mai'], ['sC', 'a_phong'], ['sD', 'c_thao']]) { const S = SOCIETY[soc]; NPCS.push({ id: 'y_' + id, sid: id, soc, name: `${S.name} · ${S.note.split(' · ')[1].split(',')[0]}`, look: id, map: 'school', x: 300, y: 260, dir: 0, vis: () => yardTime() && !!yardPos(id), label: () => S.name, act: () => ACT.senior(soc) }); }
   // học sinh ngoài sân: đứng theo tụ chơi; nói chuyện với bạn nào thì bạn đó hỏi có vào chơi cùng không
   for (const n of NPCS) if (n.id.startsWith('y_')) {
     const v0 = n.vis; n.vis = () => !!leavePos(n) || ((!v0 || v0()) && yardArrived(n.sid));   // tan học: đi bộ ra cổng rồi mới khuất · buổi sáng: lần lượt tới trường

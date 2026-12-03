@@ -796,7 +796,9 @@ const GIFT_TASTE = {
   vy: { love: ['c_hong', 'c_lan', 'trasua', 'gaubong', 'tranh4', 'tranh5'], dislike: ['fish'], hate: ['c_ot', 'bimbim'] },
   dat: { love: ['banhmi', 'xien', 'kem', 'sua'], dislike: ['flower'], hate: ['gaubong'] },
   quang: { love: ['banhmi', 'garan', 'nuocmia', 'school', 'sua'], dislike: ['flower', 'art'], hate: ['bimbim'] },
-  ngan: { love: ['garan', 'sua', 'c_chanh', 'c_dau', 'haisan'], dislike: ['kem', 'flower'], hate: ['bimbim'] },
+  ngan: { love: ['garan', 'sua', 'c_chanh', 'c_dau', 'haisan', 'nuocmia'], dislike: ['kem', 'flower'], hate: ['bimbim'] },
+  bao: { love: ['xoi', 'xien', 'trasua', 'garan'], dislike: ['school'], hate: ['c_ot'] },
+  long: { love: ['banhmi', 'sua', 'xoi', 'tool'], dislike: ['flower', 'gaubong'], hate: ['bimbim'] },
   kimngan: { love: ['banhmi', 'kem', 'gaubong', 'fruit', 'xoi'], dislike: ['school'], hate: ['bimbim'] },
   phuc: { love: ['trasua', 'banhmi', 'art', 'gaubong'], dislike: ['bimbim'], hate: ['fish'] },
   chau: { love: ['trasua', 'tradao', 'c_hong', 'kem'], dislike: ['veg', 'fish'], hate: ['c_ot'] },
@@ -980,7 +982,7 @@ const GROUP_REQS = {
 };
 const GROUP_ITEMS = { gr_vo: 'Vở ghi Hoá', gr_sach: 'Sách “Bài tập Toán nâng cao”', gr_nuoc: 'Chai nước suối', gr_banh: 'Ổ bánh mì', gr_bong: 'Quả bóng đá', gr_micro: 'Cái micro', gr_the: 'Thẻ học sinh', gr_sotay: 'Sổ tay Đoàn', gr_butmau: 'Hộp bút chì màu' };
 // gặp người nhờ ở đâu để đưa đồ
-const GROUP_MEET = { khoa: 'sân trường / lớp 10A1', vy: 'sân trường / lớp 10A1', dat: 'sân trường / lớp 10A3', ngan: 'sân trường / lớp 10A1', a_hung: 'sân trường giờ ra chơi / lớp 12A1 (tầng 2)', c_mai: 'sân trường giờ ra chơi / lớp 12A2 (tầng 2)', a_phong: 'sân trường giờ ra chơi / lớp 11A1 (tầng 2)', c_thao: 'sân trường giờ ra chơi / lớp 11A3 (tầng 2)' };
+const GROUP_MEET = { khoa: 'sân trường / lớp 10A1', vy: 'sân trường / lớp 10A1', dat: 'sân trường / lớp 10A3', ngan: 'sân trường / lớp 11A1', a_hung: 'sân trường giờ ra chơi / lớp 12A1 (tầng 2)', c_mai: 'sân trường giờ ra chơi / lớp 12A2 (tầng 2)', a_phong: 'sân trường giờ ra chơi / lớp 11A1 (tầng 2)', c_thao: 'sân trường giờ ra chơi / lớp 11A3 (tầng 2)' };
 // người trong nhóm hay nhắn chuyện phiếm: [tên, look]
 const GROUP_PEOPLE = { x1: ['Tú · 10A2', 'x1'], x2: ['Hương · 10A2', 'x2'], x3: ['Duy · 10A3', 'x3'], x4: ['Nhi · 10A4', 'x4'], m1: ['Quang · lớp trưởng 10A1', 'c1'], m3: ['Tuấn · 10A1', 'v3'] };
 const GROUP_CHAT = [
@@ -1017,7 +1019,7 @@ const MISCHIEF = {
 // leave: không có mặt trong lớp (trốn tiết nếu trùng giờ học) · inside: vẫn ở trong khuôn viên trường · day: chỉ đi được khi trời còn sáng
 // Sau giờ học / ngày nghỉ, các trò "leave" (trừ inside) chỉ là đi chơi bình thường: không ai bắt, không bị phạt (xem OUTING_FRIEND_RATE).
 const OUTING_FRIEND_RATE = 0.75;   // đi chơi đàng hoàng thì ít "kỷ niệm liều lĩnh" hơn: điểm thân thiết × 0,75
-const FRIEND_LIKES = { quang: ['dabong', 'cantin', 'thinghiem'], khoa: ['dabong', 'arcade', 'trasua', 'nui', 'cantin'], vy: ['trasua', 'thinghiem', 'tttm'], dat: ['trasua', 'arcade', 'dabong', 'cantin'], ngan: ['trasua', 'tttm', 'arcade'], kimngan: ['cantin', 'trasua'], phuc: ['trasua', 'tttm', 'arcade'], chau: ['trasua', 'tttm'], ngoc: ['thinghiem', 'cantin'], nhien: ['trasua'], mien: ['cantin', 'trasua'], lam: ['nui', 'trasua'], trung: ['dabong'], ha: ['nui', 'trasua'], linh: ['tttm', 'trasua'] };
+const FRIEND_LIKES = { quang: ['dabong', 'cantin', 'thinghiem'], khoa: ['dabong', 'arcade', 'trasua', 'nui', 'cantin'], vy: ['trasua', 'thinghiem', 'tttm'], dat: ['trasua', 'arcade', 'dabong', 'cantin'], ngan: ['trasua', 'tttm', 'arcade'], kimngan: ['cantin', 'trasua'], phuc: ['trasua', 'tttm', 'arcade'], chau: ['trasua', 'tttm'], ngoc: ['thinghiem', 'cantin'], nhien: ['trasua'], mien: ['cantin', 'trasua'], lam: ['nui', 'trasua'], trung: ['dabong'], ha: ['nui', 'trasua'], linh: ['tttm', 'trasua'], bao: ['cantin', 'trasua', 'arcade'], long: ['cantin'] };
 const INVITE_CHANCE = 0.2, INVITE_MAX_PER_DAY = 2;
 const INVITE_TEXT = {
   trasua: '“Ê, trốn ra quán trà sữa đi, tớ khao… à mà thôi, chia đôi.”',
@@ -1065,7 +1067,10 @@ const FRIENDS = {
   vy: { name: 'Vy', note: 'Hoa khôi của trường, lớp phó học tập', g: 'girl', seat: 'bàn bên phải', duel: 'gà', bday: [1, 8] },
   // mã 'dat' (giữ để không vỡ file lưu): Lâm Nhật Khang — ca sĩ nhí “KAN”, chuyển về 10A3 từ mùa Đông lớp 10 (04zb_story2.js)
   dat: { name: 'Khang', note: 'Ca sĩ nhí KAN, chuyển về lớp 10A3, mê những việc bình thường', g: 'boy', seat: 'lớp 10A3', cls: '10A3', duel: 'caothu', bday: [2, 20] },
-  ngan: { name: 'Thư', note: 'Chị khoá trên lớp 11A1, mê thể thao', g: 'girl', seat: 'lớp 11A1', senior: true, duel: 'gà', bday: [0, 25] },
+  // đàn anh/chị khoá trên (senior: tốt nghiệp ở lễ “Tiễn khóa trên” cuối lớp 11 của mình, sau đó chỉ còn nhắn tin — 04zc_story3.js)
+  ngan: { name: 'Thư', note: 'Chị khoá trên 11A1, đội trưởng bóng chuyền nữ', g: 'girl', seat: 'lớp 11A1', senior: true, duel: 'gà', bday: [0, 25] },
+  bao: { name: 'Bảo', note: 'Anh khoá trên 11A3, trưởng ban văn nghệ Đoàn, “Bảo Lầy”', g: 'boy', seat: 'lớp 11A3', cls: '11A3', senior: true, duel: 'kha', bday: [1, 3] },
+  long: { name: 'Long', note: 'Anh khoá trên 11C4, ít nói, làm ở tiệm sửa xe', g: 'boy', seat: 'lớp 11C4', cls: '11C4', senior: true, duel: 'caothu', bday: [3, 18] },
   // Quang (mã ngoại hình c1 — nhân vật “học bá” tóc rẽ hai mái, đeo kính): lớp trưởng 10A1, học bá Toán, mẹ bán hàng ở chợ Bờ Đông (04z_quang.js)
   quang: { name: 'Quang', note: 'Lớp trưởng 10A1, học bá Toán, mê thẻ cầu thủ', g: 'boy', seat: 'bàn đầu', duel: 'caothu', bday: [3, 5] },
   // tuyến truyện mới (04za_story.js): Kim Ngân (mã ngoại hình hậu đậu), Phúc (đại gia, mã c7), Châu (chuyển trường từ mùa Xuân lớp 10)
@@ -1113,7 +1118,7 @@ const TEACHERS = {
   hanh: { name: 'Cô Hằng', note: 'Chủ nhiệm · dạy Văn, Sinh', look: 'teacherA', subj: ['van', 'sinh', 'shl', 'cc', 'th_sinh'] },
   lan: { name: 'Cô Lan', note: 'Dạy Anh, Hoá, Địa', look: 'teacherB', subj: ['anh', 'hoa', 'dia', 'th_hoa'] },
   tung: { name: 'Thầy Tùng', note: 'Dạy Toán, Lý, Sử', look: 'teacherC', subj: ['toan', 'ly', 'su', 'th_ly'] },
-  manh: { name: 'Thầy Mạnh', note: 'Dạy Thể dục', look: 'teacherM', subj: ['td'] },
+  manh: { name: 'Thầy Hùng', note: 'Dạy Thể dục, HLV bóng chuyền', look: 'teacherM', subj: ['td'] },   // mã 'manh' giữ cho file lưu cũ
   quan: { name: 'Thầy Quân', note: 'Dạy Quốc phòng', look: 'teacherQ', subj: ['qp', 'th_qp'] },
   nghiem: { name: 'Thầy Nghiêm', note: 'Giám thị', look: 'giamthi', subj: [] },
 };
@@ -1132,7 +1137,7 @@ const SOCIETY = {
   baove: { name: 'Bác Thìn', note: 'Bảo vệ cổng trường 30 năm, nuôi mèo vàng Đại Ca', look: 'guard' },
   taixe: { name: 'Bác tài', note: 'Lái xe bus', look: 'driver' },
   soatve: { name: 'Cô soát vé', note: 'Ga Hoa Phượng', look: 'clerk' },
-  a_hung: { name: 'Anh Hùng', note: 'Khoá trên · 12A1, bí thư Đoàn trường', look: 'sA' },
+  a_hung: { name: 'Anh Huy', note: 'Khoá trên · 12A1, bí thư Đoàn trường', look: 'sA' },
   c_mai: { name: 'Chị Mai', note: 'Khoá trên · 12A2, đội trưởng văn nghệ', look: 'sB' },
   a_phong: { name: 'Anh Phong', note: 'Khoá trên · 11A1, đội trưởng đội bóng', look: 'sC' },
   c_thao: { name: 'Chị Trang', note: 'Khoá trên · 11A3, lớp phó học tập', look: 'sD' },
@@ -1142,7 +1147,7 @@ const SOCIETY = {
   thitruong: { name: 'Ông thị trưởng', note: 'Thị trưởng thành phố Hoa Phượng', look: 'mayor' },
   bac_tu: { name: 'Bác Tư', note: 'Hàng xóm phố Bờ Đông · về hưu', look: 'principal' },
   co_lanh: { name: 'Cô Lành', note: 'Hàng xóm phố Bờ Đông · bán bánh cuốn', look: 'vendor' },
-  anh_long: { name: 'Anh Long', note: 'Đầu bếp nhà hàng Sen Hồng', look: 'chef' },
+  anh_long: { name: 'Anh Lộc', note: 'Đầu bếp nhà hàng Sen Hồng', look: 'chef' },
 };
 const SOC_GAIN = 2;
 // Mã thử nghiệm (dán vào ô "Dán mã" trong Cài đặt, không phân biệt hoa thường)
@@ -1336,7 +1341,7 @@ const PLACES = {
   nui: { name: 'Núi sau trường', short: 'núi sau trường (picnic)', map: 'nui', x: 200, y: 298, open: [360, 1110] },
   bien: { name: 'Bãi biển', short: 'biển (đi tàu)', map: 'bien', x: 300, y: 160, open: [420, 1200] },
 };
-const PLACE_LIKES = { quang: ['park', 'arcade', 'tea'], khoa: ['arcade', 'park', 'nui'], vy: ['tea', 'mall', 'nui'], dat: ['arcade', 'park', 'bien'], ngan: ['mall', 'tea', 'bien'], kimngan: ['park', 'tea', 'mall'], phuc: ['mall', 'tea', 'arcade'], chau: ['tea', 'mall', 'bien'] , ngoc: ['park', 'nui', 'tea'], nhien: ['tea', 'park', 'nui'], mien: ['mall', 'tea', 'park'], lam: ['nui', 'park', 'bien'], trung: ['park', 'nui', 'bien'], ha: ['nui', 'bien', 'tea'], linh: ['mall', 'tea', 'arcade'] };
+const PLACE_LIKES = { quang: ['park', 'arcade', 'tea'], khoa: ['arcade', 'park', 'nui'], vy: ['tea', 'mall', 'nui'], dat: ['arcade', 'park', 'bien'], ngan: ['mall', 'tea', 'bien'], kimngan: ['park', 'tea', 'mall'], phuc: ['mall', 'tea', 'arcade'], chau: ['tea', 'mall', 'bien'] , ngoc: ['park', 'nui', 'tea'], nhien: ['tea', 'park', 'nui'], mien: ['mall', 'tea', 'park'], lam: ['nui', 'park', 'bien'], trung: ['park', 'nui', 'bien'], ha: ['nui', 'bien', 'tea'], linh: ['mall', 'tea', 'arcade'], bao: ['park', 'arcade', 'tea'], long: ['bien', 'park', 'nui'] };
 const MEET_END = 1290;            // bạn đợi tới 21:30
 const HILL_HOURS = [360, 1110];   // 06:00–18:30: trời tối thì không lên núi
 const MALL = { movie: { price: 45000, mins: 100, stam: 20, friend: 12 }, book: { price: 60000, pts: 10 }, box: { price: 30000, n: 5 }, chicken: { price: 35000, mins: 30, stam: 35, friend: 6 } };
@@ -1520,7 +1525,8 @@ const LOOKS = {
   // dàn nhân vật mới (kiểu vẽ cũ): Nhiên (c9, đàn tranh 10A4), Kim Ngân (mã duyen), anh Hoàng khoá trên
   c9: { ...UNI, hair: '#1c1a22', style: 'long', skirt: true, band: '#d8403a', eye: 'round', skin: '#c98a5a' },
   duyen: { ...UNI, hair: '#5a3a26', style: 'twin', skirt: true, band: '#f07aa8', clip: '#f07aa8', eye: 'big', skin: '#b9784e' },
-  hoang: { ...UNI, hair: '#d0632a', style: 'spiky', badge: '#d9534f', skin: '#d9a070', eye: 'narrow', plaster: true },
+  hoang: { ...UNI, hair: '#d0632a', style: 'spiky', badge: '#d9534f', skin: '#d9a070', eye: 'narrow', plaster: true },   // dáng của anh Long 11C4 (LOOK_OF.long)
+  bao: { ...UNI, hair: '#4a2e1c', style: 'spiky', badge: '#d9534f', eye: 'smile', skin: '#e3ae80', tie: '#d24a36' },   // Bảo 11A3: tóc vuốt dựng, cười suốt
   chau: { ...UNI, hair: '#9a5a3a', style: 'long', skirt: true, clip: '#ff8fb4', earring: '#ffd23a', eye: 'big', skin: '#f4c49a' },   // Châu: tóc nhuộm nâu, kẹp hồng, khuyên tai
   mien: { ...UNI, hair: '#2a2230', style: 'bob', skirt: true, glasses: 'round', glassCol: '#7a4a2a', band: '#7a9a5a', eye: 'round', skin: '#e3ae80' },   // Miên: tóc ngắn ngang vai, kính tròn gọng nâu
   // bạn cùng lớp 10A1 không có tuyến (thay cho các dáng c2–c9 đã thành nhân vật lớp khác)
@@ -1546,6 +1552,8 @@ const OUTFITS = {
   cas_vy: { shirt: '#e98fa5', pants: '#5b4a6b', badge: null },
   cas_dat: { shirt: '#5fae4a', pants: '#2f3550', badge: null },
   cas_ngan: { shirt: '#c9a0f0', pants: '#5b4a6b', badge: null },
+  cas_bao: { shirt: '#ff7a3a', pants: '#2f3550', badge: null, collar: '#ffd23a' },    // Bảo: áo thun cam ban văn nghệ
+  cas_long: { shirt: '#1f1f29', pants: '#34425e', badge: null, collar: '#3a3a48' },    // Long: áo khoác đen
   cas_kimngan: { shirt: '#ffd36e', pants: '#4a5f8a', badge: null },
   cas_phuc: { shirt: '#22283a', pants: '#c9b28a', badge: null },
   cas_chau: { shirt: '#ff9cc4', pants: '#fbfdff', badge: null, glasses: true, glassCol: '#1f1f29' },   // Châu đi chơi đeo kính râm
@@ -1726,7 +1734,7 @@ function faceRect(f) {
 }
 // Mã look → bộ ngoại hình: bạn cùng bàn 'khoa' là Kiệt (lanh lợi); Kim Ngân (bạn chính 'kimngan', bạn cùng lớp 'c10') dùng ngoại hình hậu đậu; Phúc dùng ngoại hình đại gia c7
 // đợt 2: Ngọc (c6), Nhiên (c9), Lam (c4), Trung (c3), Ngân Hà (c2), Linh (c8) dùng lại dáng + avatar có sẵn; Miên có dáng riêng
-const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7', ngoc: () => 'c6', nhien: () => 'c9', lam: () => 'c4', trung: () => 'c3', ha: () => 'c2', linh: () => 'c8' };
+const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7', ngoc: () => 'c6', nhien: () => 'c9', lam: () => 'c4', trung: () => 'c3', ha: () => 'c2', linh: () => 'c8', long: () => 'hoang' };
 const artOf = key => { const a = LOOK_OF[key]; return a ? a() : key; };
 function charSheet(key, outfit) {
   key = artOf(key);
@@ -2178,17 +2186,18 @@ function buildSprites2() {
     R(x, '#fffaf0', 72, 50, 6, 10); R(x, '#e98fa5', 73, 52, 4, 1); R(x, '#5f656f', 73, 55, 4, 1); R(x, '#5f656f', 73, 57, 3, 1);
   });
   /* ---------- xe đẩy xiên que ---------- */
-  def('cart', 38, 40, x => {
+  const cart = (name, vend) => def(name, 38, 40, x => {
     tri(x, '#e2574c', 19, 0, 8, 19);
     for (let j = 0; j < 8; j++) { const w = Math.round(19 * (j + 1) / 8 / 3); R(x, '#fffaf0', 19 - w, j, w * 2, 1); }
     for (let i = 0; i < 5; i++) R(x, i % 2 ? '#e2574c' : '#fffaf0', 2 + i * 7, 7, 7, 3);
     R(x, '#8b8f9c', 18, 9, 2, 12);
-    const v = charSheet('vendor')[0][0]; x.drawImage(v, 4, 8);
+    if (vend) x.drawImage(charSheet('vendor')[0][0], 4, 8);
     R(x, '#c9ccd4', 2, 22, 34, 4); R(x, '#e6e8ee', 2, 22, 34, 1); R(x, '#3b82c4', 2, 26, 34, 9); R(x, '#5a8fd6', 2, 26, 34, 2); R(x, '#2f5a94', 2, 33, 34, 2);
     for (let i = 0; i < 5; i++) { R(x, '#c98f5a', 20 + i * 3, 15, 1, 8); R(x, ['#e2574c', '#f2a93b', '#8b5e3c'][i % 3], 19 + i * 3, 15, 3, 4); }
     ell(x, '#2f2a3a', 8, 36, 3, 3); ell(x, '#8b8f9c', 8, 36, 1, 1); ell(x, '#2f2a3a', 29, 36, 3, 3); ell(x, '#8b8f9c', 29, 36, 1, 1);
     R(x, '#fffaf0', 6, 28, 14, 5); R(x, '#e2574c', 8, 30, 10, 1);
   });
+  cart('cart', true); cart('cart0', false);   // cart0: xe trống, người bán là NPC riêng đứng cạnh (04zc)
   def('fountain', 44, 30, x => {
     ell(x, '#b3aea3', 21.5, 17, 21.5, 12); ell(x, '#d5d1c8', 21.5, 16, 20, 11); ell(x, '#5fb0e0', 21.5, 16, 16, 8); ell(x, '#8fd0f0', 18, 14, 8, 3);
     R(x, '#d5d1c8', 19, 6, 5, 11); R(x, '#eceae4', 19, 6, 2, 11); ell(x, '#d5d1c8', 21.5, 6, 5, 2);
@@ -4078,7 +4087,7 @@ function buildSchool() {
   // học sinh ra sân giờ ra chơi
   const yard = () => yardTime();
   const spots = [[250, 250], [300, 300], [180, 220], [220, 320], [380, 240], [330, 200], [200, 280], [360, 310], [270, 230], [240, 200], [320, 260], [290, 330]];
-  const mates = [['khoa', 'Kiệt', 'khoa'], ['vy', 'Vy', 'vy'], ['dat', 'Khang · 10A3', 'dat'], ['m1', 'Quang · lớp trưởng', 'c1'], ['ngan', 'Thư · 11A1', 'ngan'], ['m3', 'Tuấn', 'v3'], ['m4', 'Mai', 'v4'], ['m2', 'Nhung', 'v9'], ['m5', 'Vũ', 'c5'], ['kimngan', 'Kim Ngân', 'kimngan'], ['phuc', 'Phúc', 'phuc'], ['chau', 'Châu', 'chau'], ...['ngoc', 'nhien', 'lam', 'ha', 'linh'].map(f => [f, FRIENDS[f].name, f])];
+  const mates = [['khoa', 'Kiệt', 'khoa'], ['vy', 'Vy', 'vy'], ['dat', 'Khang · 10A3', 'dat'], ['m1', 'Quang · lớp trưởng', 'c1'], ['ngan', 'Thư · 11A1', 'ngan'], ['bao', 'Bảo · 11A3', 'bao'], ['m3', 'Tuấn', 'v3'], ['m4', 'Mai', 'v4'], ['m2', 'Nhung', 'v9'], ['m5', 'Vũ', 'c5'], ['kimngan', 'Kim Ngân', 'kimngan'], ['phuc', 'Phúc', 'phuc'], ['chau', 'Châu', 'chau'], ...['ngoc', 'nhien', 'lam', 'ha', 'linh'].map(f => [f, FRIENDS[f].name, f])];
   mates.forEach(([id, name, look], i) => {
     const fid = id === 'm1' ? 'quang' : id, fr = !!FRIENDS[fid];         // Quang (m1) là bạn chính
     NPCS.push({ id: 'y_' + id, fid: fr ? fid : null, sid: id, name, look, map: 'school', x: spots[i % spots.length][0], y: spots[i % spots.length][1], dir: i % 4, wander: 34, vis: () => yard() && !isComp(fid) && !!yardPos(id) && !sceneHides(id) && stHere(fid), label: () => (fr ? FRIENDS[fid].name + (fid === 'quang' ? ' (lớp trưởng)' : '') : name), act: () => (fr ? ACT.friend(fid, 'school') : ACT.mate(id)) });
@@ -4166,7 +4175,7 @@ function buildMaps() {
   seasonTrees();                                   // cây đổi màu theo mùa
   buildTrips();                                    // bạn bè, thầy cô, bố mẹ đi học / đi làm theo lịch (04l)
   buildVyStory();
-  buildStory(); buildStory2();                     // tuyến truyện Kiệt, Kim Ngân, Phúc, Châu… (04za) · Ngọc, Nhiên, Miên, Lam, Trung, Ngân Hà, Linh, Khang (04zb)
+  buildStory(); buildStory2(); buildStory3();                     // tuyến truyện Kiệt, Kim Ngân, Phúc, Châu… (04za) · Ngọc, Nhiên, Miên, Lam, Trung, Ngân Hà, Linh, Khang (04zb) · Bảo, Long, Thư, thầy Nghiêm, thầy Hùng (04zc)
   buildQuangStory();                               // tuyến truyện Quang: nhà Quang ở phố Bờ Đông, cô Lan ở chợ, chú Thành ở nhà máy (04z)                                  // tuyến truyện Vy: chỗ đứng theo lịch, bố mẹ Vy, nhà hát (04y)
   widenEdgeZones();                                // đi qua mép trái / phải chỗ nào không bị chặn cũng sang được bản đồ kế tiếp
 }
@@ -4247,11 +4256,11 @@ function buildUpstairs() {
     const soc = SENIOR_OF[id], S = SOCIETY[soc];
     seats.forEach(([a, b], k) => {
       if (id === 'l11a1' && k === 2) {                                 // chị Thư (bạn thân, học 11A1)
-        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Thư', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('ngan')) && !isComp('ngan'), label: () => 'Ngân (11A1)', act: () => ACT.friend('ngan', 'school') });
+        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Thư', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => stHere('ngan') && !(yardTime() && !!yardPos('ngan')) && !isComp('ngan') && !sceneHides('l11a1_ngan'), label: () => 'Thư (11A1)', act: () => ACT.friend('ngan', 'school') });
         return;
       }
-      if (id === 'l12a2' && k === 2) {                                 // anh Hoàng, “đầu gấu” khối 12
-        NPCS.push({ id: 'l12a2_hoang', sid: 'r_a_hoang', soc: 'a_hoang', name: 'Anh Hoàng', look: 'hoang', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('hoang')), label: () => 'Anh Hoàng', act: () => ACT.senior('a_hoang') });
+      if (id === 'l11a3' && k === 2) {                                 // anh Bảo (11A3, trưởng ban văn nghệ)
+        NPCS.push({ id: 'l11a3_bao', fid: 'bao', sid: 'bao', name: 'Bảo', look: 'bao', map: id, x: a, y: b, dir: 3, solid: true, vis: () => stHere('bao') && !(yardTime() && !!yardPos('bao')) && !isComp('bao') && !sceneHides('l11a3_bao'), label: () => 'Bảo (11A3)', act: () => ACT.friend('bao', 'school') });
         return;
       }
       const named = k === 1, look = named ? S.look : looks[k % looks.length], name = named ? S.name : (['sB', 'sD', 'sF', 'sH'].includes(look) ? 'Chị lớp ' : 'Anh lớp ') + label;
@@ -4359,7 +4368,7 @@ function buildRooms() {
   // thêm học sinh ra sân cho đông vui + cho mọi học sinh ngoài sân nhập vào các tụ chơi
   for (const [id, a, b, name] of [['x1', 150, 240, 'Tú · 10A2'], ['x2', 420, 300, 'Hương · 10A2'], ['x3', 260, 200, 'Duy · 10A3'], ['x4', 340, 330, 'Nhi · 10A4']]) NPCS.push({ id: 'y_' + id, sid: id, name, look: id, map: 'school', x: a, y: b, dir: 0, wander: 30, vis: () => yardTime() && !!yardPos(id), label: () => name, act: () => ACT.mate(id) });
   // anh chị khoá trên (11, 12): nói chuyện riêng thì được chỉ mẹo học hành, đi lại trong trường
-  for (const [id, soc] of [['sA', 'a_hung'], ['sB', 'c_mai'], ['sC', 'a_phong'], ['sD', 'c_thao'], ['hoang', 'a_hoang']]) { const S = SOCIETY[soc]; NPCS.push({ id: 'y_' + id, sid: id, soc, name: `${S.name} · ${S.note.split(' · ')[1].split(',')[0]}`, look: id, map: 'school', x: 300, y: 260, dir: 0, vis: () => yardTime() && !!yardPos(id), label: () => S.name, act: () => ACT.senior(soc) }); }
+  for (const [id, soc] of [['sA', 'a_hung'], ['sB', 'c_mai'], ['sC', 'a_phong'], ['sD', 'c_thao']]) { const S = SOCIETY[soc]; NPCS.push({ id: 'y_' + id, sid: id, soc, name: `${S.name} · ${S.note.split(' · ')[1].split(',')[0]}`, look: id, map: 'school', x: 300, y: 260, dir: 0, vis: () => yardTime() && !!yardPos(id), label: () => S.name, act: () => ACT.senior(soc) }); }
   // học sinh ngoài sân: đứng theo tụ chơi; nói chuyện với bạn nào thì bạn đó hỏi có vào chơi cùng không
   for (const n of NPCS) if (n.id.startsWith('y_')) {
     const v0 = n.vis; n.vis = () => !!leavePos(n) || ((!v0 || v0()) && yardArrived(n.sid));   // tan học: đi bộ ra cổng rồi mới khuất · buổi sáng: lần lượt tới trường
@@ -4739,7 +4748,7 @@ function buildFamilyPlaces() {
   drawWin(m.x, 40, 9, 22, 13); drawWin(m.x, 240, 9, 22, 13);
   for (const [a, b] of [[30, 50], [110, 50], [190, 50], [30, 110], [110, 110]]) addObj(m, { s: 'rtable', x: a, y: b, sol: [1, 6, 34, 14], label: () => 'Bàn ăn — gọi món', act: () => ACT.restaurant() });
   addObj(m, { s: 'counter', x: 226, y: 104, sol: [1, 4, 16, 23] }); addObj(m, { s: 'counter', x: 242, y: 104, sol: [1, 4, 16, 23] }); addObj(m, { s: 'stove', x: 258, y: 104, sol: [1, 4, 16, 23] });
-  NPCS.push({ id: 'nh_bep', soc: 'anh_long', name: 'Anh Long (đầu bếp)', look: 'chef', map: 'nhahang', x: 248, y: 96, dir: 0, label: () => 'Anh Long — đầu bếp', act: () => ACT.restaurant() });
+  NPCS.push({ id: 'nh_bep', soc: 'anh_long', name: 'Anh Lộc (đầu bếp)', look: 'chef', map: 'nhahang', x: 248, y: 96, dir: 0, label: () => 'Anh Lộc — đầu bếp', act: () => ACT.restaurant() });
   NPCS.push({ id: 'nh_pv', name: 'Chị phục vụ', look: 'c2', outfit: () => 'cas_vy', map: 'nhahang', x: 160, y: 96, dir: 0, wander: 30, label: () => 'Chị phục vụ — gọi món', act: () => ACT.restaurant() });
   [['c4', 'cas_ngan', 44, 78], ['c1', 'cas_dat', 210, 78], ['c8', 'cas_vy', 124, 138]].forEach(([look, of, a, b], i) => NPCS.push({ id: 'nh_k' + i, name: 'Thực khách', look, outfit: () => of, map: 'nhahang', x: a, y: b, dir: 3 }));
 
@@ -7123,7 +7132,7 @@ const LUNCH_JOIN = {
   khao: { fid: 'khoa', msg: () => 'Hôm qua tớ trúng thưởng nắp chai! Ra căn tin tớ khao trà đá với bánh tráng nướng nè!', yes: 'Có khao là có tớ, ra liền!' },
   tapchi: { fid: 'ngan', msg: () => 'Tớ mới mua tạp chí tuần này, có bài trắc nghiệm tính cách vui lắm. Ra ghế đá làm thử với tớ không?', yes: 'Ra liền, chờ tớ với!' },
 };
-const canPing = fid => !grudge(fid) && hasNum(fid) && hearts(fid) >= 1;
+const canPing = fid => !grudge(fid) && stHere(fid) && hasNum(fid) && hearts(fid) >= 1;
 function rollLunchEvent() {
   const list = ['bongda', 'trucnhat'];
   for (const k in LUNCH_JOIN) if (canPing(LUNCH_JOIN[k].fid)) list.push(k);
@@ -7430,7 +7439,7 @@ function phoneInvite(fid, place) {
 }
 // Bạn bè chủ động nhắn: nhắc lịch kiểm tra, rủ đi chơi, tám chuyện
 function friendPing(evening) {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && hasNum(f)); if (!fids.length) return;      // chỉ bạn nào đã cho số mới nhắn
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && hasNum(f)); if (!fids.length) return;      // chỉ bạn nào đã cho số mới nhắn
   const fid = pick(fids), r = Math.random();
   const tmr = G.tests.find(t => t.day === G.day + 1 && !t.done);
   if (evening && tmr && r < 0.45) return inbox(fid, `Mai có ${TEST_NAME[tmr.type]} môn ${SUBJ[tmr.subj].name} đó. Ôn chưa?`);
@@ -7481,7 +7490,7 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 /* ============================================================
  *  TỤ CHƠI NGOÀI SÂN
  * ============================================================ */
-const YARD_KIDS = ['khoa', 'vy', 'dat', 'ngan', 'm1', 'm2', 'm3', 'm4', 'm5', 'x1', 'x2', 'x3', 'x4', 'sA', 'sB', 'sC', 'sD', 'hoang', 'kimngan', 'phuc', 'chau', 'ngoc', 'nhien', 'lam', 'ha', 'linh'];
+const YARD_KIDS = ['khoa', 'vy', 'dat', 'ngan', 'm1', 'm2', 'm3', 'm4', 'm5', 'x1', 'x2', 'x3', 'x4', 'sA', 'sB', 'sC', 'sD', 'bao', 'kimngan', 'phuc', 'chau', 'ngoc', 'nhien', 'lam', 'ha', 'linh'];
 // chỗ đặt từng tụ: [x, y] tâm
 const YARD_SPOT = { dauthe: [196, 272], chat: [250, 256], chat2: [168, 326], danhbai: [200, 206], conquay: [384, 216], dacau: [302, 236], duoibat: [352, 300], rongran: [232, 316], dabong: [584, 250], trontim: [448, 304], eat: [150, 192], eat2: [80, 116] };
 const HIDE_SPOTS = [[448, 174], [150, 334], [70, 203], [110, 174], [22, 200]];          // núp sau gốc cây, bụi rậm
@@ -8278,7 +8287,7 @@ async function tvTalk(kind) {
 const SENIOR_TIPS = {
   a_hung: ['Thi học kỳ hay ra mấy phần cuối chương lắm, ôn kỹ đoạn đó nhé em.', 'Hạnh kiểm chốt hai tuần một lần, đừng để bị giám thị ghi tên nhiều quá.', 'Đoàn trường sắp có hội thi gói bánh chưng trước Tết đấy, lớp em đăng ký chưa?'],
   c_mai: ['Phòng nhạc ở dãy nhà chính, nghỉ trưa vào tập hát là lên tay nhanh lắm.', 'Muốn lên sân khấu văn nghệ thì luyện máy nhảy ở khu game cũng được đó!', 'Giao thừa năm nào trên núi sau trường cũng có hội chợ, vui cực!'],
-  a_phong: ['Thể lực yếu thì sáng tập hít đất, chiều ra sân đá bóng với tụi anh.', 'Tiết thể dục nhớ mang đồng phục, quên là thầy Mạnh không cho điểm đâu.', 'Đói thì xuống căn tin, cơm trưa hồi nhiều thể lực nhất.'],
+  a_phong: ['Thể lực yếu thì sáng tập hít đất, chiều ra sân đá bóng với tụi anh.', 'Tiết thể dục nhớ mang đồng phục, quên là thầy Hùng không cho điểm đâu.', 'Đói thì xuống căn tin, cơm trưa hồi nhiều thể lực nhất.'],
   a_hoang: ['Ở trường này có gì cứ báo anh, đứa nào bắt nạt em là biết tay anh!', 'Đừng có trốn học ra quán net như anh hồi lớp 10, bị ghi tên mãi đấy.', 'Đá bóng giờ ra chơi thì gọi anh, anh đá tiền đạo.'],
   c_thao: ['Thư viện có tủ sách từng môn, nghỉ trưa vào đọc một cuốn là đỡ lắm.', 'Ngủ trưa ở phòng ngủ trưa đi em, chiều đỡ gục trong lớp.', 'Trước hôm kiểm tra nhớ ôn bài ở bàn học, vào lớp được cộng điểm đó.', 'Ngày nào xui thì đi chùa xin quẻ, hên thì làm bài cũng dễ trúng tủ hơn.'],
 };
@@ -9780,7 +9789,7 @@ function grWho(k) {
   const P = GROUP_PEOPLE[k]; return P ? { name: P[0], look: P[1], outfit: null } : { name: 'Bạn', look: 'c1', outfit: null };
 }
 const grName = k => grWho(k).name;
-const grLow = k => (grIsFriend(k) ? grName(k) : grName(k).replace(/^./, c => c.toLowerCase()));   // “Vy”, “anh Hùng” (giữa câu)
+const grLow = k => (grIsFriend(k) ? grName(k) : grName(k).replace(/^./, c => c.toLowerCase()));   // “Vy”, “anh Huy” (giữa câu)
 const grReq = uid => G.group.reqs.find(r => r.uid === uid);
 const grActive = () => G.tasks.active.filter(t => t.gr);
 // hạn chót: hết giờ ra sân sau tan học (ngày học nửa buổi: hết giờ nghỉ trưa) của hôm nay, hoặc của buổi học kế tiếp
@@ -9810,7 +9819,8 @@ function grPost(by, t, rq, note) {
   UI.toast(note || `Nhóm ${GROUP.name}: ${grName(by)} vừa nhắn — mở Điện thoại (P) để xem`, 'info');
 }
 // người nhờ còn ở trường và không giận mình (bạn thân giận vì bị mách thì không nhờ)
-const grCanAsk = k => (grIsFriend(k) ? !grudge(k) : true);
+// bạn chưa chuyển về / đã nghỉ học (stHere) thì không có trong nhóm
+const grCanAsk = k => (grIsFriend(k) ? !grudge(k) && stHere(k) : true);
 
 // Gọi theo từng mốc 10 phút từ socialTick
 function groupTick(t) {
@@ -9840,7 +9850,7 @@ function grExpire() {
     const late = G.day > r.exp || (G.day === r.exp && G.time >= r.until), old = G.day > r.day || G.time - r.t >= GROUP.claim;
     if (!late && !old) continue;
     r.st = 'gone';
-    const others = Object.keys(GROUP_PEOPLE).concat(Object.keys(FRIENDS), ['a_hung', 'c_mai', 'a_phong', 'c_thao']).filter(k => k !== r.who);
+    const others = Object.keys(GROUP_PEOPLE).concat(Object.keys(FRIENDS).filter(stHere), ['a_hung', 'c_mai', 'a_phong', 'c_thao']).filter(k => k !== r.who);
     const by = pick(others);
     if (!late) r.by = by;
     if (!late) grPush(by, pick([`Để mình giúp ${grLow(r.who)} cho!`, `Mình đang ở gần đó, để mình mang qua cho ${grLow(r.who)} nha.`, `Ok để mình lo vụ này 👍`]));
@@ -14568,6 +14578,8 @@ function stCut(id, title, lines, extra) {
   return playCut(Object.assign({ inPlace: true, bars: true, title, actors: [stA(id, fx, G.y, fx > G.x ? 1 : 2)], hide: stHide(id), steps: [{ fn: () => { G.dir = fx > G.x ? 2 : 1; } }].concat(stL(lines)) }, extra || {}));
 }
 function stDone(id) { const S = stS(id); S.ch++; addMemo('scene', `st_${id}_${S.ch}`); RT.lock = false; UI.hud(); }
+// anh chị khoá trên ra trường sau lễ Tiễn khóa trên (tienDay ở 04zc: ngày học cuối mùa Xuân năm thứ hai) — tính theo lịch, mình có ở lại lớp thì anh chị vẫn ra trường
+const seniorGone = () => G.day > tienDay();
 // bạn này có còn đi học ở trường mình không (Châu chuyển đến từ mùa Xuân lớp 10; có bạn nghỉ học / ở lại lớp / chuyển đi)
 // bạn có ST[id].arrive = [lớp, mùa] thì chỉ có mặt từ đó trở đi (Khang chuyển về từ mùa Đông lớp 10)
 function stHere(id) {
@@ -14575,10 +14587,11 @@ function stHere(id) {
   const S = G.st && G.st[id], A = ST[id] && ST[id].arrive;
   if (S && S.f.gone) return false;
   if (A && !stFrom(...A)) return false;
+  if (FRIENDS[id] && FRIENDS[id].senior && seniorGone()) return false;          // anh chị khoá trên ra trường sau lễ Tiễn khóa trên
   return id !== 'chau' || (!!S && S.ch >= 1 && G.day > (S.inDay || 0));
 }
 // bạn cùng lớp mình (có mặt và không phải bạn lớp khác) — dùng cho các trò trong giờ học
-const mate = f => stHere(f) && !FRIENDS[f].cls;
+const mate = f => stHere(f) && !FRIENDS[f].cls && !FRIENDS[f].senior;
 // mini-game dạng câu hỏi: rounds = [[đề, [đáp án đúng, sai, sai]]] → số câu đúng
 async function stQuiz(id, title, rounds) {
   let ok = 0; const who = typeof id === 'string' ? stWho(id) : id;      // id: mã bạn, hoặc { look } của NPC
@@ -15462,7 +15475,7 @@ async function stTrip(id, map, x, y, label, others, lines) {
 const stPal = (f, n) => stHere(f) && hearts(f) >= (n || 1) && !grudge(f);
 // tin “nóng” cho ngày mai: lễ hội, bài kiểm tra, sinh nhật bạn
 function stTomorrow() {
-  const d = G.day + 1, F = FESTIVALS.find(f => isDate([f.season, f.day], d)), T = upcomingTests().find(t => t.day === d), B = Object.keys(FRIENDS).filter(f => isDate(FRIENDS[f].bday, d));
+  const d = G.day + 1, F = FESTIVALS.find(f => isDate([f.season, f.day], d)), T = upcomingTests().find(t => t.day === d), B = Object.keys(FRIENDS).filter(f => stHere(f) && isDate(FRIENDS[f].bday, d));
   return F ? `mai là ${F.name}!` : T ? `mai kiểm tra ${SUBJ[T.subj].name}, ôn đi!` : B.length ? `mai là sinh nhật ${B.map(f => FRIENDS[f].name).join(', ')}.` : null;
 }
 
@@ -15670,11 +15683,11 @@ const liC1 = () => stBeat('linh', ['Phóng viên báo tường đây! Linh, 10A2
 const liC2 = () => stBeat('linh', ['Số báo vừa rồi ai cũng hỏi câu trích dẫn của cậu đấy.', 'Ban biên tập thiếu người. Cậu làm cộng tác viên nhé? Viết bài có nhuận bút hẳn hoi!'],
   'Linh chìa ra cuốn sổ tay phóng viên.', [['Nhận lời! Cộng tác viên số 1', '“Tuyệt! Cho cậu xem sổ tay của tớ luôn — sinh nhật, sở thích cả trường đấy.”', 5, 10, 'ctv'], ['Tớ viết dở lắm', '“Không sao, tớ sửa cho. Cứ thử nhé!”', 3, 0, 'ctv']],
   { after: () => UI.toast('Mở khoá: xem sổ tay phóng viên của Linh; mỗi tuần viết bài cho báo tường (nhuận bút); sáng sáng Linh báo tin nóng.', 'good') });
-const liC3 = () => stBeat('linh', ['Tin nóng! Có người thấy anh Long 11A3 đứng ở cổng sau trường tới tối mịt, mặt hằm hằm. Ai cũng bảo anh ấy là đầu gấu, chuyên chặn đường đàn em.', 'Tớ định đăng ngay số này. Cậu thấy sao?'],
+const liC3 = () => stBeat('linh', ['Tin nóng! Có người thấy anh Long 11C4 đứng ở cổng sau trường tới tối mịt, mặt hằm hằm. Ai cũng bảo anh ấy là đầu gấu, chuyên chặn đường đàn em.', 'Tớ định đăng ngay số này. Cậu thấy sao?'],
   'Linh đã viết sẵn cái tít: “ĐẦU GẤU CỔNG SAU”.', [['Khoan, kiểm tra thêm hai nguồn đã', '“…Hai nguồn. Bố tớ ngày xưa cũng hay nói vậy.”', 6, 10, 'check'], ['Đăng luôn cho nóng!', '“Chốt! Số báo này sẽ cháy hàng.”', 2, -10, 'rush']]);
 const liC4 = () => (stF('linh', 'rush')
-  ? stBeat('linh', ['Hoá ra anh Long đứng ở cổng sau là để đợi đón em gái học lớp 6 về. Bố mẹ anh ấy đi làm xa.', 'Bài của tớ sai. Cả trường đang chỉ trỏ anh ấy…'], 'Linh cầm tờ báo, tay run run.', [['Cùng cậu đứng trước cả trường đính chính', '“…Cảm ơn cậu đã đứng cạnh tớ.”', 6, 15, 'fix'], ['Im lặng, mọi người sẽ quên thôi', '“…Ừ.”', 1, -10]])
-  : stBeat('linh', ['Cậu nói đúng. Anh Long đứng ở cổng sau là để đợi đón em gái học lớp 6. Bố mẹ anh ấy đi làm xa.', 'Nếu tớ đăng cái tít đó… tớ không dám nghĩ nữa.'], 'Linh xé tờ nháp có cái tít cũ.', [['Viết bài khác: “Người anh ở cổng sau”', '“Ý hay! Bài này lên trang nhất.”', 6, 10, 'fix'], ['Thôi, khỏi viết gì', '“Ừ… nhưng tớ vẫn muốn mọi người biết sự thật.”', 3]]));
+  ? stBeat('linh', ['Hoá ra anh Long đứng ở cổng sau là để đợi đón em Mai 9 tuổi, bé bị hen. Bố anh ấy mất rồi, mẹ làm công nhân may tận tối mới về.', 'Bài của tớ sai. Cả trường đang chỉ trỏ anh ấy…'], 'Linh cầm tờ báo, tay run run.', [['Cùng cậu đứng trước cả trường đính chính', '“…Cảm ơn cậu đã đứng cạnh tớ.”', 6, 15, 'fix'], ['Im lặng, mọi người sẽ quên thôi', '“…Ừ.”', 1, -10]])
+  : stBeat('linh', ['Cậu nói đúng. Anh Long đứng ở cổng sau là để đợi đón em Mai 9 tuổi, bé bị hen. Bố anh ấy mất rồi, mẹ làm công nhân may tận tối mới về.', 'Nếu tớ đăng cái tít đó… tớ không dám nghĩ nữa.'], 'Linh xé tờ nháp có cái tít cũ.', [['Viết bài khác: “Người anh ở cổng sau”', '“Ý hay! Bài này lên trang nhất.”', 6, 10, 'fix'], ['Thôi, khỏi viết gì', '“Ừ… nhưng tớ vẫn muốn mọi người biết sự thật.”', 3]]));
 const liC5 = () => stBeat('linh', ['Có thư nặc danh: quỹ lớp 10A4 bị hụt. Lần này tớ muốn làm thật cẩn thận.', 'Cậu xem sổ quỹ với tớ nhé.'], null, null, { after: async () => {
   const ok = await stQuiz('linh', 'Điều tra quỹ lớp', LI_FUND);
   await stAsk('linh', ok >= 2 ? '“Hoá ra bạn thủ quỹ cộng nhầm và làm mất một hoá đơn. Không ai ăn chặn cả. Bài viết sẽ là “Bài học về sổ sách”, không phải “Bê bối”.”' : '“Mình suýt kết luận sai… May mà hỏi bạn thủ quỹ trước. Cảm ơn cậu đã kiên nhẫn.”', ['Ừ!']);
@@ -15803,7 +15816,7 @@ ACT.canteen = (base => async () => {
   if (c === 'save') return muoiStep3();
 })(ACT.canteen);
 async function muoiStep1() {
-  await UI.ask('Cô Mười', '<p>Cô Mười đang lấy riêng một hộp cơm, gói kỹ, đặt dưới gầm quầy.</p><p>“Phần của thằng Long 11A3 đấy. Nhà nó khó khăn, trưa nào cô cũng để dành. Nó không bao giờ hỏi, cô cũng không bao giờ nói.”</p><p>“Con nào đói mà hết tiền thì cứ bảo cô, cô ghi sổ cho.”</p>', ['Dạ, con cảm ơn cô'], { who: { look: 'coMuoi' } });
+  await UI.ask('Cô Mười', '<p>Cô Mười đang lấy riêng một hộp cơm, gói kỹ, đặt dưới gầm quầy.</p><p>“Phần của thằng Long 11C4 đấy. Nhà nó khó khăn, trưa nào cô cũng để dành. Nó không bao giờ hỏi, cô cũng không bao giờ nói.”</p><p>“Con nào đói mà hết tiền thì cứ bảo cô, cô ghi sổ cho.”</p>', ['Dạ, con cảm ơn cô'], { who: { look: 'coMuoi' } });
   stS('muoi').ch = 1; addMemo('scene', 'st_muoi_1'); meetSoc('cantin');
   RT.lock = false; UI.hud(); UI.toast('Mở khoá: hết tiền thì xin cô Mười ghi sổ một ổ bánh mì.', 'good');
 }
@@ -15866,7 +15879,9 @@ async function canAct() {
   if (C.ch === 0 && !G.daily.canChess) { opts.push('Xin ông một ván cờ tướng'); ids.push('s1'); }
   if (C.ch === 1 && stFrom(11, 0)) { opts.push('Hỏi ông sao thư viện có thợ vào đo đạc'); ids.push('s2'); }
   if (C.ch === 2) { opts.push('Bàn với ông chuyện làm thư viện số'); ids.push('s3'); }
+  if (stS('nghiem').ch === 1 && !stF('nghiem', 'book')) { opts.push('Xem kệ kỷ yếu cũ'); ids.push('yb'); }       // bí mật của thầy Nghiêm (04zc)
   const c = ids.length === 1 ? 'hi' : ids[await UI.ask('Ông Cẩn', '<p>“Cháu cần gì?”</p>', opts.concat('Thôi'), { who })];
+  if (c === 'yb') return nghiemYearbook();
   if (c === 'hi') return UI.ask('Ông Cẩn', '<p>“Sách xếp theo từng môn trên các tủ sát tường. Cháu tới tủ nào thì đọc sách môn đó. Giữ trật tự nhé.”</p>', ['Dạ'], { who });
   if (c === 's1') {
     G.daily.canChess = true;
@@ -15890,6 +15905,472 @@ async function canAct() {
     RT.lock = false; UI.hud(); UI.toast('Ông Cẩn tặng bạn bàn cờ gỗ (lưu trong Lưu bút).', 'good');
   }
 }
+
+'use strict';
+/* ============================================================
+ *  04zc. TUYẾN TRUYỆN — ĐỢT 3: ĐÀN ANH, ĐÀN CHỊ KHOÁ TRÊN (cùng khung 04za/04zb)
+ *   Bảo 11A3 (lớp + sân trường) · Long 11C4 (nhà xe cổng sau, dáng 'hoang') · Thư 11A1 (mã 'ngan'; sáng sớm chạy ở sân vận động)
+ *   Khoá trên ra trường ở lễ “Tiễn khóa trên” (ngày học cuối mùa Xuân năm thứ hai) → stHere = false (seniorGone, 04za), chỉ còn nhắn tin
+ *  NPC: thầy Nghiêm (giám thị, G.st.nghiem) · thầy Hùng (thể dục, HLV bóng chuyền, G.st.hung) · bà Tư (sạp xôi, phố Bờ Đông)
+ *       chú Hải (quán nước mía, sân vận động) · chú Sáu (tiệm sửa xe, phố Bờ Đông)
+ * ============================================================ */
+Object.assign(LOOKS, {
+  baTu: { hair: '#d8d8d8', style: 'bun', shirt: '#8a5a3a', pants: '#3a3340', skin: '#c98a5a', eye: 'smile' },
+  longMom: { hair: '#2a2230', style: 'bun', shirt: '#5f8fbf', pants: '#3a4a6b', skin: '#b9784e' },
+  beMai: { hair: '#2a2230', style: 'twin', shirt: '#ffd36e', pants: '#d86a8a', skin: '#e3ae80', eye: 'big', band: '#ff8fb4' },
+  chuSau: { hair: '#2c2733', style: 'buzz', shirt: '#4a5a6a', pants: '#2f3550', skin: '#a8693f', mustache: true, cap: '#d24a36' },
+  chuHai: { hair: '#3a3340', style: 'short', shirt: '#d24a36', pants: '#2a3a6a', skin: '#b9784e', eye: 'smile' },
+  coHong: { hair: '#5a3020', style: 'long', shirt: '#e8e0c8', pants: '#3a3340', skin: '#f4c49a', glasses: true },
+});
+Object.assign(PNAME, { baTu: 'Bà Tư', longMom: 'Cô Hiền', beMai: 'Bé Mai', chuSau: 'Chú Sáu', chuHai: 'Chú Hải', coHong: 'Cô Hồng' });
+Object.assign(MSG_TAM, {
+  bao: ['Cuối tuần có kèo gì chưa? Chưa thì để anh lo!', 'Bà anh hỏi sao lâu không thấy em ghé sạp xôi.'],
+  long: ['Xe em có kêu lạ không. Kêu thì mang qua.', 'Bé Mai hôm nay đỡ hen rồi.'],
+  ngan: ['Mai 6 giờ sân vận động. Nhóc đến không?', 'Đầu gối chị hôm nay ổn. Đừng lo.'],
+});
+Object.assign(MEMO_NOTES, {
+  bao: 'Ngày sinh nhật của em anh ghi ở trang đầu rồi. Giờ ghi thêm ngày tốt nghiệp.',
+  long: 'Trường này có một đứa không tin tin đồn. Anh nợ em cái bằng này.',
+  ngan: 'Nhóc chạy chậm nhất đội nhưng chưa bao giờ bỏ cuộc. Chị học được cái đó từ nhóc.',
+});
+Object.assign(HANG_ESSAY, {
+  bao: 'anh khoá trên lúc nào cũng cười, chỉ mong có người đến ăn lẩu cùng.',
+  long: 'anh khoá trên bị cả trường đồn là đầu gấu, mà lại chia nửa hộp cơm cho chó hoang.',
+  ngan: 'chị khoá trên dạy em rằng biết dừng lại cũng là một cách để không bỏ cuộc.',
+});
+Object.assign(ST_NPC, { bao: ['l11a3_bao'], long: ['lo_shed'], ngan: ['l11a1_ngan', 'th_run'] });
+
+/* ---------- dữ liệu từng tuyến ---------- */
+const ST3 = {
+  bao: {
+    titles: ['Hội chợ ném vòng', 'Bản đồ chỗ chơi bí mật', 'Tối thứ bảy không ai đến', 'Đêm văn nghệ 20/11', 'Bà nhập viện', 'Tiệc chia tay', 'Hẹn ở bãi sông'],
+    talk: [['“Ném vòng đi em, ba lượt năm nghìn, gây quỹ Đoàn!”', '“Bảo Lầy đây! Có kèo gì vui không?”'],
+      ['“Em biết quán chè hẻm 3 chưa? Chưa thì phí cả tuổi trẻ!”', '“Cả trường gọi anh là Bảo Lầy. Lầy mà có tâm nha.”'],
+      ['“Bà anh bán xôi ba mươi năm rồi, ngon nhất phố Bờ Đông.”', '“Nhà đông người mới vui. Nhà anh thì… hơi rộng.”'],
+      ['“Ban văn nghệ thiếu người, em vào giúp anh không?”', '“Bố mẹ anh bên Hàn, Tết mới gọi video. Quen rồi.”'],
+      ['“Cảm ơn em hôm đó đã đến ăn lẩu.”', '“Có em là có kèo, có kèo là có Bảo!”'],
+      ['“Anh ở lại tỉnh học Du lịch. Gần bà, gần em.”', '“Mỗi Tết, bãi sông nhé. Hứa rồi đấy.”']],
+    msg: { 3: ['Ngủ chưa? Anh vừa nghĩ ra tiết mục mới!', 'Bà anh để phần xôi gấc cho em đó.'], 4: ['Đêm nay nhà im ghê, kể chuyện gì vui đi em.', 'Ban văn nghệ lại bỏ họp… thôi kệ.'], 5: ['Cuối tuần ra bãi sông không? Anh bao chè!', 'Em là đứa đầu tiên anh muốn khoe mọi chuyện.'] },
+    end: {
+      A: ['Hẹn ở bãi sông', 'Bảo học Cao đẳng Du lịch ngay trong tỉnh, cuối tuần vẫn về phụ bà Tư bán xôi. Tết nào hai anh em cũng gặp nhau ở bãi sông, đúng chỗ đầu tiên trên tấm bản đồ vẽ tay. Cuốn sổ sinh nhật của Bảo, trang đầu là ngày sinh nhật của bạn — giờ ghi thêm ngày tốt nghiệp.', 'Ngày sinh nhật của em anh ghi ở trang đầu rồi. Giờ ghi thêm ngày tốt nghiệp.'],
+      B: ['Bảo lên thành phố', 'Bảo lên thành phố làm hướng dẫn viên du lịch. Thỉnh thoảng anh gửi ảnh những nơi mới, kèm một dòng: “Chỗ này chưa có trên bản đồ của anh đâu.”', 'Chỗ này đẹp lắm, khi nào em lên anh dẫn đi!'],
+      C: ['Lời chúc trên trang Đoàn', 'Bảo ra trường lặng lẽ. Hôm bạn tốt nghiệp, trang Đoàn trường đăng một lời chúc ký tên “cựu trưởng ban văn nghệ”.', 'Chúc khoá em tốt nghiệp thật rực rỡ nhé.'],
+    },
+  },
+  long: {
+    titles: ['Cổng sau', 'Hộp cơm cho chó hoang', 'Vụ đánh nhau oan', 'Tiệm chú Sáu', 'Đêm bệnh viện', 'Hội đồng kỷ luật', 'Tấm bằng nghề'],
+    talk: [['“…”', '“Tránh ra. Xe dắt qua.”'],
+      ['“…Ừ.”', '“Đừng đứng đây lâu, người ta lại đồn.”'],
+      ['“Con vàng hôm nay ăn hết rồi.”', '“Anh học lại một năm. Không phải vì đánh nhau.”'],
+      ['“Xích lỏng thì siết, phanh mòn thì thay. Người cũng thế.”', '“Bé Mai thích vẽ. Vẽ anh xấu hoắc.”'],
+      ['“…Cảm ơn hôm đó.”', '“Mai anh làm ca chiều ở tiệm. Rảnh thì qua.”'],
+      ['“Anh sẽ có cái bằng. Hứa.”', '“Ai bắt nạt em thì bảo anh.”']],
+    msg: { 3: ['Xe em có kêu lạ không. Kêu thì mang qua.', 'Hôm nay con vàng đẻ rồi. Bốn con.'], 4: ['Mẹ anh lại tăng ca.', 'Bé Mai ho cả đêm.'], 5: ['Mai qua tiệm. Anh chỉ cho cách vá săm.', '…Cảm ơn. Không có gì. Thế thôi.'] },
+    end: {
+      A: ['Tấm bằng nghề', 'Long tốt nghiệp, có bằng nghề sửa xe máy. Anh mở một tiệm nhỏ cạnh tiệm chú Sáu, hè đầu tiên chở mẹ và bé Mai đi biển. Hôm bạn tốt nghiệp, anh mặc chiếc áo khoác đen, đứng cuối sân vỗ tay to nhất.', 'Trường này có một đứa không tin tin đồn. Anh nợ em cái bằng này.'],
+      B: ['Tin nhắn từ tiệm sửa xe', 'Long ra trường, làm thợ chính ở tiệm chú Sáu. Thỉnh thoảng anh nhắn: “Xe em kêu thì mang qua. Miễn phí.”', 'Xe em kêu thì mang qua. Miễn phí.'],
+      C: ['Cảm ơn vì đã không tin tin đồn', 'Long bỏ học, theo chú Sáu làm thợ. Hôm bạn tốt nghiệp có một tin nhắn không tên: “Cảm ơn vì đã không tin tin đồn.”', 'Cảm ơn vì đã không tin tin đồn.'],
+    },
+  },
+  ngan: {
+    titles: ['5 giờ sáng', 'Thiếu một người', 'Đầu gối', 'Quán nước chú Hải', 'Tuyển đội trẻ tỉnh', 'Vật lý trị liệu', 'Trận cuối'],
+    talk: [['“Nhóc lớp 10! Thở như kéo bễ thế kia à?”', '“Chị là Thư, đội trưởng bóng chuyền nữ.”'],
+      ['“Sáng mai 6 giờ, sân vận động. Không đến là thua.”', '“Uống nước mía không? Chị bao.”'],
+      ['“Bố chị từng đánh bóng chuyền cho đội tỉnh đấy.”', '“Em gái chị là Khuê, nhỏ hơn nhóc một tuổi, lì y chang chị.”'],
+      ['“Chạy thêm vòng nữa! …Đùa thôi, nghỉ đi.”', '“Mẹ chị làm kế toán, muốn chị học kế toán. Chị thì muốn ở trên sân.”'],
+      ['“Cảm ơn nhóc đã không coi chị là người sắt.”', '“Hôm nay đầu gối chị không đau. Vui ghê.”'],
+      ['“Sau này chị làm huấn luyện viên, nhóc làm trợ lý nhé.”', '“Nhóc là đồng đội chạy sáng tốt nhất của chị.”']],
+    msg: { 3: ['Dậy chưa nhóc? 5 giờ 45 rồi đó!', 'Hôm nay chị đập bóng được 20 quả liền.'], 4: ['Đầu gối chị hơi nhức… không sao đâu.', 'Bố chị lại kể chuyện hồi đánh cho đội tỉnh.'], 5: ['Nhóc là đồng đội tốt nhất của chị đó!', 'Sáng mai chạy không? Chị đợi ở cổng sân vận động.'] },
+    end: {
+      A: ['Trận cuối', 'Đầu gối Thư lành hẳn sau một năm tập vật lý trị liệu. Chị không thi đấu chuyên nghiệp nữa mà học Sư phạm Thể dục, về làm huấn luyện viên đội trẻ — đội đầu tiên chị dẫn có cả Khuê, em gái chị.', 'Nhóc chạy chậm nhất đội nhưng chưa bao giờ bỏ cuộc. Chị học được cái đó từ nhóc.'],
+      B: ['Bảng tính và sân bóng', S => (S.f.hid ? 'Đầu gối Thư chấn thương nặng sau buổi thử việc đội trẻ tỉnh, chị phải bỏ bóng chuyền thi đấu. Chị học Kế toán như mẹ; sáng sáng vẫn ra sân vận động đi bộ, nhìn bọn nhỏ chạy.' : 'Thư học Kế toán như mẹ, cuối tuần vẫn ra sân vận động chạy bộ và đánh bóng chuyền phong trào.'), 'Sáng mai 6 giờ, sân vận động. Đừng ngủ nướng!'],
+      C: ['Chấn thương', 'Đầu gối Thư chấn thương nặng. Chị bỏ bóng chuyền, ít ra sân vận động hẳn.', 'Nhóc nhớ giữ gìn sức khoẻ nha.'],
+    },
+  },
+};
+Object.assign(ST, ST3);
+Object.assign(MEMO_SCENES, Object.fromEntries(Object.entries(ST3).flatMap(([id, D]) => D.titles.map((t, i) => [`st_${id}_${i + 1}`, { name: `${FRIENDS[id].name} · ${t}`, icon: ['sc_skip', 'sc_movie', 'm_cards', 'sc_hopph', 'b_hocba', 'sc_hsg', 'sc_totnghiep'][i], desc: `Chương ${i + 1} tuyến ${FRIENDS[id].name}: ${t}.` }]))));
+Object.assign(MEMO_SCENES, {
+  st_nghiem_1: { name: 'Thầy Nghiêm · Diêm Vương', icon: 'sc_skip', desc: 'Thầy giám thị “Diêm Vương” và tiếng còi khắp sân trường.' },
+  st_nghiem_2: { name: 'Thầy Nghiêm · Tấm ảnh kỷ yếu', icon: 'sc_hopph', desc: 'Ba mươi năm trước, thầy Nghiêm từng là học sinh cá biệt.' },
+  st_nghiem_3: { name: 'Thầy Nghiêm · Một cơ hội', icon: 'b_hocba', desc: 'Thầy Nghiêm đứng ra xin cho Long một cơ hội.' },
+  st_hung_1: { name: 'Thầy Hùng · Thêm một vòng!', icon: 'sc_movie', desc: 'Thầy Hùng dạy thể dục: “Thêm một vòng!”' },
+  st_hung_2: { name: 'Thầy Hùng · Đầu gối của Thư', icon: 'sc_hopph', desc: 'Thầy Hùng biết chuyện đầu gối của Thư và đưa chị đi khám.' },
+  st_tien: { name: 'Lễ Tiễn khóa trên', icon: 'sc_totnghiep', desc: 'Ký áo, tặng hoa, tiễn các anh chị khoá trên ra trường.' },
+});
+
+/* ---------- chỗ đứng, tiện ích chung ---------- */
+const nextSat = () => { let d = G.day + 1; while (cal(d).dow !== 5) d++; return d; };
+const nextOff = () => { let d = G.day + 1; while (isSchoolDayRaw(d)) d++; return d; };
+const hkPast = () => G.day > hkDayOf(cal(G.day).year);
+const BT_XY = [200, 262], SAU_XY = [930, 262], HAI_XY = [530, 296];       // sạp xôi bà Tư, tiệm chú Sáu (phố Bờ Đông) · quán nước chú Hải (sân vận động)
+ST_PLACE.long = () => schoolToday() && (yardTime() || afterSch(1080));     // Long đứng ở nhà xe cổng sau giờ ra chơi và sau giờ học
+// gọi điện lúc tối (chương 5 của Bảo, Long): đủ điều kiện mở chương và có số thì tự gọi; chưa có số thì gặp mới kể
+const stReady = (fid, n) => { const S = stS(fid), C = ST_CH[fid][n]; return S.ch === n && !S.inv && !S.f.gone && !(S.wait && G.day < S.wait) && hearts(fid) >= C.h && S.tr >= (C.tr || 0) && stFrom(...C.from) && stHere(fid); };
+function buildStory3() {
+  NPCS.push({ id: 'lo_shed', fid: 'long', name: 'Long', look: 'long', outfit: () => friendOutfit('long'), map: 'school', x: 508, y: 112, dir: 3,
+    vis: () => stAt('long') && !sceneHides('lo_shed'), label: () => 'Long — đứng một mình ở nhà xe cổng sau', act: () => ACT.friend('long', 'school') });
+  NPCS.push({ id: 'th_run', fid: 'ngan', name: 'Thư', look: 'ngan', outfit: () => 'cas_ngan', map: 'svd', x: 420, y: 330, dir: 1, wander: 40,
+    vis: () => stF('ngan', 'run') && inWin(G.time, 360, 480) && !raining() && !tetTime() && !isComp('ngan') && !meetToday('ngan') && !stS('ngan').f.gone && !sceneHides('th_run'),
+    label: () => 'Chị Thư — chạy bộ buổi sáng', act: () => ACT.friend('ngan', 'svd') });
+  NPCS.push({ id: 'nghiem_y', name: 'Thầy Nghiêm', look: 'giamthi', map: 'school', x: 270, y: 150, dir: 0, wander: 24, vis: () => yardTime() && !sceneHides('nghiem_y'), label: () => 'Thầy Nghiêm — giám thị', act: () => nghiemAct() });
+  NPCS.push({ id: 'hung_f', name: 'Thầy Hùng', look: 'teacherM', map: 'school', x: 610, y: 206, dir: 2, vis: () => afterSch(1080) && !sceneHides('hung_f'), label: () => 'Thầy Hùng — thể dục, HLV bóng chuyền', act: () => hungAct() });
+  // phố Bờ Đông: sạp xôi bà Tư (buổi sáng), tiệm sửa xe chú Sáu
+  const D = MAPS.dong, open = (a, b) => () => inWin(G.time, a, b) && !tetTime();
+  addObj(D, { s: 'cart0', x: BT_XY[0] - 44, y: BT_XY[1] - 30, sol: [1, 22, 38, 18], label: () => 'Sạp xôi bà Tư', act: () => baTuAct() });
+  NPCS.push({ id: 'ba_tu', name: 'Bà Tư', look: 'baTu', map: 'dong', x: BT_XY[0], y: BT_XY[1], dir: 0, vis: open(360, 600), label: () => 'Bà Tư — sạp xôi', act: () => baTuAct() });
+  for (const [s2, a] of [['bike', SAU_XY[0] - 60], ['moto50', SAU_XY[0] + 24]]) addObj(D, { s: s2, x: a, y: SAU_XY[1] - 20, sol: [2, 12, SPR[s2].width - 4, 9] });
+  NPCS.push({ id: 'chu_sau', name: 'Chú Sáu', look: 'chuSau', map: 'dong', x: SAU_XY[0], y: SAU_XY[1], dir: 0, vis: open(420, 1140), label: () => 'Chú Sáu — tiệm sửa xe', act: () => sauAct() });
+  // sân vận động: quán nước mía chú Hải
+  addObj(MAPS.svd, { s: 'cart0', x: HAI_XY[0] - 44, y: HAI_XY[1] - 30, sol: [1, 22, 38, 18], label: () => 'Quán nước mía chú Hải', act: () => haiAct() });
+  NPCS.push({ id: 'chu_hai', name: 'Chú Hải', look: 'chuHai', map: 'svd', x: HAI_XY[0], y: HAI_XY[1], dir: 0, vis: open(360, 1200), label: () => 'Chú Hải — quán nước mía', act: () => haiAct() });
+}
+
+/* ============================== BẢO ============================== */
+const BAO_RING = [['Lượt đầu: chai nước ngọt hàng trước, cổ chai to.', ['Ném nhẹ tay, vòng bay thấp và thẳng', 'Ném thật mạnh cho xa', 'Nhắm mắt ném bừa']],
+  ['Lượt hai: con gấu bông ở hàng giữa.', ['Nghiêng người, xoay cổ tay cho vòng nằm ngang', 'Ném dựng đứng cái vòng', 'Ném hai vòng một lúc']],
+  ['Lượt cuối: hộp quà to ở hàng sau cùng.', ['Hít một hơi, ném vồng lên cho vòng rơi xuống', 'Ném thẳng như phi tiêu', 'Nhờ Bảo ném hộ']]];
+async function baoC1() {
+  RT.lock = true;
+  await stCutN('bao', [], ['Hội chợ gây quỹ của Đoàn đây! Ném vòng ba lượt, trúng là có quà!', '@Anh là…?', 'Trần Gia Bảo, 11A3, trưởng ban văn nghệ Đoàn. Cả trường gọi “Bảo Lầy”. Thử một lượt đi em, anh mời!']);
+  const ok = await stQuiz('bao', 'Ném vòng ở hội chợ Đoàn', BAO_RING);
+  if (ok >= 2) {
+    await stAsk('bao', '“Trúng hai phát! Tay em có nghề đấy. Cho anh xin số, có kèo gì anh rủ nha!”', ['Dạ được ạ']);
+    if (!hasNum('bao')) G.phone.contacts.push('bao');
+    addFriend('bao', 6); stTr('bao', 5); UI.toast('Bảo đã lưu số của bạn (danh bạ, phím P).', 'good');
+  } else { await stAsk('bao', '“Trượt hết à? Không sao, anh tặng em cây kẹo mút an ủi. Lần sau quay lại phục thù nhé!”', ['Hì, cảm ơn anh']); addFriend('bao', 3); }
+  stDone('bao');
+}
+const baoC2 = () => stBeat('bao', ['Lên lớp 10 mà chưa biết chỗ nào chơi thì phí cả tuổi trẻ. Đây, bản đồ của anh!', '@(Tờ giấy vẽ tay: “Bãi sông lúc hoàng hôn” · “Quán chè hẻm 3” · “Đồi sim sau núi”.)', 'Ba chỗ này anh chưa chỉ cho ai đâu. Cuối tuần rảnh thì nhắn anh, anh dẫn đi.'],
+  'Bảo nháy mắt, gấp tờ bản đồ nhét vào túi áo bạn.', [['Cuối tuần này đi luôn!', '“Chốt! Có kèo là có Bảo.”', 6, 5, 'map'], ['Em sợ bị mắng vì đi chơi', '“Đi đúng giờ, về đúng giờ thì ai mắng. Anh đưa em về trước tối.”', 3, 5, 'map']],
+  { after: () => UI.toast('Mở khoá: ngày nghỉ đi “kèo” cùng Bảo (mỗi tuần, hồi thể lực).', 'good') });
+async function baoC3() {
+  RT.lock = true; const d = nextSat();
+  await stAsk('bao', `“Tối thứ bảy (${dateLabel(d)}) nhà anh nấu lẩu, anh rủ cả ban văn nghệ rồi! Nhà anh ở phố Bờ Đông, ngay sau sạp xôi của bà. 18 giờ nhé!”`, ['Em sẽ đến']);
+  stS('bao').inv = { kind: 'lau', day: d, from: 1080, to: 1200, map: 'dong', x: BT_XY[0], y: BT_XY[1] };
+  RT.lock = false; UI.hud(); UI.toast(`Hẹn: lẩu nhà Bảo, ${dateLabel(d)} 18:00–20:00, phố Bờ Đông (chỗ sạp xôi bà Tư).`, 'info');
+}
+ST_INV.lau = async () => {
+  await stCutN('bao', [{ look: 'baTu' }], ['…Em đến rồi à! Vào đi, vào đi!', '@(Nồi lẩu to, mười cái bát. Chỉ có Bảo, bà Tư, và bạn.)', 'Ờ… chắc tụi nó bận. Ban văn nghệ mà, ai cũng bận.', [1, 'Thằng Bảo rủ cả chục đứa. Năm nào cũng thế, rốt cuộc chỉ có bà với nó.'], 'Bà!… Thôi, ăn đi em. Bố mẹ anh ở Hàn Quốc, Tết mới gọi video. Nhà vui nhất là lúc đông người, mà…', 'Cảm ơn em đã đến. Thật đấy.']);
+  return stBeat('bao', null, '“Từ giờ tối nào buồn anh nhắn em được không? Anh hay thức khuya.”', [['Anh nhắn lúc nào cũng được', '“Hehe, em đừng hối hận nha!”', 6, 10, 'night'], ['Tối em phải học bài', '“Ừ, anh hiểu. Học đi.”', 3]],
+    { after: () => { gainStam(15); advanceTime(90); stSet('bao', 'xoi'); UI.toast('Mở khoá: buổi sáng ghé sạp xôi bà Tư ở phố Bờ Đông nhận phần xôi (+10 thể lực, mỗi ngày).', 'good'); } });
+};
+ST_MISS.lau = (S, say) => { say('Nồi lẩu nguội rồi. Chẳng ai đến cả… Thôi, quen rồi.'); S.ch = 3; addMemo('scene', 'st_bao_3'); };
+const baoC4 = () => stBeat('bao', ['Còn ba ngày nữa là đêm văn nghệ 20/11. Kịch bản, âm thanh, trang trí, tập múa cho lớp 10… anh lo hết.', 'Không sao! Bảo Lầy gánh được hết!', '@(Mắt Bảo thâm quầng, tay cầm năm tờ danh sách.)'],
+  'Bảo cười, nhưng giọng khàn đặc.', [['Em gánh hộ phần trang trí', '“Thật hả? Cứu tinh của anh!”', 6, 0, 'carry'], ['Anh phải nhờ người khác, đừng ôm hết một mình', '“…Ừ. Chắc tại anh sợ nhờ thì người ta từ chối.”', 4, 10, 'ask']],
+  { after: async k => {
+    if (k === 0) { useStam(15, true); addStat('kheotay', 2); advanceTime(120); }
+    await stAsk('bao', '“Đêm diễn thành công rồi! Đây, vé mời của ban văn nghệ: sân vận động có sự kiện gì là anh để dành cho em một vé.”', ['Cảm ơn anh!']);
+    stSet('bao', 'ticket'); addStat('vannghe', 2); UI.toast('Mở khoá: mỗi mùa xin Bảo một vé mời sự kiện ở sân vận động.', 'good');
+  } });
+async function baoC5(w) {
+  RT.lock = true;
+  if (w === 'call') await UI.ask('Điện thoại', '<p>Điện thoại reo lúc khuya. Là Bảo.</p>', ['Nghe máy'], { who: stWho('bao') });
+  return stBeat('bao', null, '“Em ơi… bà anh ngã ở sạp xôi, đang nằm viện. Bác sĩ bảo phải ở lại cả tuần. Bố mẹ anh bên Hàn giờ đang ngủ, anh không biết gọi ai…”',
+    [['Em vào viện với anh ngay', '“…Em đến thật à. Cảm ơn em.”', 6, 10, 'visit'], ['Sáng mai em phụ anh dọn sạp xôi', '“Ừ… bà mà biết sạp vẫn mở chắc vui lắm.”', 5, 5]],
+    { after: async k => {
+      if (k === 0) { await UI.ask('Bệnh viện tỉnh', '<p>Bà Tư nằm ngủ, tay vẫn nắm chặt tay Bảo. Hai anh em ngồi ở hành lang tới gần nửa đêm, chia nhau gói xôi nguội.</p>', ['…'], { who: { look: 'baTu' } }); useStam(10); advanceTime(60); }
+    } });
+}
+async function baoC6() {
+  RT.lock = true;
+  await stAsk('bao', '“Anh đậu Cao đẳng Du lịch ở tỉnh rồi! Không lên thành phố đâu, ở lại gần bà.”<br>“Mà… chắc chẳng ai làm tiệc chia tay anh đâu nhỉ, haha.”', ['…']);
+  const c = await UI.ask('Tiệc chia tay anh Bảo', '<p>Bảo cười, nhưng bạn nhớ cái nồi lẩu mười bát hôm nào. Tự tay tổ chức tiệc chia tay cho anh ấy?</p>', ['Em sẽ làm tiệc chia tay cho anh!', 'Để sau'], { who: stWho('bao') });
+  if (c !== 0) { stS('bao').wait = G.day + 3; RT.lock = false; return; }
+  const crew = Object.keys(FRIENDS).filter(f => f !== 'bao' && stPal(f, 2)).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0)).slice(0, 3), d = nextSat();
+  Object.assign(stS('bao'), { crew, inv: { kind: 'baoParty', day: d, from: 1050, to: 1200, map: 'song' } });
+  RT.lock = false; UI.hud(); UI.toast(`Hẹn: tiệc chia tay Bảo ở bãi sông, ${dateLabel(d)} 17:30–20:00${crew.length ? ' · đã rủ ' + crew.map(f => FRIENDS[f].name).join(', ') : ''}.`, 'info');
+}
+ST_INV.baoParty = async () => {
+  const crew = (stS('bao').crew || []).filter(f => stPal(f));
+  await stCutN('bao', [{ look: 'baTu' }].concat(crew), ['…Ủa? Sao đông thế này?', '@Tiệc chia tay anh Bảo! Em tổ chức đấy.'].concat(crew.length ? [[2, 'Anh Bảo ơi, ban văn nghệ thiếu anh là toang!']] : [],
+    [[1, 'Thằng Bảo, lần này đông thật rồi nhé.'], 'Bãi sông lúc hoàng hôn… chỗ đầu tiên trên bản đồ của anh.', 'Lần đầu có người làm tiệc cho anh. Anh… không biết nói gì luôn.']));
+  return stBeat('bao', null, '“Hứa với anh: mỗi Tết, ra bãi sông này gặp nhau nhé.”', [['Hứa! Mỗi Tết, bãi sông', '', 6, 10, 'promise']], { after: () => { for (const f of crew) addFriend(f, 2, true); gainStam(10); advanceTime(120); } });
+};
+ST_MISS.baoParty = (S, say) => { say('Anh chờ ở bãi sông tới tối… Chắc em bận. Không sao đâu.'); S.f.alone = G.day + 1; S.ch = 6; addMemo('scene', 'st_bao_6'); };
+async function baTuAct() {
+  if (RT.lock) return;
+  const who = { look: 'baTu' }, gift = stF('bao', 'xoi') && !G.daily.xoiTu && inWin(G.time, 360, 600);
+  const opts = (gift ? ['Nhận phần xôi bà để dành (+10 thể lực)'] : []).concat('Mua một gói xôi gấc (10.000đ)', 'Thôi');
+  const k = await UI.ask('Bà Tư', `<p>“Xôi gấc, xôi đậu đây cháu ơi!${stS('bao').ch >= 3 ? ' Bạn thằng Bảo đấy à, bà để phần rồi.' : ''}”</p>`, opts, { who });
+  if (gift && k === 0) { G.daily.xoiTu = true; gainStam(10); UI.hud(); return; }
+  if (k !== opts.length - 2) return;
+  if (G.money < 10000) return UI.toast('Không đủ tiền.', 'bad');
+  addMoney(-10000, true); gAdd('xoi'); UI.toast('Đã mua một gói xôi gấc (bỏ vào túi).', 'good');
+}
+
+/* ============================== LONG ============================== */
+const loC1 = () => stBeat('long', ['@(Ở cổng sau, xe đạp của bạn tuột xích, dầu đen dính đầy tay.)', '@(Một anh khoá trên mặc áo khoác đen, có vết sẹo nhỏ ở lông mày, ngồi xuống không nói một lời.)', '…', '@(Cạch. Xích vào. Anh ấy lau tay vào quần, đứng dậy định đi.)'],
+  'Đó là Long 11C4 — cả trường gọi là “Long Sẹo”.', [['Em cảm ơn anh! Anh là anh Long phải không ạ?', '“…Ừ. Xích lỏng. Về siết lại.”', 6, 10], ['(Lùi lại rồi chạy mất)', '“…”', 1, -5]]);
+const loC2 = () => stBeat('long', ['@(Sau nhà xe, Long ngồi xổm, mở hộp cơm cô Mười để dành. Ba con chó hoang gầy nhom vẫy đuôi.)', 'Ăn đi. Hôm nay có trứng.', '@(Anh ấy chỉ ăn nửa hộp. Nửa còn lại chia cho lũ chó.)', '…Em thấy rồi à. Đừng nói ai.'],
+  'Long nhìn bạn, ánh mắt không dữ như lời đồn.', [['Em giữ bí mật. Mai em mang thêm cơm cho tụi nó', '“…Con vàng thích xương. Đừng cho ăn cay.”', 6, 10, 'secret'], ['Long Sẹo mà cũng cho chó ăn? Phải kể cả lớp nghe', '“…Tuỳ.”', -3, -10]]);
+async function loC3() {
+  const S = stS('long'); RT.lock = true;
+  if (!S.f.probe) {
+    await stCutN('long', [], ['@(Cả trường đồn: hôm qua Long đánh một đứa lớp 10 chảy máu mũi ở cổng sau. Thầy Nghiêm đã ghi tên.)', 'Anh không đánh nó. Nó ngã xe, anh đỡ dậy thì có người chụp ảnh.', 'Mà ai tin. Long Sẹo thì đánh người là phải rồi.']);
+    stSet('long', 'probe'); RT.lock = false; UI.hud();
+    return UI.toast('Tìm nhân chứng cho Long: hỏi bác Thìn (bảo vệ cổng) và Linh (phóng viên báo tường), rồi quay lại gặp Long.', 'info');
+  }
+  const who = [S.f.w1 && 'bác Thìn', S.f.w2 && 'Linh'].filter(Boolean);
+  return stBeat('long', [`@(Bạn mang lời kể của ${who.join(' và ')} lên phòng giám thị.)`, [1, 'Hừm. Có người thấy cậu ta đỡ em kia dậy… còn ảnh thì cắt mất một nửa.'], [1, 'Được. Tôi xoá tên Long. Còn em — dám đứng ra nói thật, tốt.'], 'Lần đầu có người đứng ra vì anh.'],
+    'Long gãi đầu, không nhìn bạn.', [['Vì anh không làm mà', '“…Cảm ơn.”', 6, 15, 'cleared']], { others: [{ look: 'giamthi' }], after: () => addConduct(who.length >= 2 ? 1 : 0.5, 'đứng ra làm chứng, minh oan cho anh Long') });
+}
+const LO_FIX = [['Xe đạp tuột xích liên tục. Làm gì trước?', ['Kiểm tra độ căng của xích', 'Thay luôn bánh trước', 'Bơm căng lốp']], ['Thay săm xe: bước đầu tiên là gì?', ['Tháo bánh xe ra khỏi khung', 'Bơm căng săm mới', 'Dán miếng vá luôn']],
+  ['Lắp lại phanh: thứ tự nào đúng?', ['Lắp má phanh → luồn dây → siết ốc → bóp thử', 'Siết ốc → bóp thử → lắp má phanh', 'Bóp thử trước rồi mới lắp']]];
+async function loC4() {
+  RT.lock = true;
+  const c = await stAsk('long', '“Chiều nay anh làm ở tiệm chú Sáu, phố Bờ Đông. Muốn xem thì đi.”', ['Đi ạ!', 'Hôm khác nhé']);
+  if (c !== 0) { stS('long').wait = G.day + 2; RT.lock = false; return; }
+  await stTrip('long', 'dong', SAU_XY[0] - 30, SAU_XY[1] + 18, 'Theo Long tới tiệm sửa xe chú Sáu…', [{ look: 'chuSau' }], [[1, 'Bạn thằng Long à? Hiếm đấy! Nó làm ở đây từ năm lớp 9, tay nghề hơn chú rồi.'], 'Chú Sáu bảo học xong lớp 12 thì cho anh đi học nghề, có bằng hẳn hoi.', 'Đây. Em ráp thử cái xe này xem.']);
+  return stBeat('long', null, null, null, { after: async () => {
+    const ok = await stQuiz({ look: 'chuSau' }, 'Ráp xe ở tiệm chú Sáu', LO_FIX);
+    await stAsk('long', ok >= 2 ? '“…Được đấy. Có tay nghề.”' : '“Lắp ngược rồi. Không sao, hồi đầu anh còn tệ hơn.”', ['Hì']);
+    addFriend('long', 4 + ok); stTr('long', 10); addStat('kheotay', 1 + ok); useStam(6, true); advanceTime(60); stSet('long', 'math');
+    UI.toast('Mở khoá: mỗi tuần kèm Toán cho anh Long — dạy một, học hai (+Toán).', 'good');
+  } });
+}
+async function loC5(w) {
+  RT.lock = true;
+  if (w === 'call') await UI.ask('Điện thoại', '<p>Gần nửa đêm, một số máy lạ gọi tới. Là Long.</p>', ['Nghe máy'], { who: stWho('long') });
+  return stBeat('long', null, '“…Em. Anh đây. Bé Mai lên cơn hen, đang ở bệnh viện tỉnh. Mẹ anh còn ca đêm ở xưởng may chưa về. Anh… không biết gọi ai.”',
+    [['Em đến ngay', '', 6, 15, 'hospital'], ['Giờ này em không ra ngoài được…', '“Ừ. Không sao.”', 2]],
+    { after: async k => {
+      if (k !== 0) return;
+      await UI.ask('Bệnh viện tỉnh', '<p>Hành lang bệnh viện lúc nửa đêm. Long ngồi bệt dưới sàn, áo khoác đen trùm lên người bé Mai đang ngủ, bình thở khò khè.</p><p>“Anh tưởng không ai muốn dính vào nhà anh.”</p>', ['…'], { who: stWho('long') });
+      useStam(12); advanceTime(60);
+    } });
+}
+async function loC6() {
+  RT.lock = true;
+  await stCutN('long', [], ['Tháng này anh nghỉ học năm buổi, đi làm thêm lo tiền thuốc cho Mai. Mai trường họp hội đồng kỷ luật.', 'Chắc anh bị đuổi. Cũng đáng.']);
+  const sigs = Object.keys(FRIENDS).filter(f => f !== 'long' && stPal(f, 3)), hang = teacherLv('hanh') >= 2, ng = stS('nghiem').ch >= 2, clr = stF('long', 'cleared');
+  const score = (sigs.length >= 3) + hang + ng + clr, saved = score >= 2;
+  const lines = [{ wait: 400 }, '@(Phòng họp hội đồng kỷ luật. Long đứng cuối phòng, hai tay nắm chặt.)']
+    .concat(sigs.length >= 3 ? [`@Đây là chữ ký của ${sigs.length} bạn, xin cho anh Long một cơ hội.`] : ['@(Bạn chỉ xin được vài chữ ký lèo tèo…)'])
+    .concat(hang ? [[1, 'Long nghỉ là để chăm em. Tôi đề nghị cho em ấy học tiếp, lớp tôi sẽ kèm bài.']] : [])
+    .concat(ng ? [[2, 'Ba mươi năm trước tôi cũng từng đứng đúng chỗ này. Có một người thầy cho tôi cơ hội. Tôi đề nghị cho Long cơ hội đó.']] : [])
+    .concat(clr ? ['@Vụ đánh nhau năm ngoái cũng là oan — thầy Nghiêm đã xoá tên rồi ạ.'] : [])
+    .concat(saved ? [[2, 'Hội đồng quyết định: Long được học tiếp, cảnh cáo, nhà trường miễn học phí học kỳ này.'], 'Anh sẽ học xong. Hứa.'] : [[2, 'Hội đồng quyết định: buộc thôi học.'], '…Ừ. Anh đi làm ở tiệm chú Sáu. Cảm ơn vì đã không tin tin đồn.']);
+  await stCutN('long', [{ look: 'teacherA' }, { look: 'giamthi' }], lines);
+  const S = stS('long');
+  if (saved) { stSet('long', 'saved'); addFriend('long', 6); stTr('long', 10); }
+  else { S.f.gone = G.day + 1; addFriend('long', 2); }
+  if (ng) { const N = stS('nghiem'); if (N.ch < 3) { N.ch = 3; addMemo('scene', 'st_nghiem_3'); } }
+  stDone('long');
+}
+
+/* ============================== THƯ (mã 'ngan') ============================== */
+async function thC1() {
+  RT.lock = true;
+  await stCutN('ngan', [], ['Ê nhóc lớp 10! Thở như kéo bễ thế kia thì sao qua nổi bài chạy của thầy Hùng?', 'Chị là Thư, 11A1, đội trưởng bóng chuyền nữ. Sáng nào chị cũng chạy ở sân vận động.']);
+  const d = nextOff(), c = await stAsk('ngan', `“Dám thách không? Sáng ${dateLabel(d)}, 6 giờ, khu sân vận động. Ai bỏ cuộc trước thì bao nước mía.”`, ['Chơi luôn!', 'Thôi, em ngủ nướng']);
+  if (c !== 0) { addFriend('ngan', 1); stS('ngan').wait = G.day + 3; RT.lock = false; return; }
+  stS('ngan').inv = { kind: 'run', day: d, from: 360, to: 480, map: 'svd' };
+  RT.lock = false; UI.hud(); UI.toast(`Hẹn: chạy bộ với chị Thư, ${dateLabel(d)} 06:00–08:00, khu sân vận động.`, 'info');
+}
+ST_INV.run = async () => {
+  const ok = G.stamina >= 25;
+  await stCutN('ngan', [], ['Đúng giờ đấy, nhóc! Ba vòng quanh sân vận động. Chạy!', { wait: 600 }].concat(ok ? ['@(Vòng thứ ba, chân nặng như chì, nhưng bạn vẫn chạy tới vạch.)', 'Ồ, không bỏ cuộc! Chị thích nhóc rồi đấy.'] : ['@(Hết vòng hai bạn đã thở không ra hơi, phải chống gối đứng lại.)', 'Haha, nhóc thua! Nhưng dậy được lúc 6 giờ là giỏi rồi.']));
+  return stBeat('ngan', null, '“Sáng nào rảnh thì ra đây chạy cùng chị. Chạy đều là thể lực lên, chị bảo đảm.”', [['Sáng nào em cũng ra!', '“Nhớ đấy, chị đợi!”', 6, 10, 'run'], ['Thỉnh thoảng thôi chị ơi…', '“Thỉnh thoảng cũng được. Còn hơn không!”', 4, 5, 'run']],
+    { after: () => { useStam(10, true); addStat('thethao', 2); advanceTime(40); UI.toast('Mở khoá: sáng 06:00–08:00 chạy bộ cùng chị Thư ở sân vận động (tăng thể lực tối đa).', 'good'); } });
+};
+ST_MISS.run = (S, say) => say('Chị chạy một mình rồi nha nhóc. Lần sau đừng ngủ nướng!');
+const thC2 = () => stBeat('ngan', ['Nhóc! Đội bóng chuyền nữ giao hữu với trường bên, thiếu đúng một người đỡ bóng. Vào sân giúp chị!', '@Em có biết chơi đâu…', 'Không cần biết! Đỡ bóng theo nhịp thôi. Một, hai — đỡ!'], null, null, { after: async () => {
+  const r = gameRes(await sceneKeepup(2, 'Đỡ bóng cùng đội bóng chuyền nữ', { ball: true }));
+  await stAsk('ngan', r.win ? '“Đỡ chuẩn! Hôm nay đội thắng có phần của nhóc đấy.”' : '“Rơi bóng vài lần thôi, hồi đầu chị cũng vậy. Lần sau hạ thấp người xuống nhé!”', ['Dạ!']);
+  addFriend('ngan', r.win ? 7 : 4); stTr('ngan', r.win ? 10 : 5); addStat('thethao', r.win ? 3 : 1); useStam(8, true);
+} });
+const thC3 = () => stBeat('ngan', ['@(Sau Hội khoẻ Phù Đổng, bạn thấy Thư ngồi một mình sau khu thi đấu, xoa đầu gối phải, mặt nhăn lại.)', '…Ơ, nhóc. Có gì đâu. Chuột rút thôi.', '@(Đầu gối chị ấy sưng đỏ.)'],
+  'Thư vội kéo ống quần xuống.', [['Chị đau đầu gối lâu rồi đúng không?', '“…Từ hè năm ngoái. Đừng nói với ai, nhất là thầy Hùng. Chị sắp được gọi thử đội trẻ tỉnh.”', 5, 10, 'knee'], ['(Giả vờ không thấy, đưa chị chai nước)', '“Cảm ơn nhóc. …Thật đấy.”', 6, 0]]);
+async function thC4() {
+  RT.lock = true;
+  const c = await stAsk('ngan', '“Chiều nay ra quán nước bố chị ở khu sân vận động không? Nước mía bố chị ép ngon nhất tỉnh.”', ['Đi ạ!', 'Hôm khác nhé']);
+  if (c !== 0) { stS('ngan').wait = G.day + 2; RT.lock = false; return; }
+  await stTrip('ngan', 'svd', HAI_XY[0] - 30, HAI_XY[1] + 18, 'Theo chị Thư ra quán nước chú Hải…', [{ look: 'chuHai' }], [[1, 'Bạn con Thư hả? Ngồi đi, chú ép mía cho.'], [1, 'Hồi trẻ chú đánh bóng chuyền cho đội tỉnh, cùng đội với thầy Hùng trường cháu đấy. Đầu gối hỏng nên chú giải nghệ sớm.'], 'Bố… đừng kể chuyện đầu gối nữa.', [1, 'Ừ thì thôi. Con bé này giống chú, cứng đầu lắm.']]);
+  return stBeat('ngan', null, '“Thấy chưa nhóc, nhà chị sống vì bóng chuyền đấy.”', [['Em hiểu vì sao chị cố thế rồi', '“…Ừ. Nhưng đừng thương hại chị nhé.”', 6, 10], ['Uống nước mía thôi chị!', '“Haha, đúng rồi, uống đi!”', 5, 5]],
+    { after: () => { gainStam(15); advanceTime(60); stSet('ngan', 'mia'); UI.toast('Mở khoá: quán nước chú Hải ở sân vận động — ly nước mía 5.000đ, +15 thể lực (mỗi ngày).', 'good'); } });
+}
+async function thC5() {
+  RT.lock = true; const S = stS('ngan');
+  await stCutN('ngan', [], ['Nhóc ơi! Chị được gọi thử việc đội trẻ tỉnh rồi! Tháng sau kiểm tra.', '@(Nhưng chị ấy đi tập tễnh, đầu gối quấn băng thun.)', 'Đầu gối hả? Uống thuốc giảm đau là được. Nhóc giữ bí mật giùm chị nha.']);
+  const told = stF('ngan', 'told'), can = S.tr >= 60 || told;
+  const k = await UI.ask('Chị Thư', `<p>Thư nhìn bạn, mắt cầu khẩn.</p>${can ? '' : '<p class="dim">Muốn thuyết phục chị đi khám cần Tin tưởng 60 — hoặc báo cho thầy Hùng (HLV bóng chuyền, ở sân thể thao sau giờ học).</p>'}`,
+    ['Em giữ bí mật giùm chị', can ? 'Chị phải đi khám trước đã!' : 'Chị phải đi khám… (chưa đủ tin tưởng)', 'Để em nghĩ đã'], { who: stWho('ngan') });
+  if (k === 2 || (k === 1 && !can)) { if (k === 1) await stAsk('ngan', '“Nhóc thì biết gì! …Xin lỗi. Để chị tự lo.”', ['…']); S.wait = G.day + 2; RT.lock = false; UI.hud(); return; }
+  if (k === 0) { await stAsk('ngan', '“Biết ngay nhóc là đồng minh của chị mà!”', ['…']); addFriend('ngan', 3); stSet('ngan', 'hid'); S.f.alone = G.day + 1; }
+  else {
+    await stCutN('ngan', told ? [{ look: 'teacherM' }] : [], (told ? [[1, 'Thư, nhóc này kể hết với thầy rồi. Lên xe, thầy chở đi khám ngay.']] : ['…Được rồi. Chị đi khám. Nhóc đi cùng chị nhé.'])
+      .concat(['@(Phòng khám bệnh viện tỉnh. Bác sĩ chỉ vào tấm phim chụp đầu gối.)', '@Bác sĩ bảo dây chằng bị giãn, cố thi đấu bây giờ là đứt hẳn. Nghỉ thi đấu một mùa, tập vật lý trị liệu.', 'Một mùa… Ừ. Còn hơn mất cả đời.']));
+    addFriend('ngan', 5); stTr('ngan', 10); stSet('ngan', 'checked');
+  }
+  stDone('ngan');
+}
+const thC6 = () => (stF('ngan', 'hid')
+  ? stBeat('ngan', ['Buổi thử việc đội trẻ tỉnh… đầu gối chị khuỵu xuống giữa sân. Đứt dây chằng.', 'Bác sĩ bảo mổ xong cũng khó đánh chuyên nghiệp được nữa.', 'Không phải lỗi của nhóc. Là chị nhờ nhóc giấu mà.'],
+    'Thư cười, mắt đỏ hoe.', [['Em xin lỗi… lẽ ra em phải nói với thầy', '“…Ừ. Lần sau thấy ai giấu đau, nhóc nhớ nói nhé.”', 4, 5], ['Chị sẽ tập lại được mà', '“Ừ. Chị sẽ cố.”', 5]])
+  : stBeat('ngan', ['Hôm nay buổi vật lý trị liệu thứ hai mươi. Chị co được gối chín mươi độ rồi!', 'Chán nhất là ngồi nhìn đội tập mà mình không được vào sân.', '@(Thư đặt chân lên bậc thang, tập từng nhịp chậm rãi.)'],
+    'Thư nhăn mặt sau mỗi nhịp, nhưng không dừng.', [['Tuần nào em cũng đi tập cùng chị', '“Thật hả? …Có nhóc chạy chậm bên cạnh, chị thấy mình nhanh hẳn.”', 6, 10, 'physio'], ['Chị tự đi được mà, cố lên', '“Ừ, chị tự đi được.”', 3]]));
+
+/* ---------- điều kiện mở từng chương ---------- */
+Object.assign(ST_CH, {
+  bao: [{ h: 0, ok: sch, run: baoC1 }, { h: 1, from: [10, 0], ok: anyW, run: baoC2 }, { h: 2, from: [10, 1], ok: anyW, run: baoC3 },
+    { h: 3, from: [10, 1], ok: sch, run: baoC4 }, { h: 4, tr: 30, from: [11, 1], ok: anyW, run: baoC5 }, { h: 5, tr: 45, from: [11, 2], ok: anyW, run: baoC6 }],
+  // chương 3 Long: đang đi tìm nhân chứng thì nói chuyện bình thường, có ít nhất một lời kể mới mở tiếp
+  long: [{ h: 0, ok: onMap('school'), run: loC1 }, { h: 1, from: [10, 0], ok: onMap('school'), run: loC2 }, { h: 2, from: [10, 1], ok: () => G.map === 'school' && (!stF('long', 'probe') || stF('long', 'w1') || stF('long', 'w2')), run: loC3 },
+    { h: 3, from: [11, 0], ok: () => freeTime() && G.time < 1110, run: loC4 }, { h: 4, tr: 30, from: [11, 1], ok: anyW, run: loC5 }, { h: 5, tr: 45, from: [11, 2], ok: onMap('school'), run: loC6 }],
+  ngan: [{ h: 0, ok: sch, run: thC1 }, { h: 1, from: [10, 0], ok: sch, run: thC2 }, { h: 2, from: [10, 1], ok: () => hkPast() || stFrom(10, 2), run: thC3 },
+    { h: 3, from: [10, 2], ok: () => freeTime() && G.time < 1110, run: thC4 }, { h: 4, tr: 30, from: [11, 0], ok: anyW, run: thC5 }, { h: 5, tr: 45, from: [11, 1], ok: anyW, run: thC6 }],
+});
+ST_TICK.push(() => {
+  for (const [f, run] of [['bao', baoC5], ['long', loC5]]) if (stReady(f, 4) && hasNum(f) && inWin(G.time, 1140, 1290) && !G.daily['call_' + f]) { G.daily['call_' + f] = true; RT.lock = true; run('call'); return true; }
+  return false;
+});
+
+/* ---------- việc làm cùng nhau ---------- */
+const seasonKey = () => cal(G.day).year * 4 + cal(G.day).season;
+const svdFree = () => svdNext(G.day, 3).filter(e => !(e.day === G.day && G.time > e.from + SVD.late) && !G.svd.tix[e.day]);
+ST_OPTS.push((fid, add, where, S) => {
+  if (fid === 'bao' && S.f.map && !schoolToday() && !stWk('bao', 'keo')) add('st_bao_keo', 'Đi “kèo” ngày nghỉ cùng Bảo (mỗi tuần)');
+  if (fid === 'bao' && S.f.ticket && S.tix !== seasonKey() && svdFree().length) add('st_bao_ve', 'Xin Bảo vé mời sự kiện sân vận động (mỗi mùa)');
+  if (fid === 'long' && S.f.math && !stWk('long', 'math')) add('st_lo_math', 'Kèm Toán cho anh Long — dạy một, học hai (mỗi tuần)');
+  if (fid === 'ngan' && S.f.run && where === 'svd' && !G.daily.runTh) add('st_th_run', 'Chạy ba vòng sân vận động cùng chị Thư');
+  if (fid === 'linh' && stS('long').ch === 2 && stF('long', 'probe') && !stF('long', 'w2')) add('st_lo_w2', 'Hỏi Linh về vụ anh Long ở cổng sau');
+});
+Object.assign(ST_DO, {
+  st_bao_keo: async () => { stWkSet('bao', 'keo'); await activity(`Theo Bảo đi kèo: ${pick(['ăn chè hẻm 3', 'ngắm hoàng hôn ở bãi sông', 'hái sim trên đồi sau núi'])}…`, 90, () => { gainStam(10); addFriend('bao', 2); }); },
+  st_bao_ve: async () => {
+    const e = svdFree()[0]; if (!e) return;
+    stS('bao').tix = seasonKey(); G.svd.tix[e.day] = e.kind;
+    await stAsk('bao', `“Vé mời ${e.name} nè (${dateLabel(e.day)}, ${fmtTime(e.from)}). Ghế đẹp nhất đấy, đừng bỏ phí!”`, ['Cảm ơn anh!']);
+  },
+  st_lo_math: async () => { stWkSet('long', 'math'); await activity('Kèm Toán cho anh Long ở nhà xe…', 40, () => { useStam(4); addStat('toan', 2); addFriend('long', 2); }); },
+  st_th_run: async () => { G.daily.runTh = true; await activity('Chạy ba vòng sân vận động cùng chị Thư…', 30, () => { useStam(10, true); addStat('thethao', 2); addFriend('ngan', 1); }); },
+  st_lo_w2: async () => {
+    stSet('long', 'w2');
+    await stAsk('linh', stS('linh').ch >= 3 ? '“Tớ có đủ hai nguồn rồi: bạn lớp 10 kia tự nhận là ngã xe, và tấm ảnh gốc chưa bị cắt. Anh Long chỉ đỡ bạn ấy dậy thôi.”' : '“Để tớ hỏi… Đây, bạn lớp 10 kia tự nhận là ngã xe. Anh Long chỉ đỡ dậy. Tấm ảnh lan truyền bị cắt mất nửa.”', ['Cảm ơn Linh!']);
+  },
+});
+// khoá trên: Bảo nhắn tin đêm khuya (từ chương 3); ra trường rồi thì thỉnh thoảng nhắn hỏi thăm
+const BAO_NIGHT = ['Ngủ chưa? Anh vừa nghĩ ra tiết mục văn nghệ mới, nghe thử không?', 'Bà anh ngủ rồi, nhà im ghê. Kể chuyện gì vui đi em.', '1 giờ sáng rồi mà anh vẫn chưa buồn ngủ, haha.'];
+const SENIOR_POST = {
+  bao: ['Hôm nay anh dẫn đoàn khách đầu tiên ra bãi sông. Nhớ em ghê!', 'Bà anh khoẻ rồi, sáng nào cũng bán xôi. Ghé ăn nha!'],
+  long: ['Xe em có kêu không. Mang qua tiệm.', 'Bé Mai được cô khen ngoan. Nó bảo cảm ơn em.'],
+  ngan: ['Nhóc còn chạy sáng không đấy?', 'Hôm nay chị tập xong, đi không cần băng gối rồi!'],
+};
+ST_DAY.push(push => {
+  if (!seniorGone() && stF('bao', 'night') && hasNum('bao') && !grudge('bao') && Math.random() < 0.15) inbox('bao', pick(BAO_NIGHT));
+  if (seniorGone()) { const ss = Object.keys(SENIOR_POST).filter(f => hasNum(f) && !grudge(f) && hearts(f) >= 2); if (ss.length && Math.random() < 0.1) { const f = pick(ss); inbox(f, pick(SENIOR_POST[f])); } }
+  const T = stS('tien');
+  if (!T.ch && G.day > tienDay()) { T.ch = 1; push('Hôm qua trường đã làm lễ Tiễn khóa trên. Các anh chị khoá trên ra trường rồi — chỉ còn nhắn tin được thôi.'); }
+});
+
+/* ============================== LỄ TIỄN KHÓA TRÊN ============================== */
+// ngày học cuối cùng mùa Xuân năm thứ hai (lớp 11 của mình): sau giờ học, ở sân trường
+const tienDay = () => { const b = YEAR_DAYS + 2 * CFG.DAYS_PER_SEASON; for (let d = b + CFG.DAYS_PER_SEASON - 1; d >= b; d--) if (isSchoolDay(d)) return d; return b; };
+ST_TICK.push(() => {
+  if (stS('tien').ch || G.day !== tienDay() || G.map !== 'school' || G.time < schoolEndT() || G.time > 1200) return false;
+  RT.lock = true; tienCeremony(); return true;
+});
+const TIEN = {
+  bao: () => [[{ look: 'baTu' }], ['Kính thưa thầy cô và các bạn! Hôm nay MC xin phép không đọc kịch bản…', 'Ba năm làm trưởng ban văn nghệ, lần đầu tiên Bảo Lầy… muốn khóc.', [1, 'Thằng Bảo! Bà ở đây!'], 'Bà ơi! …Em ơi, ký vào áo anh đi, ký thật to vào.'].concat(stF('bao', 'promise') ? ['Tết này, bãi sông nhé.'] : [])],
+  long: () => [[{ look: 'longMom' }, { look: 'beMai' }, { look: 'giamthi' }], [[3, 'Lê Hoàng Long — ra trường.'], [3, 'Giữ lấy. Đừng để ai nói em không làm được.'], [1, 'Con trai mẹ…'], [2, 'Anh Long ơi, anh đẹp trai quá!'], 'Cái áo khoác này… em giữ đi. Anh hết cần nó để trông dữ rồi.']],
+  ngan: () => [[{ look: 'chuHai' }, { look: 'coHong' }], ['Đầu gối chị vẫn quấn băng. Nhưng hôm nay chị đứng thẳng.', [1, 'Con gái bố!'], [2, 'Chụp ảnh cả nhà nào, cả nhóc nữa!'], 'Nhóc. Đội bóng chuyền nhờ nhóc trông giùm Khuê nha. Năm sau em chị vào lớp 10 đấy.']],
+};
+async function tienCeremony() {
+  stS('tien').ch = 1;
+  const S3 = ['bao', 'long', 'ngan'].filter(f => stHere(f) && hearts(f) >= 1 && !grudge(f));
+  await UI.ask('Lễ Tiễn khóa trên', `<p>Sân trường treo băng rôn “Tri ân và trưởng thành”. Khoá trên mặc áo trắng, tay ôm hoa; lớp dưới xếp hàng chờ ký áo.</p>${S3.length ? '<p class="dim">Mua một bó hoa (30.000đ) và chọn một anh/chị để đi cùng trong buổi lễ.</p>' : ''}`, ['…']);
+  if (S3.length) {
+    const k = await pickPerson('Đi cùng ai trong lễ Tiễn khóa trên?', '<p>Bạn chỉ kịp đứng cạnh một người lúc chụp ảnh.</p>', friendPeople(S3), 'Đứng xem thôi');
+    if (k >= 0) {
+      const f = S3[k], [others, lines] = TIEN[f]();
+      if (G.money >= 30000) addMoney(-30000, true);
+      await playCut({ inPlace: true, bars: true, title: 'Lễ Tiễn khóa trên', hide: stHide(f), actors: [f].concat(others).map((a, i) => Object.assign(typeof a === 'string' ? stA(a) : Object.assign({}, a), { x: G.x + 20 + 22 * i, y: G.y + (i % 2) * 6, dir: 1 })), steps: [{ fn: () => { G.dir = 2; } }].concat(stL(lines)) });
+      addFriend(f, 4, true);
+      if (f === 'long') UI.toast('Long tặng bạn chiếc áo khoác đen (lưu trong Lưu bút).', 'good');
+    }
+    for (const f of S3) addFriend(f, 2, true);   // ký áo cho nhau
+  }
+  addMemo('scene', 'st_tien'); RT.lock = false; UI.hud();
+  UI.toast('Đã ký áo tiễn các anh chị khoá trên. Từ mai họ không còn ở trường — vẫn nhắn tin được nếu có số.', 'good');
+}
+
+/* ============================== THẦY NGHIÊM (giám thị) ============================== */
+async function nghiemAct() {
+  if (RT.lock) return;
+  const N = stS('nghiem'), who = { look: 'giamthi' }, T = 'Thầy Nghiêm';
+  if (N.ch === 0) {
+    await UI.ask(T, '<p>Tuýt! “Áo bỏ vào quần! Đi đứng cho ngay ngắn!”</p><p>“Học sinh lớp 10 hả. Ở trường này người ta gọi tôi là Diêm Vương. Vi phạm thì lao động quét sân, không có ngoại lệ. Nhưng lao động tử tế thì tôi xoá lỗi.”</p>', ['Dạ…'], { who });
+    N.ch = 1; addMemo('scene', 'st_nghiem_1'); return UI.toast('Mở khoá: mỗi tuần xin thầy Nghiêm lao động quét sân để chuộc lỗi (+hạnh kiểm).', 'good');
+  }
+  const opts = [], ids = [];
+  if (!stWk('nghiem', 'lab') && G.conduct < 10) { opts.push('Xin lao động chuộc lỗi: quét sân (mỗi tuần)'); ids.push('lab'); }
+  if (N.ch === 1 && stF('nghiem', 'book')) { opts.push('Hỏi thầy về tấm ảnh kỷ yếu năm xưa'); ids.push('s2'); }
+  if (!ids.length) return UI.ask(T, '<p>“Nhìn gì? Về lớp!”</p>', ['Dạ'], { who });
+  const c = ids[await UI.ask(T, '<p>“Có chuyện gì?”</p>', opts.concat('Thôi'), { who })];
+  if (c === 'lab') { stWkSet('nghiem', 'lab'); await activity('Quét lá phượng khắp sân trường…', 45, () => { useStam(8, true); addConduct(0.25, 'lao động quét sân chuộc lỗi'); }); }
+  if (c === 's2') {
+    await UI.ask(T, '<p>Thầy Nghiêm nhìn tấm ảnh rất lâu. Cậu học sinh tóc dựng, má dán băng cá nhân, ngồi cuối hàng.</p><p>“…Ừ. Ba mươi năm trước tôi là đứa cá biệt nhất trường này. Hội đồng định đuổi, có một thầy giám thị đứng ra xin cho tôi học tiếp.”</p><p>“Tôi nghiêm là để không đứa nào phải trượt dài như tôi suýt trượt. Đừng kể với ai.”</p>', ['Dạ, em giữ bí mật'], { who });
+    N.ch = 2; addMemo('scene', 'st_nghiem_2');
+  }
+}
+// bí mật của thầy Nghiêm: kệ kỷ yếu ở thư viện (ông Cẩn, 04zb) hoặc chuyện bác Thìn kể
+async function nghiemYearbook() {
+  stSet('nghiem', 'book');
+  return UI.ask('Ông Cẩn', '<p>Ông Cẩn rút một cuốn kỷ yếu bìa đỏ đã bạc màu. “Khoá ba mươi năm trước đấy.”</p><p>Trong ảnh lớp 12C có cậu học sinh tóc dựng, má dán băng cá nhân. Dòng tên bên dưới: <b>Trần Văn Nghiêm</b>.</p>', ['Ơ… thầy Nghiêm?'], { who: { look: 'ongCan' } });
+}
+ACT.guard = (base => async () => {
+  if (!G || RT.lock) return base();
+  const opts = [], ids = [];
+  if (stS('long').ch === 2 && stF('long', 'probe') && !stF('long', 'w1')) { opts.push('Hỏi bác về vụ anh Long ở cổng sau'); ids.push('w1'); }
+  if (stS('nghiem').ch === 1 && !stF('nghiem', 'book')) { opts.push('Hỏi bác về thầy Nghiêm'); ids.push('ng'); }
+  if (!ids.length) return base();
+  const k = await UI.ask('Bác Thìn', '<p>“Cháu hỏi gì nào?”</p>', opts.concat('Chuyện khác'), { who: { look: 'guard' } });
+  if (k >= ids.length) return base();
+  meetSoc('baove');
+  if (ids[k] === 'w1') { stSet('long', 'w1'); return UI.ask('Bác Thìn', '<p>“Bác thấy hết! Thằng bé lớp 10 phóng xe nhanh, ngã sấp mặt. Thằng Long chạy ra đỡ, lấy khăn lau máu mũi cho nó. Đánh đấm gì!”</p><p>“Cái ảnh trên mạng cắt mất nửa, bác biết ngay. Cần bác lên nói với thầy Nghiêm thì bác lên.”</p>', ['Cháu cảm ơn bác'], { who: { look: 'guard' } }); }
+  stSet('nghiem', 'book');
+  return UI.ask('Bác Thìn', '<p>“Thằng Nghiêm hả? Ba mươi năm trước nó là học sinh cá biệt nhất trường này, trèo tường trốn học bác bắt hoài.”</p><p>“Rồi có ông thầy giám thị không cho đuổi nó. Giờ nó làm đúng việc của ông ấy. Cháu đừng để nó biết bác kể nhé, hehe.”</p>', ['Dạ'], { who: { look: 'guard' } });
+})(ACT.guard);
+
+/* ============================== THẦY HÙNG (thể dục, HLV bóng chuyền) ============================== */
+async function hungAct() {
+  if (RT.lock) return;
+  const H = stS('hung'), who = { look: 'teacherM' }, T = TEACHERS.manh.name, mk = Math.floor(G.day / CFG.DAYS_PER_SEASON);
+  if (H.ch === 0) {
+    await UI.ask(T, '<p>“Thêm một vòng! Thêm một vòng nữa!” — tiếng còi vang khắp sân.</p><p>“Em lớp 10 hả? Thầy là Hùng, dạy thể dục, kiêm huấn luyện viên bóng chuyền. Mỗi tháng thầy kiểm tra thể lực một lần, ai đuối thì ở lại chạy thêm. Không có ngoại lệ.”</p>', ['Dạ…'], { who });
+    H.ch = 1; addMemo('scene', 'st_hung_1'); return UI.toast('Mở khoá: mỗi tháng làm bài kiểm tra thể lực với thầy Hùng ở sân thể thao sau giờ học (+Thể thao).', 'good');
+  }
+  const opts = [], ids = [];
+  if (H.test !== mk) { opts.push('Làm bài kiểm tra thể lực tháng này'); ids.push('test'); }
+  if (stF('ngan', 'knee') && stS('ngan').ch === 4 && !stF('ngan', 'told') && stHere('ngan')) { opts.push('Báo thầy chuyện đầu gối của chị Thư'); ids.push('knee'); }
+  if (!ids.length) return UI.ask(T, '<p>“Chạy đều, thở đều. Tháng sau kiểm tra tiếp!”</p>', ['Dạ'], { who });
+  const c = ids[await UI.ask(T, '<p>“Sao, em cần gì?”</p>', opts.concat('Thôi'), { who })];
+  if (c === 'test') {
+    H.test = mk; const tip = stHere('ngan') && hearts('ngan') >= 2 && !grudge('ngan'), ok = G.stamina >= 30 || tip;
+    if (tip) await stAsk('ngan', '“Nhóc, mẹo nè: hít vào hai bước, thở ra hai bước, vòng cuối mới tăng tốc.”', ['Cảm ơn chị!']);
+    await activity('Chạy 5 vòng quanh sân trường…', 30, () => { useStam(ok ? 8 : 14, true); addStat('thethao', ok ? 3 : 1); if (ok) addTeacher(3, 'manh'); });
+    await UI.ask(T, ok ? '<p>“Đạt! Thở đều đấy, khá lắm.”</p>' : '<p>“Đuối rồi! Thêm một vòng! …Thôi được, lần sau ngủ sớm, ăn sáng đủ vào.”</p>', ['Dạ'], { who });
+  }
+  if (c === 'knee') {
+    await UI.ask(T, '<p>“Đầu gối con Thư sưng từ hè năm ngoái? Sao giờ mới…” Thầy Hùng im lặng rất lâu.</p><p>“Là lỗi của thầy. Thầy cứ hô thêm một vòng, thêm một vòng. Ngày xưa bố nó hỏng đầu gối cũng vì cả đội không ai biết dừng.”</p><p>“Mai thầy đưa nó đi khám. Cảm ơn em đã nói.”</p>', ['Dạ'], { who });
+    stSet('ngan', 'told'); if (H.ch < 2) { H.ch = 2; addMemo('scene', 'st_hung_2'); }
+  }
+}
+
+/* ---------- quán nước chú Hải, tiệm chú Sáu ---------- */
+async function haiAct() {
+  if (RT.lock) return;
+  const who = { look: 'chuHai' }, fan = stF('ngan', 'mia'), cheap = fan && !G.daily.miaHai, price = cheap ? 5000 : 10000;
+  const k = await UI.ask('Chú Hải', `<p>“Nước mía đây! Ép tại chỗ, mát lạnh!”${fan ? ' “Bạn con Thư thì chú lấy nửa giá.”' : ''}</p>`, [`Uống một ly tại quán (${fmtMoney(price)}, +${cheap ? 15 : 6} thể lực)`, 'Mua một ly mang đi (10.000đ)', 'Thôi'], { who });
+  if (k > 1) return;
+  const p = k === 0 ? price : 10000; if (G.money < p) return UI.toast('Không đủ tiền.', 'bad');
+  addMoney(-p, true);
+  if (k === 1) { gAdd('nuocmia'); return UI.toast('Đã mua một ly nước mía (bỏ vào túi).', 'good'); }
+  if (cheap) G.daily.miaHai = true;
+  gainStam(cheap ? 15 : 6); UI.hud();
+}
+const sauAct = () => UI.ask('Chú Sáu', `<p>${stS('long').ch >= 4 ? '“Bạn thằng Long đấy à! Nó ở trong kia, tay nghề hơn chú rồi.”' : '“Sửa xe, vá săm, thay xích đây cháu!”'}</p>`, ['Dạ'], { who: { look: 'chuSau' } });
 
 'use strict';
 /* ============================================================

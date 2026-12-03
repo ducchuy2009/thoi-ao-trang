@@ -84,7 +84,8 @@ const LOOKS = {
   // dàn nhân vật mới (kiểu vẽ cũ): Nhiên (c9, đàn tranh 10A4), Kim Ngân (mã duyen), anh Hoàng khoá trên
   c9: { ...UNI, hair: '#1c1a22', style: 'long', skirt: true, band: '#d8403a', eye: 'round', skin: '#c98a5a' },
   duyen: { ...UNI, hair: '#5a3a26', style: 'twin', skirt: true, band: '#f07aa8', clip: '#f07aa8', eye: 'big', skin: '#b9784e' },
-  hoang: { ...UNI, hair: '#d0632a', style: 'spiky', badge: '#d9534f', skin: '#d9a070', eye: 'narrow', plaster: true },
+  hoang: { ...UNI, hair: '#d0632a', style: 'spiky', badge: '#d9534f', skin: '#d9a070', eye: 'narrow', plaster: true },   // dáng của anh Long 11C4 (LOOK_OF.long)
+  bao: { ...UNI, hair: '#4a2e1c', style: 'spiky', badge: '#d9534f', eye: 'smile', skin: '#e3ae80', tie: '#d24a36' },   // Bảo 11A3: tóc vuốt dựng, cười suốt
   chau: { ...UNI, hair: '#9a5a3a', style: 'long', skirt: true, clip: '#ff8fb4', earring: '#ffd23a', eye: 'big', skin: '#f4c49a' },   // Châu: tóc nhuộm nâu, kẹp hồng, khuyên tai
   mien: { ...UNI, hair: '#2a2230', style: 'bob', skirt: true, glasses: 'round', glassCol: '#7a4a2a', band: '#7a9a5a', eye: 'round', skin: '#e3ae80' },   // Miên: tóc ngắn ngang vai, kính tròn gọng nâu
   // bạn cùng lớp 10A1 không có tuyến (thay cho các dáng c2–c9 đã thành nhân vật lớp khác)
@@ -110,6 +111,8 @@ const OUTFITS = {
   cas_vy: { shirt: '#e98fa5', pants: '#5b4a6b', badge: null },
   cas_dat: { shirt: '#5fae4a', pants: '#2f3550', badge: null },
   cas_ngan: { shirt: '#c9a0f0', pants: '#5b4a6b', badge: null },
+  cas_bao: { shirt: '#ff7a3a', pants: '#2f3550', badge: null, collar: '#ffd23a' },    // Bảo: áo thun cam ban văn nghệ
+  cas_long: { shirt: '#1f1f29', pants: '#34425e', badge: null, collar: '#3a3a48' },    // Long: áo khoác đen
   cas_kimngan: { shirt: '#ffd36e', pants: '#4a5f8a', badge: null },
   cas_phuc: { shirt: '#22283a', pants: '#c9b28a', badge: null },
   cas_chau: { shirt: '#ff9cc4', pants: '#fbfdff', badge: null, glasses: true, glassCol: '#1f1f29' },   // Châu đi chơi đeo kính râm
@@ -290,7 +293,7 @@ function faceRect(f) {
 }
 // Mã look → bộ ngoại hình: bạn cùng bàn 'khoa' là Kiệt (lanh lợi); Kim Ngân (bạn chính 'kimngan', bạn cùng lớp 'c10') dùng ngoại hình hậu đậu; Phúc dùng ngoại hình đại gia c7
 // đợt 2: Ngọc (c6), Nhiên (c9), Lam (c4), Trung (c3), Ngân Hà (c2), Linh (c8) dùng lại dáng + avatar có sẵn; Miên có dáng riêng
-const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7', ngoc: () => 'c6', nhien: () => 'c9', lam: () => 'c4', trung: () => 'c3', ha: () => 'c2', linh: () => 'c8' };
+const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7', ngoc: () => 'c6', nhien: () => 'c9', lam: () => 'c4', trung: () => 'c3', ha: () => 'c2', linh: () => 'c8', long: () => 'hoang' };
 const artOf = key => { const a = LOOK_OF[key]; return a ? a() : key; };
 function charSheet(key, outfit) {
   key = artOf(key);

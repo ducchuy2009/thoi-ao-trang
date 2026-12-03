@@ -222,7 +222,9 @@ const GIFT_TASTE = {
   vy: { love: ['c_hong', 'c_lan', 'trasua', 'gaubong', 'tranh4', 'tranh5'], dislike: ['fish'], hate: ['c_ot', 'bimbim'] },
   dat: { love: ['banhmi', 'xien', 'kem', 'sua'], dislike: ['flower'], hate: ['gaubong'] },
   quang: { love: ['banhmi', 'garan', 'nuocmia', 'school', 'sua'], dislike: ['flower', 'art'], hate: ['bimbim'] },
-  ngan: { love: ['garan', 'sua', 'c_chanh', 'c_dau', 'haisan'], dislike: ['kem', 'flower'], hate: ['bimbim'] },
+  ngan: { love: ['garan', 'sua', 'c_chanh', 'c_dau', 'haisan', 'nuocmia'], dislike: ['kem', 'flower'], hate: ['bimbim'] },
+  bao: { love: ['xoi', 'xien', 'trasua', 'garan'], dislike: ['school'], hate: ['c_ot'] },
+  long: { love: ['banhmi', 'sua', 'xoi', 'tool'], dislike: ['flower', 'gaubong'], hate: ['bimbim'] },
   kimngan: { love: ['banhmi', 'kem', 'gaubong', 'fruit', 'xoi'], dislike: ['school'], hate: ['bimbim'] },
   phuc: { love: ['trasua', 'banhmi', 'art', 'gaubong'], dislike: ['bimbim'], hate: ['fish'] },
   chau: { love: ['trasua', 'tradao', 'c_hong', 'kem'], dislike: ['veg', 'fish'], hate: ['c_ot'] },
@@ -406,7 +408,7 @@ const GROUP_REQS = {
 };
 const GROUP_ITEMS = { gr_vo: 'Vở ghi Hoá', gr_sach: 'Sách “Bài tập Toán nâng cao”', gr_nuoc: 'Chai nước suối', gr_banh: 'Ổ bánh mì', gr_bong: 'Quả bóng đá', gr_micro: 'Cái micro', gr_the: 'Thẻ học sinh', gr_sotay: 'Sổ tay Đoàn', gr_butmau: 'Hộp bút chì màu' };
 // gặp người nhờ ở đâu để đưa đồ
-const GROUP_MEET = { khoa: 'sân trường / lớp 10A1', vy: 'sân trường / lớp 10A1', dat: 'sân trường / lớp 10A3', ngan: 'sân trường / lớp 10A1', a_hung: 'sân trường giờ ra chơi / lớp 12A1 (tầng 2)', c_mai: 'sân trường giờ ra chơi / lớp 12A2 (tầng 2)', a_phong: 'sân trường giờ ra chơi / lớp 11A1 (tầng 2)', c_thao: 'sân trường giờ ra chơi / lớp 11A3 (tầng 2)' };
+const GROUP_MEET = { khoa: 'sân trường / lớp 10A1', vy: 'sân trường / lớp 10A1', dat: 'sân trường / lớp 10A3', ngan: 'sân trường / lớp 11A1', a_hung: 'sân trường giờ ra chơi / lớp 12A1 (tầng 2)', c_mai: 'sân trường giờ ra chơi / lớp 12A2 (tầng 2)', a_phong: 'sân trường giờ ra chơi / lớp 11A1 (tầng 2)', c_thao: 'sân trường giờ ra chơi / lớp 11A3 (tầng 2)' };
 // người trong nhóm hay nhắn chuyện phiếm: [tên, look]
 const GROUP_PEOPLE = { x1: ['Tú · 10A2', 'x1'], x2: ['Hương · 10A2', 'x2'], x3: ['Duy · 10A3', 'x3'], x4: ['Nhi · 10A4', 'x4'], m1: ['Quang · lớp trưởng 10A1', 'c1'], m3: ['Tuấn · 10A1', 'v3'] };
 const GROUP_CHAT = [
@@ -443,7 +445,7 @@ const MISCHIEF = {
 // leave: không có mặt trong lớp (trốn tiết nếu trùng giờ học) · inside: vẫn ở trong khuôn viên trường · day: chỉ đi được khi trời còn sáng
 // Sau giờ học / ngày nghỉ, các trò "leave" (trừ inside) chỉ là đi chơi bình thường: không ai bắt, không bị phạt (xem OUTING_FRIEND_RATE).
 const OUTING_FRIEND_RATE = 0.75;   // đi chơi đàng hoàng thì ít "kỷ niệm liều lĩnh" hơn: điểm thân thiết × 0,75
-const FRIEND_LIKES = { quang: ['dabong', 'cantin', 'thinghiem'], khoa: ['dabong', 'arcade', 'trasua', 'nui', 'cantin'], vy: ['trasua', 'thinghiem', 'tttm'], dat: ['trasua', 'arcade', 'dabong', 'cantin'], ngan: ['trasua', 'tttm', 'arcade'], kimngan: ['cantin', 'trasua'], phuc: ['trasua', 'tttm', 'arcade'], chau: ['trasua', 'tttm'], ngoc: ['thinghiem', 'cantin'], nhien: ['trasua'], mien: ['cantin', 'trasua'], lam: ['nui', 'trasua'], trung: ['dabong'], ha: ['nui', 'trasua'], linh: ['tttm', 'trasua'] };
+const FRIEND_LIKES = { quang: ['dabong', 'cantin', 'thinghiem'], khoa: ['dabong', 'arcade', 'trasua', 'nui', 'cantin'], vy: ['trasua', 'thinghiem', 'tttm'], dat: ['trasua', 'arcade', 'dabong', 'cantin'], ngan: ['trasua', 'tttm', 'arcade'], kimngan: ['cantin', 'trasua'], phuc: ['trasua', 'tttm', 'arcade'], chau: ['trasua', 'tttm'], ngoc: ['thinghiem', 'cantin'], nhien: ['trasua'], mien: ['cantin', 'trasua'], lam: ['nui', 'trasua'], trung: ['dabong'], ha: ['nui', 'trasua'], linh: ['tttm', 'trasua'], bao: ['cantin', 'trasua', 'arcade'], long: ['cantin'] };
 const INVITE_CHANCE = 0.2, INVITE_MAX_PER_DAY = 2;
 const INVITE_TEXT = {
   trasua: '“Ê, trốn ra quán trà sữa đi, tớ khao… à mà thôi, chia đôi.”',
@@ -491,7 +493,10 @@ const FRIENDS = {
   vy: { name: 'Vy', note: 'Hoa khôi của trường, lớp phó học tập', g: 'girl', seat: 'bàn bên phải', duel: 'gà', bday: [1, 8] },
   // mã 'dat' (giữ để không vỡ file lưu): Lâm Nhật Khang — ca sĩ nhí “KAN”, chuyển về 10A3 từ mùa Đông lớp 10 (04zb_story2.js)
   dat: { name: 'Khang', note: 'Ca sĩ nhí KAN, chuyển về lớp 10A3, mê những việc bình thường', g: 'boy', seat: 'lớp 10A3', cls: '10A3', duel: 'caothu', bday: [2, 20] },
-  ngan: { name: 'Thư', note: 'Chị khoá trên lớp 11A1, mê thể thao', g: 'girl', seat: 'lớp 11A1', senior: true, duel: 'gà', bday: [0, 25] },
+  // đàn anh/chị khoá trên (senior: tốt nghiệp ở lễ “Tiễn khóa trên” cuối lớp 11 của mình, sau đó chỉ còn nhắn tin — 04zc_story3.js)
+  ngan: { name: 'Thư', note: 'Chị khoá trên 11A1, đội trưởng bóng chuyền nữ', g: 'girl', seat: 'lớp 11A1', senior: true, duel: 'gà', bday: [0, 25] },
+  bao: { name: 'Bảo', note: 'Anh khoá trên 11A3, trưởng ban văn nghệ Đoàn, “Bảo Lầy”', g: 'boy', seat: 'lớp 11A3', cls: '11A3', senior: true, duel: 'kha', bday: [1, 3] },
+  long: { name: 'Long', note: 'Anh khoá trên 11C4, ít nói, làm ở tiệm sửa xe', g: 'boy', seat: 'lớp 11C4', cls: '11C4', senior: true, duel: 'caothu', bday: [3, 18] },
   // Quang (mã ngoại hình c1 — nhân vật “học bá” tóc rẽ hai mái, đeo kính): lớp trưởng 10A1, học bá Toán, mẹ bán hàng ở chợ Bờ Đông (04z_quang.js)
   quang: { name: 'Quang', note: 'Lớp trưởng 10A1, học bá Toán, mê thẻ cầu thủ', g: 'boy', seat: 'bàn đầu', duel: 'caothu', bday: [3, 5] },
   // tuyến truyện mới (04za_story.js): Kim Ngân (mã ngoại hình hậu đậu), Phúc (đại gia, mã c7), Châu (chuyển trường từ mùa Xuân lớp 10)
@@ -539,7 +544,7 @@ const TEACHERS = {
   hanh: { name: 'Cô Hằng', note: 'Chủ nhiệm · dạy Văn, Sinh', look: 'teacherA', subj: ['van', 'sinh', 'shl', 'cc', 'th_sinh'] },
   lan: { name: 'Cô Lan', note: 'Dạy Anh, Hoá, Địa', look: 'teacherB', subj: ['anh', 'hoa', 'dia', 'th_hoa'] },
   tung: { name: 'Thầy Tùng', note: 'Dạy Toán, Lý, Sử', look: 'teacherC', subj: ['toan', 'ly', 'su', 'th_ly'] },
-  manh: { name: 'Thầy Mạnh', note: 'Dạy Thể dục', look: 'teacherM', subj: ['td'] },
+  manh: { name: 'Thầy Hùng', note: 'Dạy Thể dục, HLV bóng chuyền', look: 'teacherM', subj: ['td'] },   // mã 'manh' giữ cho file lưu cũ
   quan: { name: 'Thầy Quân', note: 'Dạy Quốc phòng', look: 'teacherQ', subj: ['qp', 'th_qp'] },
   nghiem: { name: 'Thầy Nghiêm', note: 'Giám thị', look: 'giamthi', subj: [] },
 };
@@ -558,7 +563,7 @@ const SOCIETY = {
   baove: { name: 'Bác Thìn', note: 'Bảo vệ cổng trường 30 năm, nuôi mèo vàng Đại Ca', look: 'guard' },
   taixe: { name: 'Bác tài', note: 'Lái xe bus', look: 'driver' },
   soatve: { name: 'Cô soát vé', note: 'Ga Hoa Phượng', look: 'clerk' },
-  a_hung: { name: 'Anh Hùng', note: 'Khoá trên · 12A1, bí thư Đoàn trường', look: 'sA' },
+  a_hung: { name: 'Anh Huy', note: 'Khoá trên · 12A1, bí thư Đoàn trường', look: 'sA' },
   c_mai: { name: 'Chị Mai', note: 'Khoá trên · 12A2, đội trưởng văn nghệ', look: 'sB' },
   a_phong: { name: 'Anh Phong', note: 'Khoá trên · 11A1, đội trưởng đội bóng', look: 'sC' },
   c_thao: { name: 'Chị Trang', note: 'Khoá trên · 11A3, lớp phó học tập', look: 'sD' },
@@ -568,7 +573,7 @@ const SOCIETY = {
   thitruong: { name: 'Ông thị trưởng', note: 'Thị trưởng thành phố Hoa Phượng', look: 'mayor' },
   bac_tu: { name: 'Bác Tư', note: 'Hàng xóm phố Bờ Đông · về hưu', look: 'principal' },
   co_lanh: { name: 'Cô Lành', note: 'Hàng xóm phố Bờ Đông · bán bánh cuốn', look: 'vendor' },
-  anh_long: { name: 'Anh Long', note: 'Đầu bếp nhà hàng Sen Hồng', look: 'chef' },
+  anh_long: { name: 'Anh Lộc', note: 'Đầu bếp nhà hàng Sen Hồng', look: 'chef' },
 };
 const SOC_GAIN = 2;
 // Mã thử nghiệm (dán vào ô "Dán mã" trong Cài đặt, không phân biệt hoa thường)
@@ -762,7 +767,7 @@ const PLACES = {
   nui: { name: 'Núi sau trường', short: 'núi sau trường (picnic)', map: 'nui', x: 200, y: 298, open: [360, 1110] },
   bien: { name: 'Bãi biển', short: 'biển (đi tàu)', map: 'bien', x: 300, y: 160, open: [420, 1200] },
 };
-const PLACE_LIKES = { quang: ['park', 'arcade', 'tea'], khoa: ['arcade', 'park', 'nui'], vy: ['tea', 'mall', 'nui'], dat: ['arcade', 'park', 'bien'], ngan: ['mall', 'tea', 'bien'], kimngan: ['park', 'tea', 'mall'], phuc: ['mall', 'tea', 'arcade'], chau: ['tea', 'mall', 'bien'] , ngoc: ['park', 'nui', 'tea'], nhien: ['tea', 'park', 'nui'], mien: ['mall', 'tea', 'park'], lam: ['nui', 'park', 'bien'], trung: ['park', 'nui', 'bien'], ha: ['nui', 'bien', 'tea'], linh: ['mall', 'tea', 'arcade'] };
+const PLACE_LIKES = { quang: ['park', 'arcade', 'tea'], khoa: ['arcade', 'park', 'nui'], vy: ['tea', 'mall', 'nui'], dat: ['arcade', 'park', 'bien'], ngan: ['mall', 'tea', 'bien'], kimngan: ['park', 'tea', 'mall'], phuc: ['mall', 'tea', 'arcade'], chau: ['tea', 'mall', 'bien'] , ngoc: ['park', 'nui', 'tea'], nhien: ['tea', 'park', 'nui'], mien: ['mall', 'tea', 'park'], lam: ['nui', 'park', 'bien'], trung: ['park', 'nui', 'bien'], ha: ['nui', 'bien', 'tea'], linh: ['mall', 'tea', 'arcade'], bao: ['park', 'arcade', 'tea'], long: ['bien', 'park', 'nui'] };
 const MEET_END = 1290;            // bạn đợi tới 21:30
 const HILL_HOURS = [360, 1110];   // 06:00–18:30: trời tối thì không lên núi
 const MALL = { movie: { price: 45000, mins: 100, stam: 20, friend: 12 }, book: { price: 60000, pts: 10 }, box: { price: 30000, n: 5 }, chicken: { price: 35000, mins: 30, stam: 35, friend: 6 } };

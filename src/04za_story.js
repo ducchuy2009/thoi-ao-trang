@@ -68,6 +68,8 @@ function stCut(id, title, lines, extra) {
   return playCut(Object.assign({ inPlace: true, bars: true, title, actors: [stA(id, fx, G.y, fx > G.x ? 1 : 2)], hide: stHide(id), steps: [{ fn: () => { G.dir = fx > G.x ? 2 : 1; } }].concat(stL(lines)) }, extra || {}));
 }
 function stDone(id) { const S = stS(id); S.ch++; addMemo('scene', `st_${id}_${S.ch}`); RT.lock = false; UI.hud(); }
+// anh chị khoá trên ra trường sau lễ Tiễn khóa trên (tienDay ở 04zc: ngày học cuối mùa Xuân năm thứ hai) — tính theo lịch, mình có ở lại lớp thì anh chị vẫn ra trường
+const seniorGone = () => G.day > tienDay();
 // bạn này có còn đi học ở trường mình không (Châu chuyển đến từ mùa Xuân lớp 10; có bạn nghỉ học / ở lại lớp / chuyển đi)
 // bạn có ST[id].arrive = [lớp, mùa] thì chỉ có mặt từ đó trở đi (Khang chuyển về từ mùa Đông lớp 10)
 function stHere(id) {
@@ -75,10 +77,11 @@ function stHere(id) {
   const S = G.st && G.st[id], A = ST[id] && ST[id].arrive;
   if (S && S.f.gone) return false;
   if (A && !stFrom(...A)) return false;
+  if (FRIENDS[id] && FRIENDS[id].senior && seniorGone()) return false;          // anh chị khoá trên ra trường sau lễ Tiễn khóa trên
   return id !== 'chau' || (!!S && S.ch >= 1 && G.day > (S.inDay || 0));
 }
 // bạn cùng lớp mình (có mặt và không phải bạn lớp khác) — dùng cho các trò trong giờ học
-const mate = f => stHere(f) && !FRIENDS[f].cls;
+const mate = f => stHere(f) && !FRIENDS[f].cls && !FRIENDS[f].senior;
 // mini-game dạng câu hỏi: rounds = [[đề, [đáp án đúng, sai, sai]]] → số câu đúng
 async function stQuiz(id, title, rounds) {
   let ok = 0; const who = typeof id === 'string' ? stWho(id) : id;      // id: mã bạn, hoặc { look } của NPC

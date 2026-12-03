@@ -421,7 +421,7 @@ function buildSchool() {
   // học sinh ra sân giờ ra chơi
   const yard = () => yardTime();
   const spots = [[250, 250], [300, 300], [180, 220], [220, 320], [380, 240], [330, 200], [200, 280], [360, 310], [270, 230], [240, 200], [320, 260], [290, 330]];
-  const mates = [['khoa', 'Kiệt', 'khoa'], ['vy', 'Vy', 'vy'], ['dat', 'Khang · 10A3', 'dat'], ['m1', 'Quang · lớp trưởng', 'c1'], ['ngan', 'Thư · 11A1', 'ngan'], ['m3', 'Tuấn', 'v3'], ['m4', 'Mai', 'v4'], ['m2', 'Nhung', 'v9'], ['m5', 'Vũ', 'c5'], ['kimngan', 'Kim Ngân', 'kimngan'], ['phuc', 'Phúc', 'phuc'], ['chau', 'Châu', 'chau'], ...['ngoc', 'nhien', 'lam', 'ha', 'linh'].map(f => [f, FRIENDS[f].name, f])];
+  const mates = [['khoa', 'Kiệt', 'khoa'], ['vy', 'Vy', 'vy'], ['dat', 'Khang · 10A3', 'dat'], ['m1', 'Quang · lớp trưởng', 'c1'], ['ngan', 'Thư · 11A1', 'ngan'], ['bao', 'Bảo · 11A3', 'bao'], ['m3', 'Tuấn', 'v3'], ['m4', 'Mai', 'v4'], ['m2', 'Nhung', 'v9'], ['m5', 'Vũ', 'c5'], ['kimngan', 'Kim Ngân', 'kimngan'], ['phuc', 'Phúc', 'phuc'], ['chau', 'Châu', 'chau'], ...['ngoc', 'nhien', 'lam', 'ha', 'linh'].map(f => [f, FRIENDS[f].name, f])];
   mates.forEach(([id, name, look], i) => {
     const fid = id === 'm1' ? 'quang' : id, fr = !!FRIENDS[fid];         // Quang (m1) là bạn chính
     NPCS.push({ id: 'y_' + id, fid: fr ? fid : null, sid: id, name, look, map: 'school', x: spots[i % spots.length][0], y: spots[i % spots.length][1], dir: i % 4, wander: 34, vis: () => yard() && !isComp(fid) && !!yardPos(id) && !sceneHides(id) && stHere(fid), label: () => (fr ? FRIENDS[fid].name + (fid === 'quang' ? ' (lớp trưởng)' : '') : name), act: () => (fr ? ACT.friend(fid, 'school') : ACT.mate(id)) });
@@ -509,7 +509,7 @@ function buildMaps() {
   seasonTrees();                                   // cây đổi màu theo mùa
   buildTrips();                                    // bạn bè, thầy cô, bố mẹ đi học / đi làm theo lịch (04l)
   buildVyStory();
-  buildStory(); buildStory2();                     // tuyến truyện Kiệt, Kim Ngân, Phúc, Châu… (04za) · Ngọc, Nhiên, Miên, Lam, Trung, Ngân Hà, Linh, Khang (04zb)
+  buildStory(); buildStory2(); buildStory3();                     // tuyến truyện Kiệt, Kim Ngân, Phúc, Châu… (04za) · Ngọc, Nhiên, Miên, Lam, Trung, Ngân Hà, Linh, Khang (04zb) · Bảo, Long, Thư, thầy Nghiêm, thầy Hùng (04zc)
   buildQuangStory();                               // tuyến truyện Quang: nhà Quang ở phố Bờ Đông, cô Lan ở chợ, chú Thành ở nhà máy (04z)                                  // tuyến truyện Vy: chỗ đứng theo lịch, bố mẹ Vy, nhà hát (04y)
   widenEdgeZones();                                // đi qua mép trái / phải chỗ nào không bị chặn cũng sang được bản đồ kế tiếp
 }
