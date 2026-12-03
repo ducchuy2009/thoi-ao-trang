@@ -55,7 +55,7 @@ const LOOKS = {
   teacherQ: { hair: '#2c2733', style: 'short', shirt: '#6f8440', pants: '#55662f', cap: '#6f8440' },
   khoa: { ...UNI, hair: '#1f1f29', style: 'short', cap: '#2a3140', skin: '#d39a6a', eye: 'smile', tie: '#d24a36' },   // Kiệt: mũ lưỡi trai, da ngăm
   vy: { ...UNI, hair: '#6b3f2a', style: 'long', skirt: true, bow: '#f07aa8', eye: 'big', skin: '#e3ae80' },             // hoa khôi: tóc nâu dài, nơ hồng
-  dat: { ...UNI, hair: '#1a1a24', style: 'curly', skin: '#a8693f', earring: '#d6dbe3', eye: 'smile', shirt: '#3f5a7e' },  // Thái: tóc xoăn dài, áo khoác bò
+  dat: { ...UNI, hair: '#1a1a24', style: 'curly', skin: '#a8693f', earring: '#d6dbe3', eye: 'smile', shirt: '#3f5a7e' },  // Khang (KAN): tóc xoăn dài, áo khoác bò
   ngan: { ...UNI, hair: '#6e4128', style: 'pony', skirt: true, band: '#e98fa5', eye: 'big', skin: '#d39a6a' },
   guard: { hair: '#3a3340', style: 'short', cap: '#26354f', shirt: '#33476a', pants: '#26354f', badge: '#e8b83a', skin: '#e3ae80' },
   giamthi: { hair: '#c9ccd4', style: 'buzz', shirt: '#fbf7ee', pants: '#6a4a32', glasses: 'round', skin: '#eab98c' },
@@ -74,18 +74,26 @@ const LOOKS = {
   monk: { hair: '#f2c9a0', style: 'buzz', shirt: '#d98a2b', pants: '#b8701f', aodai: true, shoe: '#6f472c' },
   vendor: { hair: '#4a3328', style: 'bun', shirt: '#8a4a7a', pants: '#3a3340', apron: '#e8d6b0', nonla: true, skin: '#d39a6a' },
   c1: { ...UNI, hair: '#1e3036', style: 'side', glasses: true, glassCol: '#2a2e3d', skin: '#e9b48a' },                 // Quang (học bá)
-  c2: { ...UNI, hair: '#5a3a26', style: 'long', skirt: true, bow: '#9cc8f0', eye: 'big', skin: '#d39a6a' },            // Thảo (mộng mơ)
-  c3: { ...UNI, hair: '#26262e', style: 'buzz', skin: '#a8693f', eye: 'narrow', tie: '#d24a36' },                       // Đức (vạm vỡ)
-  c4: { ...UNI, hair: '#6a4128', style: 'bob', skirt: true, apron: '#7d7048', eye: 'big', skin: '#b9784e' },             // Minh Anh (yêu vẽ)
+  c2: { ...UNI, hair: '#5a3a26', style: 'long', skirt: true, bow: '#9cc8f0', eye: 'big', skin: '#d39a6a' },            // Ngân Hà (mộng mơ, 10A3)
+  c3: { ...UNI, hair: '#26262e', style: 'buzz', skin: '#a8693f', eye: 'narrow', tie: '#d24a36' },                       // Trung (Sao đỏ, 10A2)
+  c4: { ...UNI, hair: '#6a4128', style: 'bob', skirt: true, apron: '#7d7048', eye: 'big', skin: '#b9784e' },             // Lam (yêu vẽ, 10A4)
   c5: { ...UNI, hair: '#1e3036', style: 'side', skin: '#c98a5a', eye: 'round', tie: '#d24a36' },                       // Vũ (mê tiểu thuyết)
-  c6: { ...UNI, hair: '#1c1a22', style: 'bun', skirt: true, glasses: 'round', glassCol: '#3a3340', skin: '#b9784e' },  // Hoa (khoa học)
+  c6: { ...UNI, hair: '#1c1a22', style: 'bun', skirt: true, glasses: 'round', glassCol: '#3a3340', skin: '#b9784e' },  // Ngọc (khoa học, 10A2)
   c7: { ...UNI, hair: '#5a3a26', style: 'side', skin: '#c98a5a', eye: 'smile', tie: '#d24a36' },                        // Phúc (đại gia)
-  c8: { ...UNI, hair: '#5a3a26', style: 'pony', skirt: true, band: '#5fb0e8', clip: '#5fb0e8', eye: 'round', skin: '#c98a5a' },  // Phương (làm báo)
-  // dàn nhân vật mới (kiểu vẽ cũ): Hiền (c9), Kim Ngân (mã duyen), anh Hoàng khoá trên
+  c8: { ...UNI, hair: '#5a3a26', style: 'pony', skirt: true, band: '#5fb0e8', clip: '#5fb0e8', eye: 'round', skin: '#c98a5a' },  // Linh (làm báo, 10A2)
+  // dàn nhân vật mới (kiểu vẽ cũ): Nhiên (c9, đàn tranh 10A4), Kim Ngân (mã duyen), anh Hoàng khoá trên
   c9: { ...UNI, hair: '#1c1a22', style: 'long', skirt: true, band: '#d8403a', eye: 'round', skin: '#c98a5a' },
   duyen: { ...UNI, hair: '#5a3a26', style: 'twin', skirt: true, band: '#f07aa8', clip: '#f07aa8', eye: 'big', skin: '#b9784e' },
   hoang: { ...UNI, hair: '#d0632a', style: 'spiky', badge: '#d9534f', skin: '#d9a070', eye: 'narrow', plaster: true },
   chau: { ...UNI, hair: '#9a5a3a', style: 'long', skirt: true, clip: '#ff8fb4', earring: '#ffd23a', eye: 'big', skin: '#f4c49a' },   // Châu: tóc nhuộm nâu, kẹp hồng, khuyên tai
+  mien: { ...UNI, hair: '#2a2230', style: 'bob', skirt: true, glasses: 'round', glassCol: '#7a4a2a', band: '#7a9a5a', eye: 'round', skin: '#e3ae80' },   // Miên: tóc ngắn ngang vai, kính tròn gọng nâu
+  // bạn cùng lớp 10A1 không có tuyến (thay cho các dáng c2–c9 đã thành nhân vật lớp khác)
+  v2: { ...UNI, hair: '#2c2733', style: 'long', skirt: true, clip: '#ffd23a', eye: 'smile', skin: '#e3ae80' },
+  v3: { ...UNI, hair: '#1a1a24', style: 'buzz', eye: 'narrow', skin: '#a8693f' },
+  v4: { ...UNI, hair: '#5a3a26', style: 'bob', skirt: true, band: '#8ac0e8', eye: 'big', skin: '#f4c49a' },
+  v6: { ...UNI, hair: '#1c1a22', style: 'pony', skirt: true, band: '#9b6bd8', eye: 'round', skin: '#c98a5a' },
+  v8: { ...UNI, hair: '#2a2230', style: 'spiky', glasses: true, eye: 'smile', skin: '#d39a6a' },
+  v9: { ...UNI, hair: '#3a2a2a', style: 'bun', skirt: true, earring: '#e98fa5', eye: 'smile', skin: '#b9784e' },
   nganMom: { hair: '#2c2733', style: 'bun', shirt: '#c9586a', pants: '#3a3340', apron: '#f4e6c8', skin: '#c98a5a', eye: 'smile' },          // cô Thoa (mẹ Kim Ngân), bán bún riêu
   anchor: { hair: '#2c2733', style: 'bob', shirt: '#2f4a7a', pants: '#2a2136', collar: '#fbfdff', earring: '#ffd23a', eye: 'smile', clip: '#e98fa5' },   // phát thanh viên thời sự
   luckhost: { hair: '#7a3a6a', style: 'long', shirt: '#f2a93b', pants: '#5b4a6b', band: '#ffe066', eye: 'big', earring: '#e98fa5' },               // MC chương trình vận may
@@ -105,6 +113,13 @@ const OUTFITS = {
   cas_kimngan: { shirt: '#ffd36e', pants: '#4a5f8a', badge: null },
   cas_phuc: { shirt: '#22283a', pants: '#c9b28a', badge: null },
   cas_chau: { shirt: '#ff9cc4', pants: '#fbfdff', badge: null, glasses: true, glassCol: '#1f1f29' },   // Châu đi chơi đeo kính râm
+  cas_ngoc: { shirt: '#fbfdff', pants: '#3a4a6b', badge: null, collar: '#9fc3d6' },                    // Ngọc: áo blouse trắng phòng thí nghiệm
+  cas_nhien: { shirt: '#fbfdff', pants: '#fbfdff', badge: null, collar: '#e8d9a8' },                    // Nhiên: áo dài trắng cả ngày nghỉ
+  cas_mien: { shirt: '#c9b28a', pants: '#5b4a3a', badge: null },
+  cas_lam: { shirt: '#f2a93b', pants: '#3a5a8a', badge: null, apron: '#7fb0d8' },                       // Lam: yếm vẽ dính màu
+  cas_trung: { shirt: '#6f8440', pants: '#3a3f2a', badge: null },                                       // Trung: áo lính
+  cas_ha: { shirt: '#3a3f7a', pants: '#2a2f55', badge: null, clip: '#ffd23a' },                         // Ngân Hà: áo xanh đêm, kẹp ngôi sao
+  cas_linh: { shirt: '#e2574c', pants: '#2f3550', badge: null },
 };
 const HEADROWS = [[4, 11], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [2, 13], [4, 11]];
 
@@ -274,7 +289,8 @@ function faceRect(f) {
   return (f._face = [clamp(cxm - Math.round(sz / 2), 0, f.width - sz), y0, sz, sz]);
 }
 // Mã look → bộ ngoại hình: bạn cùng bàn 'khoa' là Kiệt (lanh lợi); Kim Ngân (bạn chính 'kimngan', bạn cùng lớp 'c10') dùng ngoại hình hậu đậu; Phúc dùng ngoại hình đại gia c7
-const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7' };
+// đợt 2: Ngọc (c6), Nhiên (c9), Lam (c4), Trung (c3), Ngân Hà (c2), Linh (c8) dùng lại dáng + avatar có sẵn; Miên có dáng riêng
+const LOOK_OF = { c10: () => 'duyen', kimngan: () => 'duyen', phuc: () => 'c7', ngoc: () => 'c6', nhien: () => 'c9', lam: () => 'c4', trung: () => 'c3', ha: () => 'c2', linh: () => 'c8' };
 const artOf = key => { const a = LOOK_OF[key]; return a ? a() : key; };
 function charSheet(key, outfit) {
   key = artOf(key);

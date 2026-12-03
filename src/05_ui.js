@@ -8,7 +8,7 @@ const SPEAKERS = { 'Mẹ': 'mom', 'Bố': 'dad', 'Bác bảo vệ': 'guard', 'B�
 function speakerOf(title) {
   if (!G) return null;
   if (SPEAKERS[title]) { const k = SPEAKERS[title]; return { look: k, outfit: k === 'mom' && G.map !== 'home' ? 'noapron' : k === 'dad' && !workDay() ? 'dadhome' : null }; }
-  const words = title.split(/[\s·,/:!?]+/);
+  const words = title.replace(/Trung thu|Thư viện/gi, '').split(/[\s·,/:!?]+/);   // “Tết Trung thu”, “Thư viện” không phải Trung / Thư nói
   for (const f in FRIENDS) if (words.includes(FRIENDS[f].name)) return { look: f, outfit: friendOutfit(f) };
   return null;
 }

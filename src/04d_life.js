@@ -15,7 +15,7 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 /* ============================================================
  *  TỤ CHƠI NGOÀI SÂN
  * ============================================================ */
-const YARD_KIDS = ['khoa', 'vy', 'dat', 'ngan', 'm1', 'm2', 'm3', 'm4', 'm5', 'x1', 'x2', 'x3', 'x4', 'sA', 'sB', 'sC', 'sD', 'hoang', 'kimngan', 'phuc', 'chau'];
+const YARD_KIDS = ['khoa', 'vy', 'dat', 'ngan', 'm1', 'm2', 'm3', 'm4', 'm5', 'x1', 'x2', 'x3', 'x4', 'sA', 'sB', 'sC', 'sD', 'hoang', 'kimngan', 'phuc', 'chau', 'ngoc', 'nhien', 'lam', 'ha', 'linh'];
 // chỗ đặt từng tụ: [x, y] tâm
 const YARD_SPOT = { dauthe: [196, 272], chat: [250, 256], chat2: [168, 326], danhbai: [200, 206], conquay: [384, 216], dacau: [302, 236], duoibat: [352, 300], rongran: [232, 316], dabong: [584, 250], trontim: [448, 304], eat: [150, 192], eat2: [80, 116] };
 const HIDE_SPOTS = [[448, 174], [150, 334], [70, 203], [110, 174], [22, 200]];          // núp sau gốc cây, bụi rậm
@@ -337,7 +337,7 @@ function libWindow() {
 ACT.readBook = async s => {
   if (RT.lock) return;
   const W = libWindow();
-  if (!W) return UI.say('Thư viện', 'Cô thủ thư: “Đang giờ học, về lớp đi em.”<p class="dim">Thư viện mở trước giờ học, giờ ra chơi, giờ nghỉ trưa và sau giờ tan học.</p>');
+  if (!W) return UI.say('Thư viện', 'Ông Cẩn thủ thư: “Đang giờ học, về lớp đi cháu.”<p class="dim">Thư viện mở trước giờ học, giờ ra chơi, giờ nghỉ trưa và sau giờ tan học.</p>');
   if (W.mins < 8) return UI.toast('Sắp vào lớp rồi, không kịp đọc đâu. Để giờ ra chơi sau nhé.');
   if ((G.daily.lib || 0) >= LIBRARY.perDay) return UI.toast('Hôm nay bạn đọc sách ở thư viện đủ rồi.');
   if (G.stamina < LIBRARY.stam) return UI.toast('Mệt quá, đọc không vào.', 'bad');

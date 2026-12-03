@@ -580,7 +580,7 @@ async function showReport(r) {
 
 /* ---------- vào tiết học ---------- */
 const TEACHER_OF = { toan: 'teacherC', van: 'teacherA', anh: 'teacherB', ly: 'teacherC', hoa: 'teacherB', sinh: 'teacherA', su: 'teacherC', dia: 'teacherB', shl: 'teacherA' };
-const MATE_LOOKS = ['khoa', 'vy', 'dat', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10'];   // bạn cùng lớp (vẽ từ ảnh: Quang, Thảo, Đức, Minh Anh, Vũ, Hoa, Nam Anh, Phương, Hiền, Đạt/Duyên)
+const MATE_LOOKS = ['khoa', 'vy', 'v8', 'c1', 'v2', 'v3', 'v4', 'c5', 'v6', 'c7', 'v9', 'c10'];   // bạn cùng lớp 10A1 (Quang, Vũ, Phúc, Kim Ngân + các dáng v* không có tuyến)
 function formation(x0, y0, dx, dy, cols, rows, skipC, skipR, outfit) {
   const a = []; let k = 0;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (c === skipC && r === skipR) continue; a.push({ look: MATE_LOOKS[k++ % MATE_LOOKS.length], outfit, x: x0 + c * dx, y: y0 + r * dy, dir: 3 }); }
@@ -898,7 +898,7 @@ async function studyMenu(mins, pts, stam, review, needBook) {
 }
 ACT.desk = async () => {
   const c = await UI.ask('Bàn học', '<p>Bạn muốn làm gì?</p><p class="dim">Soạn cặp ở tủ sách cạnh tủ quần áo.</p>', ['Tự học / ôn bài', 'Xem thời khoá biểu', 'Xem lịch', 'Thôi']);
-  if (c === 0) studyMenu(SELF_STUDY.mins, SELF_STUDY.pts, SELF_STUDY.stam, true); else if (c === 1) UI.timetable(); else if (c === 2) UI.calendar();
+  if (c === 0) studyMenu(SELF_STUDY.mins, SELF_STUDY.pts, SELF_STUDY.stam - (G.time >= 1200 && stF('ngoc', 'lamp') ? 3 : 0), true);   // đèn học Ngọc tự chế: học đêm đỡ mệt else if (c === 1) UI.timetable(); else if (c === 2) UI.calendar();
 };
 // Tủ sách trong phòng ngủ: bước tới đứng trước tủ, quay mặt vào rồi mở cảnh kéo sách vào cặp
 ACT.shelf = async () => {

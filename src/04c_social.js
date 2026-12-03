@@ -582,7 +582,7 @@ const friendPeople = fids => fids.map(f => ({ look: f, name: FRIENDS[f].name }))
 // TRONG GIỜ HỌC (bấm Q lúc cô đang giảng): quay sang bạn tám chuyện, đấu thẻ, chơi bài, chọi con quay; nữ: xin ra ngoài đi vệ sinh chung.
 // Trả về null nếu đổi ý nghe giảng tiếp; ngược lại { delta, lines } (mất tập trung, có thể bị cô bắt).
 async function classAction(p, subj) {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && !FRIENDS[f].senior);          // chị Ngân học lớp 11, không ngồi trong lớp mình
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && mate(f) && !FRIENDS[f].senior);          // chị Ngân học lớp 11, không ngồi trong lớp mình
   if (!fids.length) { UI.toast('Mấy đứa bạn đang giận, chẳng ai thèm quay sang chơi với bạn.'); return null; }
   const k = await pickPerson('Quay sang ai?', '', friendPeople(fids), 'Thôi, nghe giảng tiếp');
   if (k < 0) return null;
@@ -612,7 +612,7 @@ async function classAction(p, subj) {
 /* ---------- quên sách: quay sang hỏi mượn bạn ---------- */
 const borrowChance = fid => clamp((fid === 'khoa' ? BORROW.deskmate : BORROW.other) + BORROW.perHeart * hearts(fid) + (grudge(fid) ? BORROW.grudge : 0), 0.03, 0.95);
 async function askBorrow(subj) {
-  const item = `sách ${SUBJ[subj].short}`, fids = Object.keys(FRIENDS).filter(stHere), L = [];
+  const item = `sách ${SUBJ[subj].short}`, fids = Object.keys(FRIENDS).filter(mate), L = [];
   const c = await pickPerson('Quên sách', `<p><i>Thôi chết… lục tung cả cặp mà không thấy ${item} đâu. Chắc để quên ở nhà rồi. Quay sang hỏi mượn ai bây giờ?</i></p>`, friendPeople(fids), 'Thôi, ngồi nghe chay');
   if (c < 0) return { gain: 1, lines: [li('Quên sách, ngồi nghe chay.', 'warn')] };
   const fid = fids[c], F = FRIENDS[fid];
@@ -629,7 +629,7 @@ async function askBorrow(subj) {
 // Trả về { delta: thay đổi điểm bài học, lines }
 async function classEvent(subj) {
   const S = SUBJ[subj], stat = statOfSubj(subj), L = [], co = TEACHER_OF[subj] === 'teacherC' ? 'Thầy' : 'Cô';
-  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)), fid = ok.length ? pick(ok) : null, F = fid && FRIENDS[fid];
+  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && mate(f)), fid = ok.length ? pick(ok) : null, F = fid && FRIENDS[fid];
   const list = ['phatbieu', 'ngoaile', 'kiemtrasach'];
   if (fid) list.push('thutay', 'nhacbai'); if (!grudge('khoa')) list.push('hoibai');
   const id = pick(list), T = `Trong giờ ${S.name}`;

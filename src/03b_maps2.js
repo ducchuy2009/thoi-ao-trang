@@ -74,8 +74,9 @@ function buildUpstairs() {
 }
 /* ---------- các lớp khối 10 khác (cửa hai bên cầu thang và cuối dãy nhà chính) ----------
  * [id phòng, tên lớp, x cửa trên dãy nhà, các dáng học sinh, bạn có tên ngồi trong lớp khi không ra sân] */
-const GRADE10_ROOMS = [['l10a2', '10A2', 308, ['c2', 'c5', 'c8', 'c1', 'c6', 'c3'], ['x1', 'x2']], ['l10a3', '10A3', 374, ['c7', 'c4', 'c1', 'c8', 'c5', 'c2'], ['x3']], ['l10a4', '10A4', 483, ['c3', 'c6', 'c5', 'c2', 'c7', 'c4'], ['x4']]];
-const G10_NAME = { x1: 'Tú', x2: 'Linh', x3: 'Bảo', x4: 'Nhi' };
+// dáng c2–c9 là bạn có tuyến (Ngọc, Linh, Trung…) nên học sinh vô danh các lớp dùng dáng v*
+const GRADE10_ROOMS = [['l10a2', '10A2', 308, ['v2', 'c5', 'v8', 'v4', 'v6', 'v3'], ['x1', 'x2']], ['l10a3', '10A3', 374, ['v9', 'v3', 'v4', 'v8', 'c5', 'v2'], ['x3']], ['l10a4', '10A4', 483, ['v3', 'v6', 'c5', 'v2', 'v9', 'v8'], ['x4']]];
+const G10_NAME = { x1: 'Tú', x2: 'Hương', x3: 'Duy', x4: 'Nhi' };
 const G10_TALK = ['Lớp tớ sắp kiểm tra Lý, ôn muốn rụng tóc luôn.', 'Ê, lớp 10A1 các cậu hôm nay học gì thế?', 'Hội khoẻ Phù Đổng năm nay lớp tớ quyết lấy cúp đấy nhé!', 'Cô chủ nhiệm lớp tớ hiền lắm, ghen tị không?', 'Giờ ra chơi sang lớp tớ chơi cờ caro không?', 'Tớ nghe nói căn tin sắp bán xôi xéo buổi sáng đó.'];
 function buildGrade10() {
   const sch = MAPS.school;
@@ -96,7 +97,7 @@ function buildGrade10() {
       if (k === 23 || k === 13) return;
       const nm = named[k % 7 === 2 ? Math.floor(k / 7) : -1];
       if (nm) { NPCS.push({ id: `${id}_${k}`, sid: 'r_' + nm, name: `${G10_NAME[nm]} · ${label}`, look: nm, map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos(nm)), label: () => `${G10_NAME[nm]} · ${label}`, act: () => ACT.mate(nm) }); return; }
-      const look = looks[(k * 5 + label.charCodeAt(2)) % looks.length], name = (['c2', 'c4', 'c6', 'c8'].includes(look) ? 'Bạn nữ lớp ' : 'Bạn nam lớp ') + label;
+      const look = looks[(k * 5 + label.charCodeAt(2)) % looks.length], name = (['v2', 'v4', 'v6', 'v9'].includes(look) ? 'Bạn nữ lớp ' : 'Bạn nam lớp ') + label;
       NPCS.push({ id: `${id}_${k}`, name, look, map: id, x: a, y: b, dir: 3, solid: true, label: () => name + ' — trò chuyện', act: () => { const kk = 'g10_' + id + k; if (!G.daily[kk]) { G.daily[kk] = true; } UI.ask(name, `<p>“${G10_TALK[(k + G.day) % G10_TALK.length]}”</p>`, ['Ừ, chào cậu!'], { who: { look } }); } });
     });
     roomExit(r, { map: 'school', x: dx + 11, y: 118, dir: 0 });
@@ -167,7 +168,7 @@ function buildRooms() {
   buildGrade10();
   buildHkpd();                                                       // Hội khoẻ Phù Đổng (04k)
   // thêm học sinh ra sân cho đông vui + cho mọi học sinh ngoài sân nhập vào các tụ chơi
-  for (const [id, a, b, name] of [['x1', 150, 240, 'Tú · 10A2'], ['x2', 420, 300, 'Linh · 10A2'], ['x3', 260, 200, 'Bảo · 10A3'], ['x4', 340, 330, 'Nhi · 10A4']]) NPCS.push({ id: 'y_' + id, sid: id, name, look: id, map: 'school', x: a, y: b, dir: 0, wander: 30, vis: () => yardTime() && !!yardPos(id), label: () => name, act: () => ACT.mate(id) });
+  for (const [id, a, b, name] of [['x1', 150, 240, 'Tú · 10A2'], ['x2', 420, 300, 'Hương · 10A2'], ['x3', 260, 200, 'Duy · 10A3'], ['x4', 340, 330, 'Nhi · 10A4']]) NPCS.push({ id: 'y_' + id, sid: id, name, look: id, map: 'school', x: a, y: b, dir: 0, wander: 30, vis: () => yardTime() && !!yardPos(id), label: () => name, act: () => ACT.mate(id) });
   // anh chị khoá trên (11, 12): nói chuyện riêng thì được chỉ mẹo học hành, đi lại trong trường
   for (const [id, soc] of [['sA', 'a_hung'], ['sB', 'c_mai'], ['sC', 'a_phong'], ['sD', 'c_thao'], ['hoang', 'a_hoang']]) { const S = SOCIETY[soc]; NPCS.push({ id: 'y_' + id, sid: id, soc, name: `${S.name} · ${S.note.split(' · ')[1].split(',')[0]}`, look: id, map: 'school', x: 300, y: 260, dir: 0, vis: () => yardTime() && !!yardPos(id), label: () => S.name, act: () => ACT.senior(soc) }); }
   // học sinh ngoài sân: đứng theo tụ chơi; nói chuyện với bạn nào thì bạn đó hỏi có vào chơi cùng không
@@ -412,7 +413,7 @@ function buildTrungThu() {
   TT_KIDS.forEach(([a, b], i) => NPCS.push({ id: 'ttk_' + i, name: 'Bạn nhỏ rước đèn', look: ['c1', 'c2', 'c3', 'c4', 'c6', 'c8', 'x1', 'x3'][i], outfit: () => ['cas_dat', 'cas_vy', 'cas_khoa', 'cas_ngan'][i % 4], map: 'pho', x: a, y: b, dir: i % 4, wander: 28, vis: ttOn, label: () => 'Bạn nhỏ cầm đèn ông sao', act: () => UI.ask('Bạn nhỏ', `<p>“${['Đèn ông sao của em đẹp không anh chị?', 'Lát nữa rước đèn em đi đầu nha!', 'Em mới đập niêu trúng được kẹo nè!', 'Múa lân sắp bắt đầu chưa ạ?'][i % 4]}”</p>`, ['Đẹp lắm!'], { who: { look: ['c1', 'c2', 'c3', 'c4', 'c6', 'c8', 'x1', 'x3'][i] } }) }));
   [[424, 384, 'c7', 'cas_dat'], [468, 394, 'c2', 'cas_vy'], [612, 392, 'c4', 'cas_ngan'], [280, 300, 'c3', 'cas_khoa']].forEach(([a, b, look, of], i) => NPCS.push({ id: 'ttp_' + i, name: 'Người xem hội', look, outfit: () => of, map: 'pho', x: a, y: b, dir: i % 2 ? 3 : 0, vis: ttOn, label: () => 'Người xem hội — trò chuyện', act: () => ttChat(i, look, of) }));
   // bạn bè (không đi cùng mình) cũng ra phố chơi Trung thu · bố mẹ (nếu cả nhà cùng đi)
-  for (const fid in TT_FRIEND_AT) { const [a, b] = TT_FRIEND_AT[fid]; NPCS.push({ id: 'tt_' + fid, fid, name: FRIENDS[fid].name, look: fid, outfit: () => friendOutfit(fid), map: 'pho', x: a, y: b, dir: 0, wander: 10, vis: () => ttOn() && !(G.comp && G.comp.fid === fid) && !sceneHides('tt_' + fid), label: () => `${FRIENDS[fid].name} — đang chơi Trung thu`, act: () => talkMenu(fid, 'pho') }); }
+  for (const fid in TT_FRIEND_AT) { const [a, b] = TT_FRIEND_AT[fid]; NPCS.push({ id: 'tt_' + fid, fid, name: FRIENDS[fid].name, look: fid, outfit: () => friendOutfit(fid), map: 'pho', x: a, y: b, dir: 0, wander: 10, vis: () => ttOn() && stHere(fid) && !(G.comp && G.comp.fid === fid) && !sceneHides('tt_' + fid), label: () => `${FRIENDS[fid].name} — đang chơi Trung thu`, act: () => talkMenu(fid, 'pho') }); }
   NPCS.push({ id: 'tt_mom', name: 'Mẹ', look: 'mom', outfit: () => 'noapron', map: 'pho', x: 346, y: 300, dir: 0, vis: () => ttOn() && !!ttY().fam && !sceneHides('tt_mom'), label: () => 'Mẹ', act: () => UI.ask('Mẹ', '<p>“Đi chơi một vòng đi con. Lúc nào muốn xem múa lân thì ra gặp ông thị trưởng ở sân khấu nhé.”</p>', ['Dạ'], { who: { look: 'mom', outfit: 'noapron' } }) });
   NPCS.push({ id: 'tt_dad', name: 'Bố', look: 'dad', outfit: () => 'dadhome', map: 'pho', x: 326, y: 304, dir: 0, vis: () => ttOn() && !!ttY().fam && !sceneHides('tt_dad'), label: () => 'Bố', act: () => UI.ask('Bố', '<p>“Hồi bố bằng tuổi con, bố đập niêu giỏi nhất xóm đấy. Thử xem nào!”</p>', ['Dạ'], { who: { look: 'dad', outfit: 'dadhome' } }) });
 }

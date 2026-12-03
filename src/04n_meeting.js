@@ -24,10 +24,10 @@ const pmOn = () => !!G && isPmDay(G.day);
 
 /* ---------- xếp hạng cả lớp ---------- */
 // [mã look, tên (null = theo nhân vật), ĐTB trung bình, độ dao động, hạnh kiểm trung bình]
-const PM_NAMED = [['c1', 'Quang', 8.9, 0.5, 9.6], ['vy', 'Vy', 8.7, 0.5, 9.5], ['c6', 'Hoa', 8.5, 0.6, 9.4], ['c8', 'Phương', 7.9, 0.7, 9.2], ['c9', 'Hiền', 7.6, 0.7, 9.6],
-  ['c5', 'Vũ', 7.4, 0.7, 9.0], ['c4', 'Minh Anh', 7.3, 0.8, 9.1], ['khoa', null, 7.1, 0.8, 8.6], ['c2', 'Thảo', 7.0, 0.8, 9.0], ['dat', 'Thái', 6.9, 0.8, 8.4],
-  ['c10', 'Kim Ngân', 5.4, 0.6, 9.0], ['c7', 'Phúc', 6.8, 0.9, 8.2], ['c3', 'Đức', 6.6, 0.9, 7.8]];
-const PM_OTHERS = ['Lan', 'Tuấn', 'Mai', 'Hùng', 'Trang', 'Bình', 'Vân', 'Khánh', 'Hải', 'Sơn', 'Yến', 'Nhung', 'Hà', 'Duy', 'Đông', 'Kiên', 'My', 'Toàn'];   // tránh trùng tên nhân vật có tuyến
+const PM_NAMED = [['c1', 'Quang', 8.9, 0.5, 9.6], ['vy', 'Vy', 8.7, 0.5, 9.5], ['v6', 'Yến', 8.5, 0.6, 9.4], ['v8', 'Sơn', 7.9, 0.7, 9.2], ['v9', 'Nhung', 7.6, 0.7, 9.6],
+  ['c5', 'Vũ', 7.4, 0.7, 9.0], ['v4', 'Mai', 7.3, 0.8, 9.1], ['khoa', null, 7.1, 0.8, 8.6], ['v2', 'Trang', 7.0, 0.8, 9.0], ['x', 'Quyên', 6.9, 0.8, 8.4],
+  ['c10', 'Kim Ngân', 5.4, 0.6, 9.0], ['c7', 'Phúc', 6.8, 0.9, 8.2], ['v3', 'Tuấn', 6.6, 0.9, 7.8]];
+const PM_OTHERS = ['Thắng', 'Lộc', 'Hùng', 'Bình', 'Vân', 'Khánh', 'Hải', 'Hiếu', 'Nga', 'Hưng', 'Đông', 'Kiên', 'My', 'Toàn', 'Trâm', 'Thịnh', 'Nghĩa', 'Hạnh'];   // tránh trùng tên nhân vật có tuyến
 function classRanking(day) {
   const key = pmKey(day), sem = semOf(day), year = cal(day).year, rnd01 = mulberry([...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0);
   const rows = [];

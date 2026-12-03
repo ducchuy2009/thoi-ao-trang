@@ -545,7 +545,7 @@ function awardCut(win, top) {
 // Chụp ảnh cả lớp ăn mừng quanh chiếc cúp
 function winPhotoCut() {
   const cx0 = 300, cy0 = 222;
-  const row = [['khoa', -44, -16], ['vy', -22, -18], ['dat', 22, -18], ['c9', 44, -16], ['c3', -60, 2], ['c4', 60, 2], ['c5', -34, 4], ['c8', 34, 4]];
+  const row = [['khoa', -44, -16], ['vy', -22, -18], ['v8', 22, -18], ['v9', 44, -16], ['v3', -60, 2], ['v4', 60, 2], ['c5', -34, 4], ['v6', 34, 4]];
   const actors = row.map(([look, dx, dy]) => ({ look, x: cx0 + dx, y: cy0 + dy, dir: 0 })).concat([{ look: 'teacherA', x: cx0, y: cy0 + 50, dir: 3 }]);
   return playCut({
     map: 'school', me: [cx0, cy0, 0], cam: { x: cx0, y: cy0 - 10 }, title: 'Ảnh lưu niệm — Vua gói bánh chưng', actors, hide: BC_ALL.concat(['bc_principal']),

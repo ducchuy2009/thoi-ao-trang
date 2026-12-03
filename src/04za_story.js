@@ -69,17 +69,22 @@ function stCut(id, title, lines, extra) {
 }
 function stDone(id) { const S = stS(id); S.ch++; addMemo('scene', `st_${id}_${S.ch}`); RT.lock = false; UI.hud(); }
 // bạn này có còn đi học ở trường mình không (Châu chuyển đến từ mùa Xuân lớp 10; có bạn nghỉ học / ở lại lớp / chuyển đi)
+// bạn có ST[id].arrive = [lớp, mùa] thì chỉ có mặt từ đó trở đi (Khang chuyển về từ mùa Đông lớp 10)
 function stHere(id) {
-  if (!G || !G.st || !G.st[id]) return id !== 'chau';
-  const S = G.st[id]; if (S.f.gone) return false;
-  return id !== 'chau' || (S.ch >= 1 && G.day > (S.inDay || 0));
+  if (!G) return id !== 'chau';
+  const S = G.st && G.st[id], A = ST[id] && ST[id].arrive;
+  if (S && S.f.gone) return false;
+  if (A && !stFrom(...A)) return false;
+  return id !== 'chau' || (!!S && S.ch >= 1 && G.day > (S.inDay || 0));
 }
+// bạn cùng lớp mình (có mặt và không phải bạn lớp khác) — dùng cho các trò trong giờ học
+const mate = f => stHere(f) && !FRIENDS[f].cls;
 // mini-game dạng câu hỏi: rounds = [[đề, [đáp án đúng, sai, sai]]] → số câu đúng
 async function stQuiz(id, title, rounds) {
-  let ok = 0;
+  let ok = 0; const who = typeof id === 'string' ? stWho(id) : id;      // id: mã bạn, hoặc { look } của NPC
   for (const [q, opts] of rounds) {
     const o = opts.map((t, i) => [t, i === 0]).sort(() => Math.random() - 0.5);
-    const c = await UI.ask(title, `<p>${q}</p>`, o.map(x => x[0]), { who: stWho(id) });
+    const c = await UI.ask(title, `<p>${q}</p>`, o.map(x => x[0]), { who });
     if (o[c] && o[c][1]) ok++;
   }
   return ok;
@@ -89,7 +94,7 @@ const giftLabel = k => ((goodsInfo(k) || {}).name || GIFT_GRP[k] || k).toLowerCa
 
 /* ---------- dữ liệu từng tuyến: tên chương, lời thoại theo tim, tin nhắn chủ động, kết thúc ---------- */
 const ST = {
-  khoa: {
+  khoa: { mid: 5,
     titles: ['Bạn cùng bàn mượn vở', 'Tiệm net anh Phát', 'Game về lớp 10A1', 'Giấy mời phụ huynh', 'Kế hoạch “lên lớp”', 'Cuộc thi Tin học trẻ', 'Bản phát hành cuối cùng'],
     talk: [['“Cho tớ mượn cây bút với… à, mượn luôn 5 nghìn được không? Mai trả!”', '“Oáp… tiết này học gì vậy?”'],
       ['“Mượn vở Lý tí nha, tớ ngủ quên mất đoạn cuối.”', '“Giám thị hay đi tuần cầu thang bên trái, nhớ đi bên phải.”', '“Cậu nói giùm tớ với lớp phó bàn bên được không? Nhìn Vy tớ sợ như sợ cọp.”'],
@@ -119,7 +124,7 @@ const ST = {
       C: ['Nghỉ học giữa chừng', 'Giữa lớp 11, Ngân nghỉ học ở nhà phụ mẹ bán hàng. Thỉnh thoảng đi chợ sớm, bạn vẫn thấy cậu ấy cười tít mắt sau nồi bún.', 'Tớ nghỉ học rồi, nhưng vẫn nhớ cả lớp. Ra chợ nhớ ghé tớ nha.'],
     },
   },
-  phuc: {
+  phuc: { mid: 5,
     titles: ['Trà sữa thứ sáu', '“Cậu muốn gì ở tớ?”', 'Tiệc sinh nhật trống vắng', 'Chợ Bờ Đông', 'Một đêm mất tất cả', 'Đứa con ông chủ đi bán hàng', 'Cửa hàng đầu tiên'],
     talk: [['“Giày này hàng giới hạn đó, cả tỉnh có ba đôi.”', '“Đi ăn không? Tớ bao, chọn chỗ nào đắt đắt ấy.”'],
       ['“Điện thoại mới ra tuần trước, tớ đặt trước từ tháng rồi.”', '“Cậu không thích quà đắt à? Lạ ghê.”'],
@@ -449,9 +454,9 @@ async function chC4() {
   const c = await stAsk('chau', '“Ông bà tớ nhờ ra đồng phụ một hôm. Tớ… rủ cậu đi cùng được không? Tớ sợ gà.”', ['Đi luôn!', 'Hôm khác nhé']);
   if (c !== 0) { stS('chau').wait = G.day + 2; RT.lock = false; return; }
   RT.lock = false; if (G.ride) dismount(true);
-  await goPlace('song', 300, 140, 2, 30, 'Theo Châu về nhà ông bà Năm…'); RT.lock = true;
+  await goPlace('song', 300, 100, 2, 30, 'Theo Châu về nhà ông bà Năm…'); RT.lock = true;
   await playCut({ map: 'song', inPlace: true, bars: true, title: 'Chương 4 · Một ngày làm nông dân', hide: stHide('chau'),
-    actors: [stA('chau', 322, 140, 1), { look: 'ongNam', x: 350, y: 120, dir: 1 }, { look: 'baNam', x: 366, y: 128, dir: 1 }],
+    actors: [stA('chau', 322, 100, 1), { look: 'ongNam', x: 350, y: 86, dir: 1 }, { look: 'baNam', x: 366, y: 94, dir: 1 }],
     steps: stL([[2, 'Hai đứa ra cho gà ăn rồi câu mấy con cá về nấu canh chua nhé!'], 'Gà… con gà nó nhìn tớ kìa! Á Á Á!', { move: [0, 270, 160, 600] }, { wait: 300 }, '…Tớ ngã xuống ao rồi. Ướt hết rồi.', { wait: 600 }, 'Haha… hahaha! Trời ơi, nhìn tớ kìa!', '@Lần đầu tớ thấy cậu cười thật đấy.', [2, 'Châu nó cười rồi kìa ông ơi.'], [1, 'Ừ. Nào, ra câu cá với ông.']]) });
   const ok = await stQuiz('chau', 'Câu cá với ông Năm', [['Phao nhấp nháy… Giật lúc nào?', ['Phao chìm hẳn xuống', 'Phao vừa rung nhẹ', 'Chưa có gì đã giật']], ['Cá kéo căng dây!', ['Giữ chặt cần, kéo từ từ', 'Giật thật mạnh một phát', 'Thả tay ra']], ['Cá lên gần bờ.', ['Đưa vợt xuống hớt cá', 'Kéo thẳng cá lên bờ', 'Gọi Châu ra bắt bằng tay']]]);
   await stAsk('chau', `“Được ${ok} con cá! Tối nay bà nấu canh chua, cậu ở lại ăn nhé.”`, ['Ừ!']);
@@ -486,6 +491,8 @@ async function chLeave() {
 
 /* ---------- điều kiện mở từng chương khi gặp bạn ---------- */
 const anyW = () => true;
+// chỗ để các đợt sau cắm thêm: việc hằng tuần (ST_OPTS / ST_DO), lời hẹn tới nơi (ST_INV), lỡ hẹn (ST_MISS), mỗi ngày (ST_DAY), mỗi nhịp (ST_TICK)
+const ST_OPTS = [], ST_DO = {}, ST_INV = {}, ST_MISS = {}, ST_DAY = [], ST_TICK = [];
 const ST_CH = {
   khoa: [{ h: 0, ok: sch, run: kietC1 }, { h: 1, from: [10, 0], day: 3, ok: sch, run: kietC2 }, { h: 2, from: [10, 1], ok: anyW, run: kietC3 },
     null, { h: 4, tr: 30, from: [10, 3], ok: anyW, run: kietC5 }, { h: 5, tr: 45, from: [11, 1], ok: sch, run: kietC6 }],
@@ -518,10 +525,12 @@ function stTalkOpts(fid, add, where) {
   if (fid === 'phuc' && S.f.online_stall && !stWk('phuc', 'stall')) add('st_stall', 'Làm gian hàng online cùng Phúc và Quang (mỗi tuần)');
   if (fid === 'chau' && S.f.farm_day && !stWk('chau', 'veg')) add('st_veg', 'Nhận rau nhà ông bà Năm (mỗi tuần)');
   if (fid === 'chau' && S.f.real_vlog && !stWk('chau', 'vlog')) add('st_vlog', 'Quay video cùng Châu (mỗi tuần)');
+  for (const fn of ST_OPTS) fn(fid, add, where, S);
 }
 async function stTalkDo(fid, c) {
   if (!c || !c.startsWith('st_')) return false;
-  if (c === 'st_bug') {
+  if (ST_DO[c]) await ST_DO[c](fid);
+  else if (c === 'st_bug') {
     stWkSet('khoa', 'bug');
     const ok = await stQuiz('khoa', 'Tìm bug — bản cập nhật tuần này', KIET_BUGS.slice().sort(() => Math.random() - 0.5).slice(0, 2));
     const pay = 5000 + ok * 5000; addMoney(pay); addStat('toan', 1 + ok); addFriend('khoa', 2);
@@ -585,6 +594,7 @@ function stNewDay() {
     if (k === 'net') { delete S.skipNet; say('Tớ chờ cậu cả buổi ở tiệm net… Thôi, không sao.'); S.ch = 2; addMemo('scene', 'st_khoa_2'); }
     if (k === 'party') { say('Tiệc tan rồi. Cũng chẳng sao, tớ quen rồi.'); S.ch = 3; addMemo('scene', 'st_phuc_3'); }
     if (k === 'leave') { say('Tớ đi rồi. Đứng ở ga mãi không thấy cậu…'); S.f.alone = G.day + 1; S.ch = 6; addMemo('scene', 'st_chau_6'); }
+    if (ST_MISS[k]) ST_MISS[k](S, say);
   }
   // Kiệt cài ứng dụng nhắc sinh nhật (từ chương 3)
   if (K.f.demo) { const tm = Object.keys(FRIENDS).filter(f => isDate(FRIENDS[f].bday, G.day + 1)); if (tm.length) push(`Ứng dụng của Kiệt nhắc: mai là sinh nhật ${tm.map(f => FRIENDS[f].name).join(', ')}.`); }
@@ -592,6 +602,7 @@ function stNewDay() {
   const who = Object.keys(ST).filter(f => hasNum(f) && hearts(f) >= 3 && !grudge(f) && Math.random() < (hearts(f) >= 5 ? 0.3 : 0.15));
   if (who.length) { const f = pick(who); inbox(f, pick(ST[f].msg[Math.min(5, hearts(f))])); }
   hangNewDay(push); thinNewDay(push);
+  for (const fn of ST_DAY) fn(push);
 }
 function stTick() {
   if (!G || !G.st || RT.lock || RT.scene || UI.isOpen()) return false;
@@ -599,20 +610,21 @@ function stTick() {
     const S = G.st[fid], I = S && S.inv; if (!I || I.day !== G.day || G.map !== I.map || !inWin(G.time, I.from, I.to)) continue;
     if (I.x !== undefined && Math.hypot(G.x - I.x, G.y - I.y) > 70) continue;
     S.inv = null; RT.lock = true;
-    ({ net: kietNet, party: phParty, leave: chLeave })[I.kind]();
+    (ST_INV[I.kind] || { net: kietNet, party: phParty, leave: chLeave }[I.kind])(I);
     return true;
   }
   const P = G.st.phuc; if (P && P.ch === 4 && P.f.broke) { RT.lock = true; phBroke(); return true; }   // chương 5 đến bằng bản tin, không cần gặp
   // Kiệt nhắn tin lúc tối khi trượt 3 môn (chương 4) — cần có số điện thoại của Kiệt
   const K = G.st.khoa;
   if (K && K.ch === 3 && hearts('khoa') >= 3 && stFrom(10, 2) && hasNum('khoa') && inWin(G.time, 1110, 1190) && G.map !== 'song' && !(K.wait && G.day < K.wait)) { RT.lock = true; kietC4(); return true; }
+  for (const fn of ST_TICK) if (fn()) return true;
   return hangTick();
 }
 
 /* ---------- chương 7: tốt nghiệp ---------- */
 function stEnding(fid) {
   const S = stS(fid); if (!S.ch) return null;
-  const full = { khoa: 6, kimngan: 6, phuc: 6, chau: 6 }[fid], midOk = { khoa: 5, kimngan: 4, phuc: 5, chau: 4 }[fid];
+  const full = ST[fid].full || 6, midOk = ST[fid].mid || 4;      // A: xong 6 chương + Tin tưởng ≥ 60 · B: qua mốc giữa tuyến
   if (S.f.gone && fid !== 'chau') return 'C';
   if (S.ch >= full && S.tr >= 60 && !S.f.alone) return 'A';
   if (S.ch >= midOk) return 'B';
@@ -622,7 +634,7 @@ async function stGraduation() {
   for (const fid in ST) {
     const e = stEnding(fid); if (!e) continue;
     const S = stS(fid), [name, txt0, note] = ST[fid].end[e];
-    const txt = txt0 || (S.f.chau_stayed ? 'Châu ở lại, tốt nghiệp cùng lớp. Kênh video của cô thành nơi giới thiệu rau, cá nhà ông bà Năm, và hai bạn vẫn là bạn thân.' : 'Châu chọn lên thành phố, nhưng hôm nay cô về dự lễ tốt nghiệp của bạn bằng chuyến xe khách đêm, xuống đúng bến xe hôm đầu. Hai bạn vẫn là bạn thân.');
+    const txt = typeof txt0 === 'function' ? txt0(S) : txt0 || (S.f.chau_stayed ? 'Châu ở lại, tốt nghiệp cùng lớp. Kênh video của cô thành nơi giới thiệu rau, cá nhà ông bà Năm, và hai bạn vẫn là bạn thân.' : 'Châu chọn lên thành phố, nhưng hôm nay cô về dự lễ tốt nghiệp của bạn bằng chuyến xe khách đêm, xuống đúng bến xe hôm đầu. Hai bạn vẫn là bạn thân.');
     S.end = e; S.note = note;
     await UI.ask(`Chương 7 · ${ST[fid].titles[6]} — ${name}`, `<p>${txt}</p><p class="dim">Kết thúc ${e} tuyến ${FRIENDS[fid].name}.</p>`, ['…'], { who: { look: fid, outfit: 'cas_' + fid } });
     if (e === 'A') { S.ch = 7; addMemo('scene', `st_${fid}_7`); }
@@ -713,7 +725,9 @@ ACT.guard = (base => async () => {
   if (c === 'tree') return thinTree();
 })(ACT.guard);
 async function thinTree() {
-  const pals = Object.keys(FRIENDS).filter(f => hearts(f) >= 3 && !grudge(f) && stHere(f)).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0)).slice(0, 3);
+  // Ngọc kiểm tra rễ, Linh viết bài kêu gọi, Lam vẽ tranh cổ động — nếu đã thân; thiếu ai thì bạn thân nhất khác vào thay
+  const ok = f => hearts(f) >= 3 && !grudge(f) && stHere(f), rest = Object.keys(FRIENDS).filter(f => ok(f) && !['ngoc', 'linh', 'lam'].includes(f)).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0));
+  const pals = ['ngoc', 'linh', 'lam'].map(f => (ok(f) ? f : rest.shift())).filter(Boolean);
   if (pals.length < 3) return UI.ask('Bác Thìn', `<p>“Cây này bác trồng ngày đầu đi làm, ba mươi năm rồi… Một mình bác nói thì trường không nghe đâu cháu ạ.”</p><p class="dim">Rủ ít nhất 3 người bạn thân (từ 3♥) cùng vận động giữ cây — hiện có ${pals.length}. Hạn: trước khi lên lớp 12.</p>`, ['Cháu sẽ rủ thêm bạn'], { who: { look: 'guard' } });
   RT.lock = true;
   await playCut({ map: 'school', me: [300, 236, 2], cam: { x: 330, y: 220 }, title: 'Bác Thìn · Giữ lại cây phượng', hide: ['guard'].concat(pals),

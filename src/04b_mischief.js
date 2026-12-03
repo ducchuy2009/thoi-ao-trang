@@ -12,7 +12,7 @@ const resWrap = L => '<ul class="res">' + L.join('') + '</ul>';
 /* ---------- làm việc riêng trong giờ ---------- */
 // Trả về { delta: thay đổi điểm bài học, lines }
 async function classFun() {
-  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)); if (!ok.length) return { delta: 0, lines: [] };
+  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && mate(f)); if (!ok.length) return { delta: 0, lines: [] };
   const ev = pick(CLASS_FUN), fid = ok.includes('khoa') && Math.random() < 0.55 ? 'khoa' : pick(ok), F = FRIENDS[fid], L = [];
   const c = await UI.ask('Trong giờ học', `<p><b>${F.name}</b> ${ev.text}</p>`, [`${ev.join} cùng ${F.name}`, 'Từ chối, tập trung học', `Giơ tay mách cô (tố cáo ${F.name})`], { esc: 1 });
   if (c === 2) { await playCut(snitchCut(fid, true)); return { delta: 1, lines: snitch(fid, true) }; }
@@ -186,7 +186,7 @@ const isOuting = M => !!M.leave && !M.inside;            // trò phải ra khỏ
 function canDo(M) { return (!M.cost || G.money >= M.cost) && (!M.stamCost || G.stamina >= M.stamCost) && (!M.day || inWin(G.time, HILL_HOURS[0], HILL_HOURS[1] - 30)); }
 // Bạn rủ mình (đầu giờ ra chơi). Bạn đang giận vì bị tố cáo thì không rủ nữa.
 function rollInvite() {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)); if (!fids.length) return null;
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && mate(f)); if (!fids.length) return null;
   const fid = pick(fids), ids = FRIEND_LIKES[fid].filter(id => canDo(MISCHIEF[id]));
   return ids.length ? { fid, id: pick(ids) } : null;
 }
