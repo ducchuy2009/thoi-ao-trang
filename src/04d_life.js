@@ -295,7 +295,7 @@ async function faintFlow(p, subj, why) {
     props: [now => { drawSpr(sleeperOf(G.gender, 'med', st.open), MEDBED.x, MEDBED.y); if (!st.open) drawSpr(SPR.zzz, MEDBED.x + 10, MEDBED.y - 8 - Math.floor(now / 300) % 4); }] };
   await UI.fade(false, 700);
   await UI.wait(900); st.open = true;
-  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?' }; await UI.wait(1500);
+  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?', who: G }; await UI.wait(1500);
   cs.bubble = { x: 72, y: 106 - 27, text: 'Em tỉnh rồi à?' }; await UI.wait(1100); cs.bubble = null;
   const adv = why === 'doze'
     ? `<p>“Em <b>ngủ gục trong lớp</b> rồi được các bạn đưa xuống đây. Đêm qua em thức tới quá 2 giờ sáng phải không? Thiếu ngủ thì dù có ăn sáng đầy đủ, tới mấy tiết cuối người vẫn lả đi thôi.”</p><p>“Tối nay đi ngủ sớm, trước 12 giờ đêm nhé. Học khuya mấy cũng không bằng ngủ đủ giấc đâu em.”</p>`

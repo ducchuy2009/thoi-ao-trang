@@ -12,6 +12,38 @@ function speakerOf(title) {
   for (const f in FRIENDS) if (words.includes(FRIENDS[f].name)) return { look: f, outfit: friendOutfit(f) };
   return null;
 }
+// Lời thoại trong cắt cảnh: hiện ở hộp dưới màn hình (chân dung + tên) thay cho bong bóng trên đầu nhân vật
+const _lookNames = {};
+function lookName(look) {
+  if (FRIENDS[look]) return FRIENDS[look].name;
+  if (HK_MATES[look]) return HK_MATES[look];
+  if (PNAME[look]) return PNAME[look];
+  if (!(look in _lookNames)) { const n = NPCS.find(q => q.look === look && typeof q.name === 'string'); _lookNames[look] = n ? n.name.replace(/\s*\(.*\)$/, '') : ''; }
+  return _lookNames[look];
+}
+function bubbleWho(sc, b) {
+  if (b.who) return b.who;
+  if (sc.yard && sc.bubbleOf) return sc.bubbleOf === 'me' ? G : kidNpc(sc.bubbleOf);
+  let who = null, best = 8;                                   // không ghi người nói: đoán theo vị trí bong bóng (trên đầu ai)
+  for (const c of [sc.hideMe ? null : G, ...sc.actors]) {
+    if (!c || c.hidden) continue;
+    const d = Math.abs(c.x - b.x) + Math.abs((b.below ? c.y + 4 : c.y - 27) - b.y);
+    if (d < best) { best = d; who = c; }
+  }
+  return who;
+}
+let _cutSay = null;
+function cutSay(sc) {
+  const b = sc && sc.type === 'cut' && !ARENA.off ? sc.bubble : null, el = $('cut-say');   // minigame đang chơi: giữ bong bóng để không che sân
+  if (b === _cutSay) return;
+  _cutSay = b; el.classList.toggle('on', !!b);
+  if (!b) return;
+  const w = bubbleWho(sc, b), me = w === G, look = w && (me ? G.gender : w.dynLook ? w.dynLook() : w.look);
+  const outfit = w && (me ? meWho().outfit : typeof w.outfit === 'function' ? w.outfit() : w.outfit);
+  el.classList.toggle('nar', !look); el.classList.toggle('bars', sc.bars !== false);
+  if (look) { $('cs-face').src = faceOf(look, outfit || null); $('cs-name').textContent = me ? G.name : (typeof w.name === 'string' && w.name) || lookName(look); }
+  $('cs-text').textContent = b.text;
+}
 const UI = {
   _res: null, _esc: 0, _panel: null, _gsem: 1, _mini: null, _mgBot: false, _fast: false, _chat: null, _chatSub: null,
   isOpen() { return $('modal-wrap').classList.contains('on'); },

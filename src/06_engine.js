@@ -381,14 +381,15 @@ function render(now) {
   if (G && !m.indoor) { const a = nightAlpha(G.time); if (a > 0.05) { ctx.globalCompositeOperation = 'lighter'; for (const o of m.objs) { if (o.s !== 'lamp' && !(o.glow && (!o.vis || o.vis()))) continue; const X = VIEW.ox + (o.x + 6) * S, Y = VIEW.oy + (o.y + 8) * S, g = ctx.createRadialGradient(X, Y, 0, X, Y, 52 * S); g.addColorStop(0, `rgba(255,214,130,${0.55 * a * 2})`); g.addColorStop(1, 'rgba(255,214,130,0)'); ctx.fillStyle = g; ctx.fillRect(X - 52 * S, Y - 52 * S, 104 * S, 104 * S); } ctx.globalCompositeOperation = 'source-over'; } }
   if (G && RT.scene && RT.scene.glow) for (const p of RT.scene.glow) p(now);   // pháo hoa: vẽ sau lớp tối ban đêm cho sáng rực
   if (G) drawTTGlow(now);                         // trăng rằm, ánh đèn ông sao đêm Trung thu
-  // cắt cảnh: hai dải đen kiểu phim + tên cảnh + bong bóng thoại
+  // cắt cảnh: hai dải đen kiểu phim + tên cảnh (+ bong bóng thoại khi đang chơi minigame)
   if (G && RT.scene && RT.scene.type === 'cut') {
     const bh = RT.scene.bars === false ? 0 : Math.round(cv.height * 0.085);
     if (bh) { ctx.fillStyle = '#15121f'; ctx.fillRect(0, 0, cv.width, bh); ctx.fillRect(0, cv.height - bh, cv.width, bh); }
     if (bh && RT.scene.title) { ctx.font = `700 ${Math.max(12, Math.round(bh * 0.36))}px "Baloo 2", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff6e3'; ctx.fillText(RT.scene.title, cv.width / 2, cv.height - bh / 2); }
-    if (RT.scene.bubble) drawBubble(RT.scene.bubble);
+    if (RT.scene.bubble && ARENA.off) drawBubble(RT.scene.bubble);      // ngoài minigame, lời thoại hiện ở hộp dưới màn hình (cutSay)
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   }
+  cutSay(G && RT.scene);
   if (G && !RT.lock && !UI.isOpen()) {
     const t = RT.hover || RT.near;
     if (t && inRange(t)) drawSpr(SPR.marker, t.x + t.w / 2 - 5, t.y - 10 + Math.round(Math.sin(now / 160) * 1.5));

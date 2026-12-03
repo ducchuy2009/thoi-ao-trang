@@ -211,6 +211,15 @@ body.cut #hotbar{opacity:0;pointer-events:none}
 #m-face{display:block;width:108px;height:114px;image-rendering:pixelated;background:#cfe6f2;border:3px solid var(--ink);border-radius:10px}
 #modal-wrap.talk #m-head{border-radius:0 11px 0 0}
 #modal-wrap.talk #m-body{min-height:0}
+/* lời thoại trong cắt cảnh: cùng kiểu hộp thoại dưới màn hình, nằm trên dải đen phía dưới */
+#cut-say{position:fixed;left:0;right:0;margin:0 auto;bottom:12px;width:min(860px,calc(100% - 24px));display:none;grid-template-columns:auto 1fr;z-index:45;pointer-events:none;animation:pop .16s ease-out}
+#cut-say.on{display:grid}#cut-say.bars{bottom:calc(8.5vh + 8px)}
+#cs-av{display:flex;align-items:flex-start;padding:10px;border-right:3px solid var(--ink);background:var(--paper2);border-radius:11px 0 0 11px}
+#cs-face{display:block;width:96px;height:101px;image-rendering:pixelated;background:#cfe6f2;border:3px solid var(--ink);border-radius:10px}
+#cut-say.nar #cs-av{display:none}#cut-say.nar #cs-name{display:none}
+#cs-main{padding:10px 16px 12px;min-height:72px}
+#cs-name{display:block;font-size:18px;font-weight:800;color:var(--green);margin-bottom:2px}
+#cs-text{margin:0;font-size:17px;font-weight:600;line-height:1.35}
 
 /* ---------- lịch ---------- */
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -308,6 +317,7 @@ body.cut #hotbar{opacity:0;pointer-events:none}
 @media (max-width:720px){
   .slot{width:34px;height:34px}.slot img{width:28px;height:28px}#hint{bottom:60px}
   #m-face{width:72px;height:76px}#modal-wrap.talk #m-av{padding:8px}
+  #cut-say{left:8px;right:56px;width:auto}#cs-face{width:60px;height:63px}#cs-av{padding:6px}#cs-main{padding:6px 10px 8px;min-height:0}#cs-name{font-size:15px}#cs-text{font-size:14px}
   .cd{min-height:58px}.ev{font-size:9px}.evi{width:22px;height:22px}.evi img{width:17px;height:17px}
   html,body{font-size:13px}
   #left{width:190px;left:8px;top:8px;gap:6px}#hud{padding:6px 9px 8px}#h-time{font-size:19px}#h-date{font-size:13px}
@@ -536,6 +546,7 @@ b.bad{color:#d9534f}
 <div id="hotbar"></div>
 <div id="hint" class="card"></div>
 <div id="toasts"></div>
+<div id="cut-say" class="card"><div id="cs-av"><img id="cs-face" alt=""></div><div id="cs-main"><b id="cs-name"></b><p id="cs-text"></p></div></div>
 <div id="fade"></div>
 <div id="banner" class="card"><div id="b-label"></div><div class="bar"><div id="b-fill"></div></div></div>
 
@@ -6738,7 +6749,7 @@ async function runStep(st, o) {
   const sc = RT.scene;
   if (st.say) {
     const a = st.say[0] === 'me' ? G : sc.actors[st.say[0]], text = st.say[1];
-    sc.bubble = o.below ? { x: a.x, y: a.y + 4, text, below: true } : { x: a.x, y: a.y - 27, text };
+    sc.bubble = o.below ? { x: a.x, y: a.y + 4, text, below: true, who: a } : { x: a.x, y: a.y - 27, text, who: a };
     await UI.wait(1500 + text.length * 30); sc.bubble = null;
   } else if (st.move) await tween(...st.move);
   else if (st.hop !== undefined) await tween(st.hop, null, null, 300, 9, true);
@@ -7697,7 +7708,7 @@ async function faintFlow(p, subj, why) {
     props: [now => { drawSpr(sleeperOf(G.gender, 'med', st.open), MEDBED.x, MEDBED.y); if (!st.open) drawSpr(SPR.zzz, MEDBED.x + 10, MEDBED.y - 8 - Math.floor(now / 300) % 4); }] };
   await UI.fade(false, 700);
   await UI.wait(900); st.open = true;
-  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?' }; await UI.wait(1500);
+  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?', who: G }; await UI.wait(1500);
   cs.bubble = { x: 72, y: 106 - 27, text: 'Em tỉnh rồi à?' }; await UI.wait(1100); cs.bubble = null;
   const adv = why === 'doze'
     ? `<p>“Em <b>ngủ gục trong lớp</b> rồi được các bạn đưa xuống đây. Đêm qua em thức tới quá 2 giờ sáng phải không? Thiếu ngủ thì dù có ăn sáng đầy đủ, tới mấy tiết cuối người vẫn lả đi thôi.”</p><p>“Tối nay đi ngủ sớm, trước 12 giờ đêm nhé. Học khuya mấy cũng không bằng ngủ đủ giấc đâu em.”</p>`
@@ -14444,6 +14455,38 @@ function speakerOf(title) {
   for (const f in FRIENDS) if (words.includes(FRIENDS[f].name)) return { look: f, outfit: friendOutfit(f) };
   return null;
 }
+// Lời thoại trong cắt cảnh: hiện ở hộp dưới màn hình (chân dung + tên) thay cho bong bóng trên đầu nhân vật
+const _lookNames = {};
+function lookName(look) {
+  if (FRIENDS[look]) return FRIENDS[look].name;
+  if (HK_MATES[look]) return HK_MATES[look];
+  if (PNAME[look]) return PNAME[look];
+  if (!(look in _lookNames)) { const n = NPCS.find(q => q.look === look && typeof q.name === 'string'); _lookNames[look] = n ? n.name.replace(/\s*\(.*\)$/, '') : ''; }
+  return _lookNames[look];
+}
+function bubbleWho(sc, b) {
+  if (b.who) return b.who;
+  if (sc.yard && sc.bubbleOf) return sc.bubbleOf === 'me' ? G : kidNpc(sc.bubbleOf);
+  let who = null, best = 8;                                   // không ghi người nói: đoán theo vị trí bong bóng (trên đầu ai)
+  for (const c of [sc.hideMe ? null : G, ...sc.actors]) {
+    if (!c || c.hidden) continue;
+    const d = Math.abs(c.x - b.x) + Math.abs((b.below ? c.y + 4 : c.y - 27) - b.y);
+    if (d < best) { best = d; who = c; }
+  }
+  return who;
+}
+let _cutSay = null;
+function cutSay(sc) {
+  const b = sc && sc.type === 'cut' && !ARENA.off ? sc.bubble : null, el = $('cut-say');   // minigame đang chơi: giữ bong bóng để không che sân
+  if (b === _cutSay) return;
+  _cutSay = b; el.classList.toggle('on', !!b);
+  if (!b) return;
+  const w = bubbleWho(sc, b), me = w === G, look = w && (me ? G.gender : w.dynLook ? w.dynLook() : w.look);
+  const outfit = w && (me ? meWho().outfit : typeof w.outfit === 'function' ? w.outfit() : w.outfit);
+  el.classList.toggle('nar', !look); el.classList.toggle('bars', sc.bars !== false);
+  if (look) { $('cs-face').src = faceOf(look, outfit || null); $('cs-name').textContent = me ? G.name : (typeof w.name === 'string' && w.name) || lookName(look); }
+  $('cs-text').textContent = b.text;
+}
 const UI = {
   _res: null, _esc: 0, _panel: null, _gsem: 1, _mini: null, _mgBot: false, _fast: false, _chat: null, _chatSub: null,
   isOpen() { return $('modal-wrap').classList.contains('on'); },
@@ -16182,14 +16225,15 @@ function render(now) {
   if (G && !m.indoor) { const a = nightAlpha(G.time); if (a > 0.05) { ctx.globalCompositeOperation = 'lighter'; for (const o of m.objs) { if (o.s !== 'lamp' && !(o.glow && (!o.vis || o.vis()))) continue; const X = VIEW.ox + (o.x + 6) * S, Y = VIEW.oy + (o.y + 8) * S, g = ctx.createRadialGradient(X, Y, 0, X, Y, 52 * S); g.addColorStop(0, `rgba(255,214,130,${0.55 * a * 2})`); g.addColorStop(1, 'rgba(255,214,130,0)'); ctx.fillStyle = g; ctx.fillRect(X - 52 * S, Y - 52 * S, 104 * S, 104 * S); } ctx.globalCompositeOperation = 'source-over'; } }
   if (G && RT.scene && RT.scene.glow) for (const p of RT.scene.glow) p(now);   // pháo hoa: vẽ sau lớp tối ban đêm cho sáng rực
   if (G) drawTTGlow(now);                         // trăng rằm, ánh đèn ông sao đêm Trung thu
-  // cắt cảnh: hai dải đen kiểu phim + tên cảnh + bong bóng thoại
+  // cắt cảnh: hai dải đen kiểu phim + tên cảnh (+ bong bóng thoại khi đang chơi minigame)
   if (G && RT.scene && RT.scene.type === 'cut') {
     const bh = RT.scene.bars === false ? 0 : Math.round(cv.height * 0.085);
     if (bh) { ctx.fillStyle = '#15121f'; ctx.fillRect(0, 0, cv.width, bh); ctx.fillRect(0, cv.height - bh, cv.width, bh); }
     if (bh && RT.scene.title) { ctx.font = `700 ${Math.max(12, Math.round(bh * 0.36))}px "Baloo 2", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff6e3'; ctx.fillText(RT.scene.title, cv.width / 2, cv.height - bh / 2); }
-    if (RT.scene.bubble) drawBubble(RT.scene.bubble);
+    if (RT.scene.bubble && ARENA.off) drawBubble(RT.scene.bubble);      // ngoài minigame, lời thoại hiện ở hộp dưới màn hình (cutSay)
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   }
+  cutSay(G && RT.scene);
   if (G && !RT.lock && !UI.isOpen()) {
     const t = RT.hover || RT.near;
     if (t && inRange(t)) drawSpr(SPR.marker, t.x + t.w / 2 - 5, t.y - 10 + Math.round(Math.sin(now / 160) * 1.5));

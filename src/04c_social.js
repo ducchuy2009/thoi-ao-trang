@@ -348,7 +348,7 @@ async function runStep(st, o) {
   const sc = RT.scene;
   if (st.say) {
     const a = st.say[0] === 'me' ? G : sc.actors[st.say[0]], text = st.say[1];
-    sc.bubble = o.below ? { x: a.x, y: a.y + 4, text, below: true } : { x: a.x, y: a.y - 27, text };
+    sc.bubble = o.below ? { x: a.x, y: a.y + 4, text, below: true, who: a } : { x: a.x, y: a.y - 27, text, who: a };
     await UI.wait(1500 + text.length * 30); sc.bubble = null;
   } else if (st.move) await tween(...st.move);
   else if (st.hop !== undefined) await tween(st.hop, null, null, 300, 9, true);

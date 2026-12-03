@@ -202,6 +202,15 @@ body.cut #hotbar{opacity:0;pointer-events:none}
 #m-face{display:block;width:108px;height:114px;image-rendering:pixelated;background:#cfe6f2;border:3px solid var(--ink);border-radius:10px}
 #modal-wrap.talk #m-head{border-radius:0 11px 0 0}
 #modal-wrap.talk #m-body{min-height:0}
+/* lời thoại trong cắt cảnh: cùng kiểu hộp thoại dưới màn hình, nằm trên dải đen phía dưới */
+#cut-say{position:fixed;left:0;right:0;margin:0 auto;bottom:12px;width:min(860px,calc(100% - 24px));display:none;grid-template-columns:auto 1fr;z-index:45;pointer-events:none;animation:pop .16s ease-out}
+#cut-say.on{display:grid}#cut-say.bars{bottom:calc(8.5vh + 8px)}
+#cs-av{display:flex;align-items:flex-start;padding:10px;border-right:3px solid var(--ink);background:var(--paper2);border-radius:11px 0 0 11px}
+#cs-face{display:block;width:96px;height:101px;image-rendering:pixelated;background:#cfe6f2;border:3px solid var(--ink);border-radius:10px}
+#cut-say.nar #cs-av{display:none}#cut-say.nar #cs-name{display:none}
+#cs-main{padding:10px 16px 12px;min-height:72px}
+#cs-name{display:block;font-size:18px;font-weight:800;color:var(--green);margin-bottom:2px}
+#cs-text{margin:0;font-size:17px;font-weight:600;line-height:1.35}
 
 /* ---------- lịch ---------- */
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -299,6 +308,7 @@ body.cut #hotbar{opacity:0;pointer-events:none}
 @media (max-width:720px){
   .slot{width:34px;height:34px}.slot img{width:28px;height:28px}#hint{bottom:60px}
   #m-face{width:72px;height:76px}#modal-wrap.talk #m-av{padding:8px}
+  #cut-say{left:8px;right:56px;width:auto}#cs-face{width:60px;height:63px}#cs-av{padding:6px}#cs-main{padding:6px 10px 8px;min-height:0}#cs-name{font-size:15px}#cs-text{font-size:14px}
   .cd{min-height:58px}.ev{font-size:9px}.evi{width:22px;height:22px}.evi img{width:17px;height:17px}
   html,body{font-size:13px}
   #left{width:190px;left:8px;top:8px;gap:6px}#hud{padding:6px 9px 8px}#h-time{font-size:19px}#h-date{font-size:13px}
