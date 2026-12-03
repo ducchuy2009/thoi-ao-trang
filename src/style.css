@@ -211,6 +211,8 @@ body.cut #hotbar{opacity:0;pointer-events:none}
 #cs-main{padding:10px 16px 12px;min-height:72px}
 #cs-name{display:block;font-size:18px;font-weight:800;color:var(--green);margin-bottom:2px}
 #cs-text{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+#cs-more{position:absolute;right:14px;bottom:6px;font-style:normal;font-size:14px;color:var(--ink);animation:csmore .7s ease-in-out infinite alternate}
+@keyframes csmore{to{transform:translateY(4px);opacity:.45}}
 
 /* ---------- lịch ---------- */
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}

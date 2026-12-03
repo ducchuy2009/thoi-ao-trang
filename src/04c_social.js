@@ -349,7 +349,7 @@ async function runStep(st, o) {
   if (st.say) {
     const a = st.say[0] === 'me' ? G : sc.actors[st.say[0]], text = st.say[1];
     sc.bubble = o.below ? { x: a.x, y: a.y + 4, text, below: true, who: a } : { x: a.x, y: a.y - 27, text, who: a };
-    await UI.wait(1500 + text.length * 30); sc.bubble = null;
+    await (ARENA.off ? UI.wait(1500 + text.length * 30) : UI.next()); sc.bubble = null;   // đang chơi minigame thì lời thoại tự trôi
   } else if (st.move) await tween(...st.move);
   else if (st.hop !== undefined) await tween(st.hop, null, null, 300, 9, true);
   else if (st.wait) await UI.wait(st.wait);

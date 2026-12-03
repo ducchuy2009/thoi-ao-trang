@@ -177,6 +177,7 @@ const UI = {
       setTimeout(() => { if (done) return; window.addEventListener('keydown', key, true); window.addEventListener('mousedown', fin, true); window.addEventListener('touchstart', fin, true); }, Math.min(350, ms));
     });
   },
+  next() { return this.wait(864e5); },          // lời thoại cắt cảnh: đứng yên tới khi người chơi bấm (chuột / chạm / Space / Enter / E), như Stardew
   progress(label, ms, col) {
     if (this._fast) ms = 15;
     return new Promise(res => {

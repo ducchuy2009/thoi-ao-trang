@@ -385,11 +385,11 @@ async function wakeCut() {
   await UI.fade(false);
   await UI.wait(700);
   st.ring = performance.now(); sc.bubble = { x: CX, y: CY - 6, text: 'Reng… reng… 06:00!' };
-  await UI.wait(1300); sc.bubble = null; st.open = true;
+  await UI.next(); sc.bubble = null; st.open = true;
   await UI.wait(350);
   st.up = true; sc.hideMe = false; G.x = 52; G.y = 64; G.dir = 2;
   await tween('me', 58, 76, 320); G.dir = 0;
-  sc.bubble = { x: G.x, y: G.y - 27, text: 'Sáng rồi! Dậy thôi!' }; await UI.wait(1000);
+  sc.bubble = { x: G.x, y: G.y - 27, text: 'Sáng rồi! Dậy thôi!' }; await UI.next();
   RT.scene = null;
 }
 function morningBrief() {

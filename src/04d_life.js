@@ -202,7 +202,7 @@ async function yardScene(g, talker, other) {
     const k = w === 'me' ? 'me' : w === 't' ? talker : other;
     sc.bubbleOf = k;
     sc.bubble = { text, ...at(k) }; sc.bubble.y -= 27;
-    await UI.wait(1300 + text.length * 28); sc.bubble = null; sc.bubbleOf = null;
+    await UI.next(); sc.bubble = null; sc.bubbleOf = null;
   }
   await UI.wait(700);
   g.mem.splice(g.mem.indexOf(ME_SID), 1); delete st.where[ME_SID];
@@ -280,7 +280,7 @@ async function faintFlow(p, subj, why) {
   if (tIdx >= 0 && !UI._fast) {                                               // thầy cô vội chạy xuống bàn
     const T = sc.actors[tIdx];
     await tween(tIdx, G.x + (inClass ? 18 : 20), G.y - (inClass ? 2 : 0), 650);
-    T.dir = 1; sc.bubble = { x: T.x, y: T.y - 27, text: `${G.name}! ${G.name} ơi!` }; await UI.wait(1200); sc.bubble = null;
+    T.dir = 1; sc.bubble = { x: T.x, y: T.y - 27, text: `${G.name}! ${G.name} ơi!` }; await UI.next(); sc.bubble = null;
   }
   await UI.ask(`${co} giáo`, `<p>“${G.name}! Em sao thế này? Mặt tái hết cả rồi… Các em đỡ bạn xuống trạm y tế giúp ${co.toLowerCase()}!”</p>`, ['…'], { who: { look: tLook } });
   await UI.fade(true, 600);
@@ -295,8 +295,8 @@ async function faintFlow(p, subj, why) {
     props: [now => { drawSpr(sleeperOf(G.gender, 'med', st.open), MEDBED.x, MEDBED.y); if (!st.open) drawSpr(SPR.zzz, MEDBED.x + 10, MEDBED.y - 8 - Math.floor(now / 300) % 4); }] };
   await UI.fade(false, 700);
   await UI.wait(900); st.open = true;
-  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?', who: G }; await UI.wait(1500);
-  cs.bubble = { x: 72, y: 106 - 27, text: 'Em tỉnh rồi à?' }; await UI.wait(1100); cs.bubble = null;
+  cs.bubble = { x: MEDBED.x + 8, y: MEDBED.y - 2, text: 'Ơ… mình đang ở đâu thế này?', who: G }; await UI.next();
+  cs.bubble = { x: 72, y: 106 - 27, text: 'Em tỉnh rồi à?' }; await UI.next(); cs.bubble = null;
   const adv = why === 'doze'
     ? `<p>“Em <b>ngủ gục trong lớp</b> rồi được các bạn đưa xuống đây. Đêm qua em thức tới quá 2 giờ sáng phải không? Thiếu ngủ thì dù có ăn sáng đầy đủ, tới mấy tiết cuối người vẫn lả đi thôi.”</p><p>“Tối nay đi ngủ sớm, trước 12 giờ đêm nhé. Học khuya mấy cũng không bằng ngủ đủ giấc đâu em.”</p>`
     : `<p>“Em bị <b>ngất trong giờ học</b> vì kiệt sức đấy. Cô cho em nghỉ hết buổi hôm nay rồi.”</p><p>“Lần sau nhớ ăn uống đầy đủ, buổi trưa xuống phòng ngủ trưa chợp mắt một lát, đừng thức khuya nữa. Phải để ý sức khoẻ của mình hơn nhé.”</p>`;
