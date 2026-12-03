@@ -82,10 +82,10 @@ function buildHkpd() {
   // trọng tài từng môn (thầy cô)
   for (const id in HK_SPORTS) { const [x, y, d] = HK_REF[id], tid = HK_SPORTS[id].ref; NPCS.push({ id: 'hkr_' + id, tid, name: TEACHERS[tid].name, look: TEACHERS[tid].look, map: 'school', x, y, dir: d, vis: hkOn, label: () => `${TEACHERS[tid].name} — trọng tài ${HK_SPORTS[id].name.toLowerCase()}${hkY().sp[id] ? ' (lớp mình thi xong rồi)' : ''}`, act: () => ACT.hkSport(id) }); }
   NPCS.push({ id: 'hk_principal', soc: 'hieutruong', name: 'Thầy hiệu trưởng', look: 'principal', map: 'school', x: HK_SPOT.principal[0], y: HK_SPOT.principal[1], dir: 0, vis: hkOn, label: () => 'Thầy hiệu trưởng — trao giải', act: () => ACT.hkPrincipal() });
-  NPCS.push({ id: 'hk_hanh', tid: 'hanh', name: 'Cô Hạnh', look: 'teacherA', map: 'school', x: 456, y: 210, dir: 1, vis: hkOn, label: () => 'Cô Hạnh — chủ nhiệm lớp mình', act: () => hkTalk('Cô Hạnh', { look: 'teacherA' }, `Cả lớp mình cố lên nhé! Thi xong môn nào cô cũng tự hào về các em. Còn ${hkLeft().length} môn nữa đấy.`, 'hanh') });
+  NPCS.push({ id: 'hk_hanh', tid: 'hanh', name: 'Cô Hằng', look: 'teacherA', map: 'school', x: 456, y: 210, dir: 1, vis: hkOn, label: () => 'Cô Hằng — chủ nhiệm lớp mình', act: () => hkTalk('Cô Hằng', { look: 'teacherA' }, `Cả lớp mình cố lên nhé! Thi xong môn nào cô cũng tự hào về các em. Còn ${hkLeft().length} môn nữa đấy.`, 'hanh') });
   // các bạn đứng xem, cổ vũ quanh khu thi
   const spect = [['khoa', 548, 210, 0, 'Kéo co để tớ với Thái lo! Cậu vào kéo cùng nha!'], ['dat', 620, 210, 0, 'Lớp 10A2 khoẻ lắm đó, nhưng tụi mình đoàn kết hơn!'], ['vy', 196, 290, 3, 'Tung còn phải canh gió đó, đừng ném mạnh quá!'], ['ngan', 226, 296, 3, 'Ném lọt vòng là có điểm, cố lên!'],
-    ['c1', 262, 212, 0, 'Cả lớp ra sân cổ vũ đông đủ luôn!'], ['c4', 340, 300, 0, 'Tớ không thi nhưng hò hét khản cả cổ rồi đây.'], ['c2', 456, 330, 1, 'Cô Hạnh mua nước mía cho cả lớp đó!'],
+    ['c1', 262, 212, 0, 'Cả lớp ra sân cổ vũ đông đủ luôn!'], ['c4', 340, 300, 0, 'Tớ không thi nhưng hò hét khản cả cổ rồi đây.'], ['c2', 456, 330, 1, 'Cô Hằng mua nước mía cho cả lớp đó!'],
     ['x1', 652, 214, 0, 'Lớp 10A2 bọn tớ vô địch năm ngoái đấy nhé!'], ['x3', 120, 280, 2, 'Lớp 10A3 luyện tung còn cả tuần rồi.'], ['x4', 362, 276, 1, 'Tớ lớp 10A4, chơi vui là chính thôi!']];
   for (const [k, x, y, d, line] of spect) {
     const fr = !!FRIENDS[k], name = fr ? FRIENDS[k].name : k[0] === 'x' ? GROUP_PEOPLE[k][0] : `${HK_MATES[k]} · lớp mình`;

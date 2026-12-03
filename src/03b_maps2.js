@@ -57,8 +57,8 @@ function buildUpstairs() {
     for (let k = 0; k < 4; k++) { const row = Math.floor(k / 4), c = k % 4; addObj(r, { s: 'sdesk', x: X[c] - 1, y: Y[row] - 1, sol: [1, 1, 28, 12] }); seats.push([X[c] + 7, Y[row] + 30], [X[c] + 21, Y[row] + 30]); }
     const soc = SENIOR_OF[id], S = SOCIETY[soc];
     seats.forEach(([a, b], k) => {
-      if (id === 'l11a1' && k === 2) {                                 // chị Ngân (bạn thân, học 11A1)
-        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Ngân', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('ngan')) && !isComp('ngan'), label: () => 'Ngân (11A1)', act: () => ACT.friend('ngan', 'school') });
+      if (id === 'l11a1' && k === 2) {                                 // chị Thư (bạn thân, học 11A1)
+        NPCS.push({ id: 'l11a1_ngan', fid: 'ngan', sid: 'ngan', name: 'Thư', look: 'ngan', map: id, x: a, y: b, dir: 3, solid: true, vis: () => !(yardTime() && !!yardPos('ngan')) && !isComp('ngan'), label: () => 'Ngân (11A1)', act: () => ACT.friend('ngan', 'school') });
         return;
       }
       if (id === 'l12a2' && k === 2) {                                 // anh Hoàng, “đầu gấu” khối 12

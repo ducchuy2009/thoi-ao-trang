@@ -85,7 +85,7 @@ ACT.shed = async () => {
   if (RT.lock) return;
   if (!G.park || !G.park.shed) return UI.toast('Nhà xe học sinh. Đi xe đến trường thì xe gửi ở đây.');
   const V = VEHICLES[G.park.id];
-  if (!classesOver()) return UI.ask('Bác bảo vệ', `<p>“Chưa tan học đâu cháu. Học hết các tiết (${fmtTime(CFG.SCHOOL_END)}) rồi hẵng ra lấy xe.”</p>`, ['Dạ'], { who: { look: 'guard' } });
+  if (!classesOver()) return UI.ask('Bác Thìn', `<p>“Chưa tan học đâu cháu. Học hết các tiết (${fmtTime(CFG.SCHOOL_END)}) rồi hẵng ra lấy xe.”</p>`, ['Dạ'], { who: { look: 'guard' } });
   RT.lock = true; await UI.fade(true);
   G.ride = G.park.id; G.park = null; G.atSchool = false;
   setMap('school', GATE.x + GATE.w / 2, GATE.yOut + 8, 0);
@@ -285,11 +285,13 @@ async function talkMenu(fid, where) {
   if (isPartner(fid)) add('love', loveCool() === 2 && G.love.argued !== G.day ? 'Hỏi chuyện: “Cậu sao vậy?”' : 'Tâm sự riêng');
   if (fid === 'vy') vyTalkOpts(add, where);
   if (fid === 'quang') qgTalkOpts(add, where);
+  stTalkOpts(fid, add, where);
   const c = ids.length === 1 ? 'chat' : (add('x', 'Thôi'), ids[await UI.ask(F.name, '<p>“Sao đó?”</p>', opts)] || 'x');
-  if (c === 'chat') { if (fid === 'vy' && !G.daily.chat['f_vy']) vyChat(); if (fid === 'quang' && !G.daily.chat['f_quang']) qgChat(); chat('f_' + fid, fid); if (isPartner(fid) && !G.daily['lc_' + fid]) { G.daily['lc_' + fid] = true; bondAdd(LOVE.chat); } }
+  if (c === 'chat') { if (fid === 'vy' && !G.daily.chat['f_vy']) vyChat(); if (fid === 'quang' && !G.daily.chat['f_quang']) qgChat(); if (ST[fid] && !G.daily.chat['f_' + fid]) stChat(fid); chat('f_' + fid, fid); if (isPartner(fid) && !G.daily['lc_' + fid]) { G.daily['lc_' + fid] = true; bondAdd(LOVE.chat); } }
   else if (c === 'love') loveTalk(fid);
   else if (await vyTalkDo(c)) { }
   else if (await qgTalkDo(c)) { }
+  else if (await stTalkDo(fid, c)) { }
   else if (c === 'duel') cardDuel('f_' + fid, fid, F.name, F.duel);
   else if (c === 'lixi') giveLixi(fid);
   else if (c.startsWith('brk:')) doBreakFun(fid, c.slice(4));
@@ -312,6 +314,7 @@ ACT.mate = async sid => {
 ACT.friend = async (fid, where) => {
   if (fid === 'vy' && await vyTalkHook(where)) return;                 // sự kiện tuyến Vy khi gặp
   if (fid === 'quang' && await qgTalkHook(where)) return;             // sự kiện tuyến Quang khi gặp (04z_quang.js)
+  if (await stTalkHook(fid, where)) return;                          // chương tuyến truyện các bạn khác (04za_story.js)
   const F = FRIENDS[fid], hs = hearts(fid), opts = ['Nói chuyện'], ids = ['talk'], add = (id, t) => { ids.push(id); opts.push(t); };
   const atSch = (where === 'school' || where === 'class') && G.atSchool;
   if (where === 'comp') { if (!G.comp.skip) add('bye', 'Tạm biệt, ai về nhà nấy'); }
@@ -579,7 +582,7 @@ const friendPeople = fids => fids.map(f => ({ look: f, name: FRIENDS[f].name }))
 // TRONG GIỜ HỌC (bấm Q lúc cô đang giảng): quay sang bạn tám chuyện, đấu thẻ, chơi bài, chọi con quay; nữ: xin ra ngoài đi vệ sinh chung.
 // Trả về null nếu đổi ý nghe giảng tiếp; ngược lại { delta, lines } (mất tập trung, có thể bị cô bắt).
 async function classAction(p, subj) {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && !FRIENDS[f].senior);          // chị Ngân học lớp 11, không ngồi trong lớp mình
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && !FRIENDS[f].senior);          // chị Ngân học lớp 11, không ngồi trong lớp mình
   if (!fids.length) { UI.toast('Mấy đứa bạn đang giận, chẳng ai thèm quay sang chơi với bạn.'); return null; }
   const k = await pickPerson('Quay sang ai?', '', friendPeople(fids), 'Thôi, nghe giảng tiếp');
   if (k < 0) return null;
@@ -609,7 +612,7 @@ async function classAction(p, subj) {
 /* ---------- quên sách: quay sang hỏi mượn bạn ---------- */
 const borrowChance = fid => clamp((fid === 'khoa' ? BORROW.deskmate : BORROW.other) + BORROW.perHeart * hearts(fid) + (grudge(fid) ? BORROW.grudge : 0), 0.03, 0.95);
 async function askBorrow(subj) {
-  const item = `sách ${SUBJ[subj].short}`, fids = Object.keys(FRIENDS), L = [];
+  const item = `sách ${SUBJ[subj].short}`, fids = Object.keys(FRIENDS).filter(stHere), L = [];
   const c = await pickPerson('Quên sách', `<p><i>Thôi chết… lục tung cả cặp mà không thấy ${item} đâu. Chắc để quên ở nhà rồi. Quay sang hỏi mượn ai bây giờ?</i></p>`, friendPeople(fids), 'Thôi, ngồi nghe chay');
   if (c < 0) return { gain: 1, lines: [li('Quên sách, ngồi nghe chay.', 'warn')] };
   const fid = fids[c], F = FRIENDS[fid];
@@ -626,7 +629,7 @@ async function askBorrow(subj) {
 // Trả về { delta: thay đổi điểm bài học, lines }
 async function classEvent(subj) {
   const S = SUBJ[subj], stat = statOfSubj(subj), L = [], co = TEACHER_OF[subj] === 'teacherC' ? 'Thầy' : 'Cô';
-  const ok = Object.keys(FRIENDS).filter(f => !grudge(f)), fid = ok.length ? pick(ok) : null, F = fid && FRIENDS[fid];
+  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)), fid = ok.length ? pick(ok) : null, F = fid && FRIENDS[fid];
   const list = ['phatbieu', 'ngoaile', 'kiemtrasach'];
   if (fid) list.push('thutay', 'nhacbai'); if (!grudge('khoa')) list.push('hoibai');
   const id = pick(list), T = `Trong giờ ${S.name}`;
@@ -742,7 +745,7 @@ async function lunchJoin(fid, j) {
     advanceTime(10); gainStam(10); addFriend('khoa', 3); 
   } else if (j.kind === 'tapchi') {
     const [bx, by] = [396, 172], mag = now => { const a = RT.scene.actors[0]; wRect('#e98fa5', a.x + 4, a.y - 20, 9, 7); wRect('#fffaf0', a.x + 5, a.y - 19 + bob(), 7, 2); };
-    await playCut({ map: 'school', me: [bx + 40, by + 12, 1], cam: { x: bx + 16, y: by }, title: 'Đọc tạp chí cùng Ngân', hide: ['ngan'], actors: [{ look: 'ngan', x: bx + 8, y: by + 12, dir: 2 }], props: [mag],
+    await playCut({ map: 'school', me: [bx + 40, by + 12, 1], cam: { x: bx + 16, y: by }, title: 'Đọc tạp chí cùng chị Thư', hide: ['ngan'], actors: [{ look: 'ngan', x: bx + 8, y: by + 12, dir: 2 }], props: [mag],
       steps: [{ say: [0, 'Câu 1: Đi chơi cậu thích lên núi hay ra biển?'] }, { move: ['me', bx + 24, by + 12, 400] }, { fn: () => { G.dir = 1; } }, { say: ['me', 'Biển! Có trà sữa thì càng tốt.'] }, { say: [0, 'Kết quả: cậu là kiểu người vui vẻ, ai cũng quý! Đúng ghê!'] }, { say: ['me', 'Haha, tạp chí nói chuẩn quá!'] }] });
     advanceTime(20); gainStam(5); addFriend('ngan', 4);
   }

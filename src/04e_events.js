@@ -39,7 +39,9 @@ function memoPeople() {
 async function graduationDay() {
   if (G.memo.notes) return;
   await vyGraduation();
-  await qgGraduation();                                              // chương 7 tuyến Quang (04z_quang.js)                                              // chương 7 tuyến Vy: kết thúc theo lựa chọn
+  await qgGraduation();
+  await stGraduation();                                              // chương 7 các tuyến khác (04za_story.js)
+                                               // chương 7 tuyến Quang (04z_quang.js)                                              // chương 7 tuyến Vy: kết thúc theo lựa chọn
   G.memo.notes = {};
   const wrote = [];
   for (const p of memoPeople()) if (p.n >= MEMO_NOTE_HEARTS) { G.memo.notes[p.id] = { day: G.day, hearts: p.n }; wrote.push(p.name); }
@@ -177,7 +179,7 @@ async function tetVisitFriend(fid) {
 }
 // Nhà thầy cô ở khu phố nhà mình: ngày Tết tới chúc Tết được lì xì, thầy cô quý hơn
 ACT.teacherHouse = async tid => {
-  const Tc = TEACHERS[tid], who = { look: Tc.look }, tn = Tc.name.replace(/^\S+/, w => w.toLowerCase());   // “cô Hạnh”, “thầy Tùng”
+  const Tc = TEACHERS[tid], who = { look: Tc.look }, tn = Tc.name.replace(/^\S+/, w => w.toLowerCase());   // “cô Hằng”, “thầy Tùng”
   if (!tetTime() || !inWin(G.time, 420, 1290)) return UI.say(`Nhà ${Tc.name}`, `Bấm chuông… không có ai ra mở cửa.<p class="dim">Ngày thường ${tn} ở trường. Dịp Tết (Xuân 1–3, 07:00–21:30) hãy tới chúc Tết nhé.</p>`);
   const T = tetYear();
   if (T.t[tid]) return UI.ask(Tc.name, '<p>“Em chúc Tết rồi mà. Ăn thêm miếng mứt rồi về kẻo tối nhé!”</p>', ['Dạ'], { who });
@@ -197,7 +199,7 @@ ACT.teacherHouse = async tid => {
 const eveOk = () => isEveDay(G.day) && G.time < EVE.until && !(G.eve && G.eve.day === G.day && G.eve.done);
 async function eveInvite() {
   G.daily.eveAsked = true;
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && hearts(f) >= 1).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0)), fid = fids[0];
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && hearts(f) >= 1).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0)), fid = fids[0];
   let c;
   const when = `từ ${fmtTime(EVE.from)}`;
   if (fid) c = await UI.ask(FRIENDS[fid].name, `<p>“Hôm nay là ngày cuối năm rồi! Tối nay ${when} lên núi sau trường đón giao thừa với tớ không? Trên đó có hội chợ, nửa đêm bắn pháo hoa nữa!”</p>`, ['Đi chứ! Tối hẹn cậu trên núi', 'Thôi, tớ ở nhà'], { who: { look: fid, outfit: friendOutfit(fid) } });
@@ -250,7 +252,7 @@ async function fireworksCut() {
     }
   };
   // người trong ảnh: bố mẹ + bạn đi cùng + các bạn thân (từ 2 tim, không giận)
-  const pals = Object.keys(FRIENDS).filter(f => f !== fid && !grudge(f) && hearts(f) >= 2).slice(0, 3), friends = (fid ? [fid] : []).concat(pals);
+  const pals = Object.keys(FRIENDS).filter(f => f !== fid && !grudge(f) && stHere(f) && hearts(f) >= 2).slice(0, 3), friends = (fid ? [fid] : []).concat(pals);
   const withPar = G.eve.who === 'parents';
   const fam = [{ look: 'mom', outfit: 'noapron', x: withPar ? cx0 - 22 : cx0 - 70, y: withPar ? cy0 + 2 : cy0 + 30, dir: 3 }, { look: 'dad', outfit: 'dadhome', x: withPar ? cx0 + 22 : cx0 - 56, y: withPar ? cy0 + 2 : cy0 + 34, dir: 3 }];
   const frs = friends.map((f, i) => ({ look: f, outfit: friendOutfit(f), x: f === fid ? cx0 + 18 : cx0 + 60 + i * 12, y: f === fid ? cy0 : cy0 + 28 + i * 4, dir: 3 }));

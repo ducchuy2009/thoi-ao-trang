@@ -27,7 +27,7 @@ async function ttInvite() {
   const T = ttY(), at = fmtTime(TT.from);
   const c = await UI.ask('Mẹ', `<p>“Hôm nay là Tết Trung thu đó con! Tối nay ${at} cả nhà ra phố Hoa Phượng xem múa lân, rước đèn nhé. Ngoài đó còn có đập niêu, kéo co, làm đèn ông sao nữa.”</p>`, ['Dạ, con đi cùng cả nhà!', 'Con tự đi với bạn ạ'], { who: { look: 'mom', outfit: 'noapron' } });
   if (c === 0) { T.fam = true; G.daily.outPerm = true; }
-  const fid = Object.keys(FRIENDS).filter(f => !grudge(f) && hearts(f) >= 2).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0))[0];
+  const fid = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f) && hearts(f) >= 2).sort((a, b) => (G.friends[b] || 0) - (G.friends[a] || 0))[0];
   if (fid) {
     const d = await UI.ask(FRIENDS[fid].name, `<p class="dim">Tin nhắn điện thoại</p><p>“Tối nay Trung thu đi rước đèn với tớ không? ${at} gặp nhau ở phố Hoa Phượng nha! Nghe nói có múa lân với đập niêu đó!”</p>`, ['Đi chứ! Hẹn cậu ở phố', 'Hôm nay tớ bận rồi'], { who: { look: fid, outfit: friendOutfit(fid) } });
     if (d === 0) { T.fid = fid; G.daily.outPerm = true; }

@@ -194,7 +194,7 @@ function movePlayer(dt) {
   if (JOY.id !== null) { const l = Math.hypot(JOY.dx, JOY.dy); if (l > 10) { vx = JOY.dx / l; vy = JOY.dy / l; } }
   if (!vx && !vy) { RT.walkT = -1; return; }
   // đang đi xe thì chạy nhanh hơn đi bộ
-  const l = Math.hypot(vx, vy), sp = (G.stamina <= 0 ? 48 : 76) * (G.ride ? VEHICLES[G.ride].speed : 1) * dt; vx = vx / l * sp; vy = vy / l * sp;
+  const l = Math.hypot(vx, vy), sp = (G.stamina <= 0 ? 48 : 76) * (G.ride ? VEHICLES[G.ride].speed : 1) * (stF('khoa', 'map') && ['school', 'class', 'tang2'].includes(G.map) ? 1.15 : 1) * dt;   // bản đồ lối tắt của Kiệt vx = vx / l * sp; vy = vy / l * sp;
   G.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 1 : 2) : (vy < 0 ? 3 : 0);
   if (G.dir === 1) RT.faceL = true; else if (G.dir === 2) RT.faceL = false;
   const m = MAPS[G.map];
@@ -455,7 +455,7 @@ function drawPreview(id, look) {
   const f = charSheet(look)[0][0];
   if (f.hi) x.drawImage(f, 0, 0, f.width, f.height, (c.width - f.width * 96 / f.height) / 2, 0, f.width * 96 / f.height, 96); else x.drawImage(f, 0, 0, 18, 24, 3, 0, 72, 96);
 }
-// bạn cùng bàn đổi theo giới tính nhân vật chính (Đạt / Duyên): cập nhật tên NPC đã dựng sẵn, xoá chân dung cũ
+// cập nhật tên bạn cùng bàn (Kiệt) trên các NPC đã dựng sẵn, xoá chân dung cũ
 function refreshCast() {
   for (const n of NPCS) if (n.fid === 'khoa' || n.sid === 'khoa' || n.id === 'trip_p_khoa' || n.id === 'trip_h_khoa' || n.id === 'trip_s_khoa') n.name = FRIENDS.khoa.name;
   for (const k in _faces) delete _faces[k];

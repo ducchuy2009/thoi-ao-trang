@@ -60,7 +60,7 @@ function weatherTick() {
   const r = rainAt(G.day, t);
   if (r && G.yard && !RT.wxWatered) { RT.wxWatered = G.day; let n = 0; for (const it of G.yard.items || []) if (it.k === 'pot' && it.crop && !it.dead && it.last !== G.day) { it.last = G.day; n++; } if (n) { yardSync(); if (G.map === 'town') UI.toast('Trời mưa, chậu cây ngoài vườn được tưới rồi.', 'info'); } }   // mưa tưới cây ngoài vườn
   if (RT.wxWatered && RT.wxWatered !== G.day) RT.wxWatered = 0;
-  if (!r || !outdoorNow() || RT.scene || G.owned.o) return;
+  if (!r || !outdoorNow() || RT.scene || G.owned.o || G.daily.umb) return;   // umb: mượn ô bác Thìn
   const d = G.daily; d.wet = (d.wet || 0) + dm * r;
   const lost = Math.floor(d.wet / 10) - (d.wetLost || 0);
   if (lost > 0) { d.wetLost = (d.wetLost || 0) + lost; useStam(WX.wetStam * lost, true); }

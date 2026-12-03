@@ -79,7 +79,7 @@ function buildTrips() {
   // bạn thân: ra khỏi nhà ở phố Hoa Phượng → trường; chiều về nhà
   for (const fid in COMMUTE) {
     const c = COMMUTE[fid], dx = FRIEND_HOUSE[fid][1] + 49, name = FRIENDS[fid].name, base = { look: fid, outfit: () => friendOutfit(fid), name };
-    const free = () => sch() && !isComp(fid) && !(G.meet && G.meet.fid === fid && G.meet.day === G.day);
+    const free = () => sch() && stHere(fid) && !isComp(fid) && !(G.meet && G.meet.fid === fid && G.meet.day === G.day);
     addTrip(Object.assign({}, base, { id: 'p_' + fid, map: 'pho', at: c.leave, win: 40, when: free, legs: () =>
       c.mode === 'bike' ? [[dx, 130, 'walk'], [dx, 150, 'walk'], [dx, 210, 'bike'], [PW + 30, 210, 'bike']]
         : c.mode === 'bus' ? [[dx, 130, 'walk'], [dx, 176, 'walk'], [224, 188, 'walk'], { wait: c.leave + 14 }, [208, 204, 'walk']]
@@ -89,7 +89,7 @@ function buildTrips() {
         : c.mode === 'bus' ? [[208, 204, 'walk'], [224, 188, 'walk'], [dx, 176, 'walk'], [dx, 130, 'walk']]
           : [[PW + 20, 178, 'walk'], [dx, 178, 'walk'], [dx, 130, 'walk']] }));
     // tới trường: đi bộ dọc vỉa hè / xuống xe bus / đạp xe dưới đường → qua cổng → (cất xe ở nhà xe) → ra chỗ tụ chơi
-    addTrip(Object.assign({}, base, { id: 's_' + fid, map: 'school', at: arriveAt(fid) - 14, win: 14, when: () => sch() && !isComp(fid), legs: () => {
+    addTrip(Object.assign({}, base, { id: 's_' + fid, map: 'school', at: arriveAt(fid) - 14, win: 14, when: () => sch() && stHere(fid) && !isComp(fid), legs: () => {
       const p = yardPos(fid) || { x: 300, y: 300 }, E = [p.x, p.y, 'walk'];
       if (c.mode === 'bike') return [[-30, 502, 'bike'], [330, 502, 'bike'], [352, 448, 'bike'], [352, 404, 'bike'], [562, 118, 'bike'], E];
       if (c.mode === 'bus') return [[132, 470, 'walk'], [352, 454, 'walk'], [352, 404, 'walk'], E];

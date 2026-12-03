@@ -2,7 +2,7 @@
 /* ============================================================
  *  04x. TÌNH CẢM
  *  - Mọi nhân vật tối đa 5 tim (100 điểm thân thiết, 20 điểm mỗi tim).
- *  - NPC chính hẹn hò được (DATABLE: Vy, Thái, Ngân): đủ 5 tim thì tặng BÓ HOA OẢI HƯƠNG (mua ở cửa hàng hoa) để ngỏ lời.
+ *  - NPC chính hẹn hò được (DATABLE: Vy, Thái, Thư): đủ 5 tim thì tặng BÓ HOA OẢI HƯƠNG (mua ở cửa hàng hoa) để ngỏ lời.
  *    Nhận lời → đang hẹn hò, mở thêm tim 6–8 (tới 160 điểm). Mỗi lúc chỉ hẹn hò một người. Vy cần đi hết chương 5 mới nhận lời
  *    (cô ấy muốn hiểu người kia trước), tim 7 và 8 của Vy còn cần sự kiện tương ứng (04y_vy.js).
  *  - ĐỘ GẮN KẾT (ẩn, 0–100) của người yêu: trò chuyện, giữ hẹn thì tăng; lâu không gặp, lỡ hẹn, bỏ lỡ sự kiện đã hứa thì giảm.
@@ -71,6 +71,7 @@ async function genericConfess(fid) {
 function loveNewDay() {
   if (typeof vyNewDay === 'function') vyNewDay();
   if (typeof qgNewDay === 'function') qgNewDay();
+  if (typeof stNewDay === 'function') stNewDay();
   const L = G.love; if (!L) return;
   const fid = L.fid, idle = G.day - (L.last || L.since);
   if (idle > LOVE.idleDays && !busyLove()) L.bond = clamp(L.bond - LOVE.idleLoss, 0, 100);
@@ -92,6 +93,7 @@ const BENCH = { x: 334, y: 336 };
 function loveTick() {
   if (typeof vyTick === 'function' && vyTick()) return true;
   if (typeof qgTick === 'function' && qgTick()) return true;
+  if (typeof stTick === 'function' && stTick()) return true;
   const L = G.love; if (!L || !L.inv || RT.lock || RT.scene || UI.isOpen()) return false;
   if (G.day !== L.inv.day || G.map !== 'town' || !inWin(G.time, freeTime() ? Math.max(schoolEndT(), 840) : 1440, 1290)) return false;
   if (Math.hypot(G.x - BENCH.x, G.y - BENCH.y) > 46) return false;

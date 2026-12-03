@@ -12,7 +12,7 @@ const resWrap = L => '<ul class="res">' + L.join('') + '</ul>';
 /* ---------- làm việc riêng trong giờ ---------- */
 // Trả về { delta: thay đổi điểm bài học, lines }
 async function classFun() {
-  const ok = Object.keys(FRIENDS).filter(f => !grudge(f)); if (!ok.length) return { delta: 0, lines: [] };
+  const ok = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)); if (!ok.length) return { delta: 0, lines: [] };
   const ev = pick(CLASS_FUN), fid = ok.includes('khoa') && Math.random() < 0.55 ? 'khoa' : pick(ok), F = FRIENDS[fid], L = [];
   const c = await UI.ask('Trong giờ học', `<p><b>${F.name}</b> ${ev.text}</p>`, [`${ev.join} cùng ${F.name}`, 'Từ chối, tập trung học', `Giơ tay mách cô (tố cáo ${F.name})`], { esc: 1 });
   if (c === 2) { await playCut(snitchCut(fid, true)); return { delta: 1, lines: snitch(fid, true) }; }
@@ -186,7 +186,7 @@ const isOuting = M => !!M.leave && !M.inside;            // trò phải ra khỏ
 function canDo(M) { return (!M.cost || G.money >= M.cost) && (!M.stamCost || G.stamina >= M.stamCost) && (!M.day || inWin(G.time, HILL_HOURS[0], HILL_HOURS[1] - 30)); }
 // Bạn rủ mình (đầu giờ ra chơi). Bạn đang giận vì bị tố cáo thì không rủ nữa.
 function rollInvite() {
-  const fids = Object.keys(FRIENDS).filter(f => !grudge(f)); if (!fids.length) return null;
+  const fids = Object.keys(FRIENDS).filter(f => !grudge(f) && stHere(f)); if (!fids.length) return null;
   const fid = pick(fids), ids = FRIEND_LIKES[fid].filter(id => canDo(MISCHIEF[id]));
   return ids.length ? { fid, id: pick(ids) } : null;
 }
@@ -214,7 +214,7 @@ function snitchCut(fid, inClass) {
   const F = FRIENDS[fid];
   if (inClass) return {
     map: 'class', me: [SEAT.x, SEAT.y, 3], cam: { x: 160, y: 80 }, hide: [fid], title: `${F.name} bị phạt`,
-    actors: [{ look: fid, x: fid === 'khoa' ? 125 : fid === 'vy' ? 191 : fid === 'ngan' ? 61 : 111, y: fid === 'dat' ? 168 : 134, dir: 3 }, { look: (RT.scene && RT.scene.teacher) || 'teacherA', x: 160, y: 52, dir: 0 }],
+    actors: [{ look: fid, x: (SEAT_OF[fid] || [111])[0], y: (SEAT_OF[fid] || [0, 134])[1], dir: 3 }, { look: (RT.scene && RT.scene.teacher) || 'teacherA', x: 160, y: 52, dir: 0 }],
     steps: [{ say: [1, `Em ${F.name}! Trong giờ học mà làm việc riêng à? Lên đây đứng úp mặt vào bảng cho tôi!`] }, { move: [0, 150, 96, 500] }, { move: [0, 84, 60, 700] }, { fn: sc => { sc.actors[0].dir = 3; } }, { say: [0, '(Đồ mách lẻo… nhớ mặt đó!)'] }],
   };
   return {
