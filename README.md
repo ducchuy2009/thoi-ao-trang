@@ -26,6 +26,7 @@ Khu phố nhà mình ─ Phố Hoa Phượng ─ Trường ── lối mòn vò
 
 | File | Nội dung |
 |---|---|
+| `src/00_telemetry.js` | Gửi số liệu chơi **ẩn danh** về Supabase cho trang admin (`TELEMETRY_CFG` để trống = tắt; mở bằng file:// cũng tắt). Xem mục *Trang admin* bên dưới. |
 | `src/01_data.js` | Cấu hình và số liệu cân bằng: giờ giấc, mùa, học kỳ, ngày lễ, môn học, thời khoá biểu, việc nhà, phương tiện, cửa hàng, thiện cảm bố mẹ, bảng "làm việc riêng" và "quậy", buổi thực hành, hệ số điểm, xếp loại |
 | `src/02_art.js` | Đồ hoạ: nhân vật chibi (4 hướng, hoạt ảnh đi bộ, trang phục), vật thể, nền |
 | `src/02b_art2.js` | Đồ hoạ bổ sung: TTTM, khu game, trà sữa, núi, xe bus, tàu, ga, biển, bờ sông, đạo cụ hoạt cảnh, biểu tượng vật phẩm cho thanh đồ, chân dung hội thoại và thẻ cầu thủ |
@@ -172,6 +173,19 @@ Trong `04d_life.js`: `YARD_SPOT`, `HIDE_SPOTS`, `EAT_SEATS` là vị trí các t
 Trong `04a_family.js`: `SCHED` là lịch trong ngày của bố và mẹ, `POI` là các điểm bố mẹ lui tới.
 
 Trong `04c_social.js`: `LINKS` là ranh giới giữa các khu (đi tới đâu, mất bao lâu); `CUTS`, `VENUE`, `wallCut()`, `mopCut()`, `washCut()`, `massageCut()` là kịch bản các hoạt cảnh (vị trí nhân vật, lời thoại, đạo cụ, các bước `say` / `move` / `hop`); `classAction()` là menu quay sang bạn trong giờ học; `classEvent()` và `runLunchEvent()` là các sự kiện trong giờ học / giờ nghỉ trưa; `MSG_TAM` là câu trả lời tin nhắn của từng bạn.
+
+## Trang admin (theo dõi người chơi)
+
+`admin/index.html` là trang xem số liệu: số người chơi, người mới / quay lại theo ngày, tổng giờ chơi, thời lượng mỗi lượt, tỉ lệ quay lại sau 1 và 7 ngày, giờ nào đông người chơi, người chơi đi tới mốc nào trong game (lớp · mùa · tốt nghiệp), máy tính hay điện thoại, FPS, thời gian tải trang, lỗi JS hay gặp và 50 lượt chơi gần nhất. Chọn khoảng 7 / 30 / 90 ngày; tự làm mới mỗi phút. Số liệu lưu ở **Supabase** (gói miễn phí), không cần máy chủ riêng.
+
+Cài một lần:
+1. Tạo project ở supabase.com.
+2. **SQL Editor** → dán toàn bộ `admin/supabase.sql` → sửa email ở dòng cuối thành email của bạn → **Run**.
+3. **Authentication → Users → Add user**: tạo user đúng email đó, đặt mật khẩu. Nên tắt *Allow new users to sign up* (Authentication → Sign In / Providers) cho chắc.
+4. **Project Settings → API Keys / Data API** (giao diện cũ: *API*): chép *Project URL* và khoá *publishable* (hoặc *anon public* ở mục Legacy) vào `TELEMETRY_CFG` ở đầu `src/00_telemetry.js`, chạy `python3 build.py`, commit + đưa bản mới lên GitHub Pages.
+5. Mở `https://<tên>.github.io/thoi-ao-trang/admin/` → nhập URL, khoá đó, email, mật khẩu.
+
+Game gửi gì: mã người chơi ngẫu nhiên (lưu trong trình duyệt), mã lượt chơi, số giây thật sự chơi (đang mở tab, đã vào game, có bấm phím/chuột trong 2 phút), ngày · khối · mùa trong game, đã tốt nghiệp chưa, loại thiết bị, FPS, thời gian tải, số lỗi + lỗi gần nhất — mỗi phút một lần khi có thay đổi và lúc đóng tab. **Không** gửi tên nhân vật hay thông tin cá nhân. Anon key công khai được: người chơi chỉ gọi được hàm `track()` (mọi số bị kẹp lại, không sửa được lượt chơi của người khác), không đọc được bảng; chỉ user có email trong bảng `admins` mới xem được số liệu. Giới hạn: ai có anon key vẫn có thể gửi lượt chơi giả; một người xoá dữ liệu trình duyệt sẽ bị đếm là người chơi mới.
 
 ## Điều khiển
 

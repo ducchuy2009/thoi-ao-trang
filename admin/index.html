@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- chỉ cho gọi tới Supabase; nếu tự host Supabase ở tên miền khác thì sửa connect-src -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Thời Áo Trắng Admin</title>
+<style>
+:root { color-scheme: light; --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --border: rgba(11,11,11,.10); --s1: #257de0; --s2: #f47230; --crit: #dc3c3d; --good: #006c10; --wash: rgba(37,125,224,.08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --s1: #338ced; --s2: #e76624; --good: #53c556; --wash: rgba(51,140,237,.14); } }
+:root[data-theme="dark"] { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --s1: #338ced; --s2: #e76624; --good: #53c556; --wash: rgba(51,140,237,.14); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input { font: inherit; color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+h1 { font-size: 18px; margin: 0; } h2 { font-size: 15px; margin: 0 0 2px; } .sub { color: var(--ink2); font-size: 13px; margin: 0 0 12px; }
+.btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { background: var(--wash); } .btn.on { background: var(--s1); border-color: var(--s1); color: #fff; font-weight: 600; }
+.btn.primary { background: var(--s1); border-color: var(--s1); color: #fff; font-weight: 600; width: 100%; padding: 10px; }
+/* đăng nhập */
+#login { max-width: 420px; margin: 8vh auto; }
+#login label { display: block; font-size: 13px; color: var(--ink2); margin: 12px 0 4px; }
+#login input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--page); }
+#login .row { margin-top: 18px; } .err { color: var(--crit); font-size: 13px; min-height: 18px; margin-top: 8px; }
+/* thanh trên */
+header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 16px; }
+header .grow { flex: 1; } .seg { display: inline-flex; gap: 4px; } #upd { color: var(--ink2); font-size: 12px; }
+.warn { border-left: 4px solid var(--crit); padding: 10px 12px; margin-bottom: 16px; }
+/* chỉ số */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kl { color: var(--ink2); font-size: 13px; } .kv { font-size: 26px; font-weight: 600; margin: 2px 0; } .ks { color: var(--ink2); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } .kv { font-size: 22px; } }
+/* biểu đồ */
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink2); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg { display: block; width: 100%; } .grid { stroke: var(--grid); } .base { stroke: var(--axis); }
+.tick { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.s1 { fill: var(--s1); } .s2 { fill: var(--s2); } .hit { fill: transparent; } .hit:hover { fill: var(--wash); }
+.hb { display: grid; grid-template-columns: 112px 1fr 64px; gap: 8px; align-items: center; height: 26px; border-radius: 6px; }
+.hb:hover { background: var(--wash); } .hl { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ht i { display: block; height: 14px; background: var(--s1); border-radius: 0 4px 4px 0; }
+.hv { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.bad { color: var(--crit); font-weight: 600; } .ok { color: var(--good); }
+#tip { position: fixed; pointer-events: none; z-index: 9; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 300px; display: none; }
+#tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+/* bảng */
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--ink2); font-weight: 500; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.wrap { white-space: normal; word-break: break-word; min-width: 200px; }
+.tag { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--wash); }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--ink2); font-size: 13px; }
+.empty { text-align: center; color: var(--ink2); padding: 40px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="login" class="card" hidden>
+    <h1>Thời Áo Trắng · Admin</h1>
+    <p class="sub">Đăng nhập bằng tài khoản Supabase có trong bảng <code>admins</code>. URL và khoá publishable / anon lấy ở Project Settings → API Keys / Data API (trình duyệt sẽ nhớ hai ô này).</p>
+    <label for="f-url">Supabase URL</label><input id="f-url" placeholder="https://xxxx.supabase.co" required autocomplete="off">
+    <label for="f-key">Publishable / anon key</label><input id="f-key" required autocomplete="off">
+    <label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="username">
+    <label for="f-pass">Mật khẩu</label><input id="f-pass" type="password" required autocomplete="current-password">
+    <div class="row"><button class="btn primary" type="submit">Đăng nhập</button></div>
+    <div class="err" id="f-err" role="alert"></div>
+  </form>
+
+  <main id="dash" hidden>
+    <header>
+      <h1>Thời Áo Trắng · Admin</h1><span class="grow"></span>
+      <span class="seg" role="group" aria-label="Khoảng thời gian">
+        <button class="btn" data-range="7">7 ngày</button><button class="btn" data-range="30">30 ngày</button><button class="btn" data-range="90">90 ngày</button>
+      </span>
+      <button class="btn" id="b-ref">Làm mới</button><button class="btn" id="b-out">Đăng xuất</button>
+      <span id="upd"></span>
+    </header>
+    <div id="msg"></div>
+    <div id="body"></div>
+  </main>
+</div>
+<div id="tip"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = (S, k, v) => { try { if (v === undefined) return S.getItem(k); if (v === null) S.removeItem(k); else S.setItem(k, v); } catch (e) { return null; } };
+const LS = (k, v) => store(window.localStorage, k, v), SS = (k, v) => store(window.sessionStorage, k, v);
+const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+let CFG = parse(LS('tat_admin_cfg')) || {}, TOK = parse(SS('tat_admin_tok')), RANGE = +LS('tat_admin_range') || 30, ROWS = [], timer = null;
+
+/* ---------- định dạng ---------- */
+const num = v => Math.round(v).toLocaleString('vi-VN');
+const dec = (v, d = 1) => v.toLocaleString('vi-VN', { maximumFractionDigits: d });
+const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+const dur = s => s < 60 ? `${Math.round(s)} giây` : s < 3600 ? `${Math.round(s / 60)} phút` : `${Math.floor(s / 3600)} giờ ${Math.round(s % 3600 / 60)} phút`;
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dm = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const SEASON = ['Thu', 'Đông', 'Xuân', 'Hè'];
+const STAGES = [10, 11, 12].flatMap(g => SEASON.map(s => `Lớp ${g} · ${s}`)).concat('Tốt nghiệp');
+const stageOf = r => r.graduated ? 12 : r.grade == null ? null : (r.grade - 10) * 4 + (r.season || 0);
+
+/* ---------- Supabase REST ---------- */
+async function auth(grant, body) {
+  const r = await fetch(`${CFG.url}/auth/v1/token?grant_type=${grant}`, { method: 'POST', headers: { apikey: CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || j.message || `Lỗi ${r.status}`);
+  TOK = { access: j.access_token, refresh: j.refresh_token, email: j.user && j.user.email };
+  SS('tat_admin_tok', JSON.stringify(TOK));
+}
+async function api(path, opt = {}, retry = true) {
+  const r = await fetch(`${CFG.url}/rest/v1/${path}`, { ...opt, headers: { apikey: CFG.key, Authorization: `Bearer ${TOK.access}`, 'Content-Type': 'application/json' } });
+  if (r.status === 401 && retry && TOK.refresh) {                     // hết hạn phiên đăng nhập → làm mới token một lần
+    try { await auth('refresh_token', { refresh_token: TOK.refresh }); } catch (e) { logout('Phiên đăng nhập đã hết hạn.'); throw e; }
+    return api(path, opt, false);
+  }
+  if (r.status === 401) { logout('Phiên đăng nhập đã hết hạn.'); throw new Error('401'); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || `Lỗi ${r.status}`); }
+  return r.json();
+}
+// shortcut: tải hết các lượt chơi trong khoảng rồi tính ở trình duyệt — ổn tới vài chục nghìn lượt; nhiều hơn thì chuyển phần tính sang view SQL
+async function fetchRows(since) {
+  const rows = [], cols = 'player,is_new,started_at,last_at,secs,day,grade,season,graduated,device,fps,load_ms,errors,err';
+  for (let o = 0; ; o += 1000) {
+    const page = await api(`sessions?select=${cols}&started_at=gte.${encodeURIComponent(since.toISOString())}&order=started_at.asc&limit=1000&offset=${o}`);
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+  }
+}
+
+/* ---------- tính số liệu ---------- */
+function compute(rows, days, now) {
+  const idx = new Map(days.map((d, i) => [ymd(d), i])), n = days.length;
+  const daily = days.map(() => ({ players: new Set(), fresh: new Set(), plays: 0, secs: 0 }));
+  const players = new Set(), fresh = new Set(), byPlayer = new Map(), hours = Array(24).fill(0);
+  const buckets = [['Dưới 1 phút', 60], ['1–5 phút', 300], ['5–15 phút', 900], ['15–30 phút', 1800], ['30–60 phút', 3600], ['Trên 1 giờ', Infinity]].map(([label, max]) => ({ label, max, v: 0 }));
+  const errs = new Map();
+  let plays = 0, secs = 0, live = 0, errSess = 0, mobile = 0;
+  const fps = [], load = [];
+  for (const r of rows) {
+    const t = new Date(r.started_at), i = idx.get(ymd(t));
+    players.add(r.player); if (r.is_new) fresh.add(r.player);
+    if (!byPlayer.has(r.player)) byPlayer.set(r.player, []);
+    byPlayer.get(r.player).push(r);
+    if (r.device === 'mobile') mobile++;
+    if (r.fps) fps.push(r.fps);
+    if (r.load_ms) load.push(r.load_ms);
+    if (r.errors > 0) { errSess++; const k = r.err || '(không rõ)', e = errs.get(k) || { msg: k, n: 0, last: 0 }; e.n++; e.last = Math.max(e.last, +new Date(r.last_at)); errs.set(k, e); }
+    if (now - new Date(r.last_at) < 3 * 60000) live++;
+    if (i !== undefined) { daily[i].players.add(r.player); if (r.is_new) daily[i].fresh.add(r.player); }
+    if (r.secs > 0) {
+      plays++; secs += r.secs; hours[t.getHours()]++;
+      buckets.find(b => r.secs < b.max).v++;
+      if (i !== undefined) { daily[i].plays++; daily[i].secs += r.secs; }
+    }
+  }
+  // giữ chân: người mới ngày d có quay lại đúng ngày d+1 / d+7 không (chỉ tính nhóm đã đủ ngày để biết)
+  const today = ymd(now), ret = { d1: [0, 0], d7: [0, 0] };
+  for (const list of byPlayer.values()) {
+    const first = list.find(r => r.is_new); if (!first) continue;
+    const f = new Date(first.started_at), seen = new Set(list.map(r => ymd(new Date(r.started_at))));
+    for (const [k, gap] of [['d1', 1], ['d7', 7]]) {
+      const d = ymd(new Date(f.getFullYear(), f.getMonth(), f.getDate() + gap));
+      if (d > today) continue;
+      ret[k][1]++; if (seen.has(d)) ret[k][0]++;
+    }
+  }
+  // tiến độ: mốc xa nhất mỗi người chơi đã tới
+  const stages = STAGES.map(label => ({ label, v: 0 })); let noGame = 0;
+  for (const list of byPlayer.values()) {
+    const s = Math.max(-1, ...list.map(stageOf).filter(x => x != null));
+    if (s < 0) noGame++; else stages[s].v++;
+  }
+  return {
+    players: players.size, fresh: fresh.size, sessions: rows.length, plays, secs, live, mobile, errSess, ret, stages, noGame, hours, buckets,
+    avg: plays ? secs / plays : 0, fps: median(fps), load: median(load), errs: [...errs.values()].sort((a, b) => b.n - a.n).slice(0, 8),
+    daily: daily.map((d, i) => ({ date: days[i], players: d.players.size, fresh: d.fresh.size, back: d.players.size - d.fresh.size, plays: d.plays, secs: d.secs })),
+    recent: rows.slice(-50).reverse(),
+  };
+}
+
+/* ---------- biểu đồ ---------- */
+function niceTop(max, int) {                     // trục y: 4 vạch tròn số, phủ được giá trị lớn nhất
+  const raw = Math.max(max, int ? 1 : 0.01) / 4, p = 10 ** Math.floor(Math.log10(raw));
+  let step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+  if (int) step = Math.max(1, Math.ceil(step));
+  return step * 4;
+}
+const bar = (cls, x, y, w, h, round) => {          // cột bo 4px ở đầu, vuông ở đáy
+  if (h <= 0.5) return '';
+  const r = round ? Math.min(4, w / 2, h) : 0, f = v => +v.toFixed(1);
+  return `<path class="${cls}" d="M${f(x)},${f(y + h)}V${f(y + r)}${r ? `Q${f(x)},${f(y)} ${f(x + r)},${f(y)}H${f(x + w - r)}Q${f(x + w)},${f(y)} ${f(x + w)},${f(y + r)}` : `H${f(x + w)}`}V${f(y + h)}Z"/>`;
+};
+// cột (chồng nhiều chuỗi nếu có): labels[i], series = [{name, cls, values}], fmt cho vạch trục, tip(i) → HTML tooltip
+function columns(el, labels, series, { fmt = num, int = true, tip }) {
+  const W = Math.max(260, el.clientWidth), H = 200, L = 44, R = 6, T = 10, B = 24, pw = W - L - R, ph = H - T - B, n = labels.length;
+  const tot = labels.map((_, i) => series.reduce((a, s) => a + s.values[i], 0)), top = niceTop(Math.max(...tot, 0), int);
+  const y = v => T + ph - v / top * ph, band = pw / n, bw = Math.max(2, Math.min(24, band * 0.7)), every = Math.ceil(n / Math.max(1, pw / 46));
+  let s = '';
+  for (let k = 0; k <= 4; k++) { const yy = y(top * k / 4).toFixed(1); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="${k ? 'grid' : 'base'}"/><text x="${L - 6}" y="${+yy + 4}" class="tick" text-anchor="end">${fmt(top * k / 4)}</text>`; }
+  labels.forEach((lb, i) => {
+    const x = L + band * i + (band - bw) / 2;
+    const topSer = series.map((sr, j) => sr.values[i] > 0 ? j : -1).reduce((a, b) => Math.max(a, b), -1);
+    let acc = 0;
+    series.forEach((sr, j) => {
+      const v = sr.values[i]; if (!v) return;
+      const y1 = y(acc + v), y0 = y(acc) - (acc > 0 ? 2 : 0);       // 2px khe giữa các khúc chồng
+      s += bar(sr.cls, x, y1, bw, y0 - y1, j === topSer);
+      acc += v;
+    });
+    if (i % every === 0) s += `<text x="${(L + band * i + band / 2).toFixed(1)}" y="${H - 6}" class="tick" text-anchor="middle">${esc(lb)}</text>`;
+    s += `<rect class="hit" x="${(L + band * i).toFixed(1)}" y="${T}" width="${band.toFixed(1)}" height="${ph}" data-tip="${esc(tip(i))}"/>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(series.map(x => x.name).join(', '))}">${s}</svg>`;
+}
+function hbars(el, rows, tip) {
+  const max = Math.max(1, ...rows.map(r => r.v));
+  el.innerHTML = rows.map(r => `<div class="hb" data-tip="${esc(tip(r))}"><span class="hl">${esc(r.label)}</span><span class="ht"><i style="width:${(r.v / max * 100).toFixed(1)}%"></i></span><span class="hv">${num(r.v)}</span></div>`).join('');
+}
+const key = (cls, name) => `<i style="background:var(--${cls})"></i>${esc(name)}`;
+const kpi = (label, value, sub) => `<div class="card"><div class="kl">${label}</div><div class="kv">${value}</div><div class="ks">${sub}</div></div>`;
+
+/* ---------- vẽ trang ---------- */
+function render() {
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - RANGE + 1);
+  const days = Array.from({ length: RANGE }, (_, i) => new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i));
+  const S = compute(ROWS, days, now), body = $('#body');
+  if (!ROWS.length) {
+    body.innerHTML = `<div class="card empty"><h2>Chưa có số liệu trong ${RANGE} ngày qua</h2><p>Kiểm tra đã điền URL + anon key vào <code>TELEMETRY_CFG</code> trong <code>src/00_telemetry.js</code>, chạy <code>python3 build.py</code> và đưa bản mới lên mạng chưa. Mở game từ file trên máy (file://) thì không gửi số liệu.</p></div>`;
+    return;
+  }
+  const ret = ([a, b]) => b ? `${pct(a, b)}` : '—', retSub = ([a, b]) => b ? `${a}/${b} người mới` : 'chưa đủ ngày để tính';
+  body.innerHTML = `
+  <section class="kpis">
+    ${kpi('Người chơi', num(S.players), 'đã mở game')}
+    ${kpi('Người chơi mới', num(S.fresh), pct(S.fresh, S.players) + ' tổng số')}
+    ${kpi('Lượt chơi', num(S.plays), `vào game ${pct(S.plays, S.sessions)} số lần mở`)}
+    ${kpi('Tổng giờ chơi', dec(S.secs / 3600), 'giờ')}
+    ${kpi('Trung bình mỗi lượt', dur(S.avg), 'chỉ tính lúc đang chơi thật')}
+    ${kpi('Đang chơi', num(S.live), 'trong 3 phút qua')}
+  </section>
+  <section class="grid2">
+    <div class="card"><h2>Người chơi mỗi ngày</h2><p class="sub">Mới và quay lại</p>
+      <div class="legend"><span>${key('s1', 'Mới')}</span><span>${key('s2', 'Quay lại')}</span></div><div id="c-daily"></div>
+      <details><summary>Xem dạng bảng</summary><div class="tbl"><table><thead><tr><th>Ngày</th><th class="n">Người chơi</th><th class="n">Mới</th><th class="n">Lượt chơi</th><th class="n">Giờ chơi</th></tr></thead><tbody>
+        ${S.daily.slice().reverse().map(d => `<tr><td>${dm(d.date)}</td><td class="n">${num(d.players)}</td><td class="n">${num(d.fresh)}</td><td class="n">${num(d.plays)}</td><td class="n">${dec(d.secs / 3600)}</td></tr>`).join('')}
+      </tbody></table></div></details></div>
+    <div class="card"><h2>Giờ chơi mỗi ngày</h2><p class="sub">Tổng số giờ người chơi ở trong game</p><div id="c-hours"></div></div>
+  </section>
+  <section class="grid2">
+    <div class="card"><h2>Một lượt chơi kéo dài bao lâu</h2><p class="sub">Số lượt chơi theo thời lượng</p><div id="c-len"></div></div>
+    <div class="card"><h2>Giữ chân người chơi mới</h2><p class="sub">Tỉ lệ quay lại chơi đúng 1 ngày / 7 ngày sau lần đầu</p>
+      <div class="mini">${kpi('Quay lại sau 1 ngày', ret(S.ret.d1), retSub(S.ret.d1))}${kpi('Quay lại sau 7 ngày', ret(S.ret.d7), retSub(S.ret.d7))}</div>
+      <h2 style="margin-top:16px">Giờ nào nhiều người chơi</h2><p class="sub">Số lượt chơi theo giờ bắt đầu</p><div id="c-hour"></div></div>
+  </section>
+  <section class="grid2">
+    <div class="card"><h2>Người chơi đi được tới đâu</h2><p class="sub">Mốc xa nhất trong game của mỗi người chơi${S.noGame ? ` · ${num(S.noGame)} người chưa vào game` : ''}</p><div id="c-stage"></div></div>
+    <div class="card"><h2>Kỹ thuật</h2><p class="sub">Thiết bị, độ mượt và lỗi</p>
+      <div class="mini">
+        ${kpi('Điện thoại', pct(S.mobile, S.sessions), 'số lần mở game')}
+        ${kpi('FPS', S.fps == null ? '—' : num(S.fps), 'trung vị')}
+        ${kpi('Tải trang', S.load == null ? '—' : dec(S.load / 1000) + ' giây', 'trung vị')}
+        ${kpi('Gặp lỗi', S.errSess ? `<span class="bad">⚠ ${num(S.errSess)}</span>` : '<span class="ok">✓ 0</span>', `lượt (${pct(S.errSess, S.sessions)})`)}
+      </div>
+      ${S.errs.length ? `<div class="tbl" style="margin-top:12px"><table><thead><tr><th>Lỗi gần nhất</th><th class="n">Lượt</th><th>Lần cuối</th></tr></thead><tbody>
+        ${S.errs.map(e => `<tr><td class="wrap">${esc(e.msg)}</td><td class="n">${num(e.n)}</td><td>${dm(new Date(e.last))} ${pad(new Date(e.last).getHours())}:${pad(new Date(e.last).getMinutes())}</td></tr>`).join('')}
+      </tbody></table></div>` : ''}</div>
+  </section>
+  <section class="card"><h2>Lượt chơi gần đây</h2><p class="sub">50 lần mở game mới nhất</p><div class="tbl"><table>
+    <thead><tr><th>Bắt đầu</th><th>Người chơi</th><th class="n">Thời lượng</th><th>Tiến độ</th><th>Thiết bị</th><th class="n">FPS</th><th class="n">Lỗi</th></tr></thead><tbody>
+    ${S.recent.map(r => { const t = new Date(r.started_at), st = stageOf(r); return `<tr><td>${dm(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}</td>
+      <td><code>${esc(String(r.player).slice(0, 8))}</code> ${r.is_new ? '<span class="tag">mới</span>' : ''}</td><td class="n">${r.secs ? dur(r.secs) : '—'}</td>
+      <td>${st == null ? 'chưa vào game' : esc(STAGES[st]) + (r.day != null ? ` · ngày ${num(r.day + 1)}` : '')}</td><td>${r.device === 'mobile' ? 'Điện thoại' : 'Máy tính'}</td>
+      <td class="n">${r.fps ? num(r.fps) : '—'}</td><td class="n">${r.errors ? `<span class="bad">${num(r.errors)}</span>` : '0'}</td></tr>`; }).join('')}
+  </tbody></table></div></section>`;
+  const lab = S.daily.map(d => dm(d.date));
+  columns($('#c-daily'), lab, [{ name: 'Mới', cls: 's1', values: S.daily.map(d => d.fresh) }, { name: 'Quay lại', cls: 's2', values: S.daily.map(d => d.back) }],
+    { tip: i => { const d = S.daily[i]; return `<b>${dm(d.date)}</b><br>${key('s1', 'Mới')}: ${num(d.fresh)}<br>${key('s2', 'Quay lại')}: ${num(d.back)}<br>Tổng: ${num(d.players)} người`; } });
+  columns($('#c-hours'), lab, [{ name: 'Giờ chơi', cls: 's1', values: S.daily.map(d => d.secs / 3600) }],
+    { fmt: v => dec(v, 2), int: false, tip: i => { const d = S.daily[i]; return `<b>${dm(d.date)}</b><br>${dec(d.secs / 3600, 2)} giờ · ${num(d.plays)} lượt`; } });
+  columns($('#c-hour'), S.hours.map((_, h) => h + 'h'), [{ name: 'Lượt chơi', cls: 's1', values: S.hours }],
+    { tip: h => `<b>${h}:00–${h}:59</b><br>${num(S.hours[h])} lượt chơi` });
+  hbars($('#c-len'), S.buckets, r => `<b>${esc(r.label)}</b><br>${num(r.v)} lượt (${pct(r.v, S.plays)})`);
+  const lastStage = S.stages.reduce((a, s, i) => s.v ? i : a, 0);
+  hbars($('#c-stage'), S.stages.slice(0, Math.min(STAGES.length, lastStage + 2)), r => `<b>${esc(r.label)}</b><br>${num(r.v)} người dừng ở mốc này`);
+}
+
+/* ---------- luồng trang ---------- */
+async function refresh() {
+  const now = new Date(), since = new Date(now.getFullYear(), now.getMonth(), now.getDate() - RANGE + 1);
+  $('#upd').textContent = 'Đang tải…';
+  try {
+    const [rows, admin] = await Promise.all([fetchRows(since), api('rpc/is_admin', { method: 'POST', body: '{}' })]);
+    ROWS = rows;
+    $('#msg').innerHTML = admin ? '' : `<div class="card warn">Tài khoản <b>${esc(TOK.email || '')}</b> chưa có trong bảng <code>admins</code> nên không xem được số liệu. Thêm email này vào bảng (xem cuối file <code>admin/supabase.sql</code>).</div>`;
+    render();
+    $('#upd').textContent = `Cập nhật ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  } catch (e) {
+    if (TOK) { $('#upd').textContent = ''; $('#msg').innerHTML = `<div class="card warn">Không tải được số liệu: ${esc(e.message)}</div>`; }
+  }
+}
+function showDash() {
+  $('#login').hidden = true; $('#dash').hidden = false;
+  document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('on', +b.dataset.range === RANGE));
+  refresh();
+  clearInterval(timer);
+  timer = setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 60000);
+}
+function logout(why) {
+  TOK = null; SS('tat_admin_tok', null); clearInterval(timer);
+  $('#dash').hidden = true; $('#login').hidden = false; $('#f-err').textContent = why || '';
+  $('#f-url').value = CFG.url || ''; $('#f-key').value = CFG.key || '';
+}
+$('#login').addEventListener('submit', async e => {
+  e.preventDefault();
+  CFG = { url: $('#f-url').value.trim().replace(/\/+$/, ''), key: $('#f-key').value.trim() };
+  if (!/^https:\/\//.test(CFG.url)) { $('#f-err').textContent = 'URL phải bắt đầu bằng https://'; return; }
+  LS('tat_admin_cfg', JSON.stringify(CFG));
+  $('#f-err').textContent = 'Đang đăng nhập…';
+  try { await auth('password', { email: $('#f-mail').value.trim(), password: $('#f-pass').value }); $('#f-pass').value = ''; $('#f-err').textContent = ''; showDash(); }
+  catch (err) { $('#f-err').textContent = /invalid/i.test(err.message) ? 'Sai email hoặc mật khẩu.' : `Không đăng nhập được: ${err.message}`; }
+});
+document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => { RANGE = +b.dataset.range; LS('tat_admin_range', String(RANGE)); showDash(); }));
+$('#b-ref').addEventListener('click', refresh);
+$('#b-out').addEventListener('click', () => logout());
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('#dash').hidden && ROWS.length) render(); }, 150); });
+// tooltip chung cho mọi phần tử có data-tip (nội dung đã được escape khi dựng)
+const tipEl = $('#tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tipEl.style.display = 'none'; return; }
+  tipEl.innerHTML = t.getAttribute('data-tip'); tipEl.style.display = 'block';
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  tipEl.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px';
+  tipEl.style.top = (e.clientY - h - 12 < 4 ? e.clientY + 16 : e.clientY - h - 12) + 'px';
+});
+if (TOK && CFG.url) showDash(); else logout();
+</script>
+</body>
+</html>
